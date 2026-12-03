@@ -1,0 +1,3576 @@
+﻿```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Наша Верея — городской путеводитель и справочник</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='42' fill='%23FFFFFF'/%3E%3Cpath d='M26 94 A74 74 0 0 1 46 46 V94 Z' fill='%236B9E55'/%3E%3Crect x='46' y='72' width='32' height='22' fill='%23E6B34B'/%3E%3Crect x='46' y='69' width='32' height='3.5' fill='%23B85143'/%3E%3Cpath d='M50 69 V52 C50 45 72 45 72 52 V69 H64 V61 A4 4 0 0 0 56 61 V69 Z' fill='%23E6B34B'/%3E%3Cpath d='M47 52 C53 45 69 45 75 52 L71 46 H51 Z' fill='%234B7C4B'/%3E%3Crect x='57' y='37' width='8' height='9' fill='%23E6B34B'/%3E%3Cpath d='M54 37 C54 27 68 27 68 37 Z' fill='%234B7C4B'/%3E%3Cline x1='61' y1='16' x2='61' y2='29' stroke='%234B7C4B' stroke-width='3.5'/%3E%3Cline x1='56' y1='21' x2='66' y2='21' stroke='%234B7C4B' stroke-width='3'/%3E%3Crect x='78' y='61' width='42' height='33' fill='%23E6B34B'/%3E%3Cpolygon points='73,61 99,34 125,61' fill='%23B85143'/%3E%3Cpath d='M93 94 V83 A6 6 0 0 1 105 83 V94 Z' fill='%23FFFFFF'/%3E%3Crect x='120' y='72' width='24' height='22' fill='%23E6B34B'/%3E%3Cpolygon points='143,69 156,53 169,69' fill='%23B85143'/%3E%3Cpath d='M26 98 H89 C93 107 79 109 64 112 C48 115 39 124 34 134 A74 74 0 0 1 26 98 Z' fill='%236B9E55'/%3E%3Cpath d='M93 98 H114 C132 98 136 116 116 121 C96 126 83 130 83 139 C83 149 95 153 108 153 V169 A74 74 0 0 1 39 141 C45 129 57 120 77 117 C97 114 103 107 93 98 Z' fill='%234B7C4B'/%3E%3Cpath d='M153 82 C142 82 134 90 134 100 C134 113 153 128 153 128 C153 128 172 113 172 100 C172 90 164 82 153 82 Z' fill='%23B85143'/%3E%3Ccircle cx='153' cy='100' r='7.5' fill='%23FFFFFF'/%3E%3Ctext x='113' y='152' font-family='Arial,sans-serif' font-weight='900' font-size='20' fill='%23141715'%3E%D0%9D%D0%90%D0%A8%D0%90%3C/text%3E%3Ctext x='113' y='172' font-family='Arial,sans-serif' font-weight='900' font-size='20' fill='%23141715'%3E%D0%92%D0%95%D0%A0%D0%95%D0%AF%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* =====================================================================
+       1. ФИРМЕННАЯ ПАЛИТРА «НАША ВЕРЕЯ»
+       ===================================================================== */
+    :root {
+      --bg-cream: #F7F4ED;
+      --bg-cream-alt: #EFE9DC;
+      --bg-card: #FFFFFF;
+      --border-soft: #E2D8C3;
+      --border-strong: #CBBBA0;
+      --pine: #4B7C4B;
+      --pine-dark: #386038;
+      --pine-light: #EBF3EB;
+      --terracotta: #B85143;
+      --terracotta-dark: #973F33;
+      --terracotta-light: #FAEDEB;
+      --ochre: #E6B34B;
+      --ochre-dark: #A87B1E;
+      --ochre-light: #FDF6E6;
+      --ink: #1F2421;
+      --ink-muted: #5C635E;
+      --ink-subtle: #828A84;
+      --tg-blue: #229ED9;
+      --vk-blue: #0077FF;
+      --shadow-xs: 0 1px 3px rgba(31, 36, 33, 0.06);
+      --shadow-sm: 0 4px 14px rgba(31, 36, 33, 0.08);
+      --shadow-lg: 0 16px 40px rgba(31, 36, 33, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       2. ЗАЩИТА РАЗМЕРОВ SVG-ИКОНОК И ЛОГОТИПА
+       ===================================================================== */
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+
+    .cat-icon-box svg {
+      width: 36px !important;
+      height: 36px !important;
+      display: block;
+    }
+
+    .nav-icon svg {
+      width: 22px !important;
+      height: 22px !important;
+      display: block;
+    }
+
+    .social-icon svg {
+      width: 20px !important;
+      height: 20px !important;
+      display: block;
+    }
+
+    .icon-xs svg {
+      width: 16px !important;
+      height: 16px !important;
+    }
+
+    .icon-sm svg {
+      width: 18px !important;
+      height: 18px !important;
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .brand-logo-wrap svg {
+      width: 40px !important;
+      height: 40px !important;
+      display: block;
+    }
+
+    /* =====================================================================
+       3. ШАПКА, ПОИСК И КНОПКИ
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 18px;
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: transparent;
+      border: none;
+      padding: 2px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 460px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .search-box input:focus {
+      background: #FFFFFF;
+      border-color: var(--pine);
+    }
+
+    .search-icon-left {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-subtle);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pine {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+    .btn-pine:hover { background: var(--pine-dark); }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+    .btn-terracotta:hover { background: var(--terracotta-dark); }
+
+    .btn-ochre {
+      background: var(--ochre);
+      color: var(--ink);
+    }
+    .btn-ochre:hover { background: #d9a43b; }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: var(--border-soft);
+    }
+    .btn-outline:hover {
+      background: var(--bg-cream);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-muted);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-cream);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .btn-tg {
+      background: var(--tg-blue);
+      color: #FFFFFF;
+    }
+    .btn-tg:hover { filter: brightness(0.93); }
+
+    .btn-vk {
+      background: var(--vk-blue);
+      color: #FFFFFF;
+    }
+    .btn-vk:hover { filter: brightness(0.93); }
+
+    /* =====================================================================
+       4. БОКОВОЕ МЕНЮ И ОСНОВНАЯ ОБЛАСТЬ
+       ===================================================================== */
+    .app-layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      min-height: calc(100vh - 66px);
+    }
+
+    .sidebar {
+      width: 294px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar-scroll {
+      padding: 12px;
+      overflow-y: auto;
+      max-height: calc(100vh - 255px);
+    }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      padding: 10px 10px 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      margin-bottom: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-cream);
+      border-color: var(--border-soft);
+    }
+
+    .nav-item.active {
+      background: var(--pine);
+      color: #FFFFFF;
+      border-color: var(--pine);
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-icon-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-cream-alt);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .nav-item.active .nav-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .sidebar-social {
+      padding: 12px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+    }
+
+    .sidebar-social-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .social-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sidebar-promo-box {
+      margin-top: 10px;
+      padding: 11px 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .sidebar-promo-text {
+      margin: 0 0 8px;
+      font-size: 12px;
+      line-height: 1.38;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sidebar-promo-btn {
+      width: 100%;
+    }
+
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .content-container {
+      padding: 22px 26px;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       5. ГЛАВНЫЙ БАННЕР И ПЛИТКИ РАЗДЕЛОВ
+       ===================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FBF8F1 60%, #EBF3EB 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--ochre-light);
+      border: 1px solid #EBD39D;
+      color: var(--ochre-dark);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .hero-text {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      max-width: 680px;
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .cat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--pine);
+    }
+
+    .cat-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cat-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xs);
+      flex-shrink: 0;
+    }
+
+    .cat-count-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .cat-name {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .cat-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       6. КАРТОЧКИ ОБЪЕКТОВ ВНУТРИ РАЗДЕЛОВ
+       ===================================================================== */
+    .objects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .obj-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+      transition: box-shadow 0.16s, border-color 0.16s;
+    }
+
+    .obj-card:hover {
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-strong);
+    }
+
+    .obj-cover {
+      height: 178px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-cream-alt);
+      cursor: pointer;
+    }
+
+    .obj-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .obj-photo-count {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(31, 36, 33, 0.8);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .obj-cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .obj-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .obj-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .obj-title:hover {
+      color: var(--pine);
+    }
+
+    .obj-short {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .obj-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      background: var(--bg-cream);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .obj-meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .obj-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--bg-cream-alt);
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       7. ИНТЕРАКТИВНАЯ КАРТА ГОРОДА
+       ===================================================================== */
+    .map-wrapper {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .map-toolbar {
+      padding: 14px 18px;
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .map-canvas-box {
+      width: 100%;
+      height: 520px;
+      background: #EAE5D9;
+      position: relative;
+    }
+
+    .map-fallback-box {
+      padding: 18px 22px;
+      text-align: center;
+      background: var(--bg-cream);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* =====================================================================
+       8. ФОТОГАЛЕРЕЯ И ЛАЙТБОКС
+       ===================================================================== */
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.16s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .gallery-thumb {
+      height: 195px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* =====================================================================
+       9. КАБИНЕТ АДМИНИСТРАТОРА И ФОРМЫ
+       ===================================================================== */
+    .admin-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--pine);
+    }
+
+    .icon-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .icon-picker-item {
+      height: 54px;
+      border-radius: 12px;
+      border: 2px solid var(--border-soft);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 4px;
+      transition: all 0.14s;
+    }
+
+    .icon-picker-item:hover {
+      border-color: var(--pine);
+      background: var(--pine-light);
+    }
+
+    .icon-picker-item.selected {
+      border-color: var(--terracotta);
+      background: var(--terracotta-light);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .icon-picker-item svg {
+      width: 32px !important;
+      height: 32px !important;
+    }
+
+    .photo-preview-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .photo-preview-item {
+      width: 96px;
+      height: 76px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid var(--border-soft);
+    }
+
+    .photo-preview-item.is-cover {
+      border-color: var(--pine);
+    }
+
+    .photo-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-preview-actions {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .photo-preview-item:hover .photo-preview-actions {
+      opacity: 1;
+    }
+
+    .mini-map-box {
+      width: 100%;
+      height: 240px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      background: var(--bg-cream);
+      margin-top: 8px;
+    }
+
+    /* =====================================================================
+       10. МОДАЛЬНЫЕ ОКНА, УВЕДОМЛЕНИЯ И ПОДВАЛ
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 36, 33, 0.62);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-soft);
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: none;
+    }
+
+    .toast-box.show {
+      display: block;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      padding: 22px 26px;
+      margin-top: 32px;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .sidebar {
+        position: fixed;
+        top: 63px;
+        bottom: 0;
+        left: 0;
+        z-index: 60;
+        transform: translateX(-100%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-scroll {
+        max-height: calc(100vh - 245px);
+      }
+      .content-container {
+        padding: 16px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-canvas-box {
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ШАПКА ПРИЛОЖЕНИЯ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Открыть меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <button type="button" class="brand-btn" onclick="navigateTo('home')">
+          <span class="brand-logo-wrap" title="Логотип «Наша Верея»" id="headerLogoSlot"></span>
+          <span>
+            <div class="brand-title">НАША ВЕРЕЯ</div>
+            <div class="brand-sub">городской путеводитель</div>
+          </span>
+        </button>
+      </div>
+
+      <!-- Сквозной поиск -->
+      <div class="search-box">
+        <span class="search-icon-left icon-sm">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <input id="globalSearchInput" type="text" placeholder="Поиск мест, услуг, адресов в Верее..." oninput="handleGlobalSearch(this.value)" />
+        <button id="searchClearBtn" type="button" class="search-clear-btn" onclick="clearGlobalSearch()" title="Очистить">✕</button>
+      </div>
+
+      <!-- Быстрые кнопки -->
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-terracotta btn-sm icon-xs" onclick="navigateTo('map')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Интерактивная карта города</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm icon-xs" onclick="navigateTo('admin')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Кабинет администратора</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕЙНЕР -->
+  <div class="app-layout">
+    <!-- БОКОВОЕ МЕНЮ -->
+    <aside id="sidebarNav" class="sidebar">
+      <div class="sidebar-scroll" id="sidebarMenuContainer"></div>
+
+      <!-- БЛОК СОЦИАЛЬНЫХ СЕТЕЙ И КНОПКА НАПИСАТЬ АДМИНИСТРАТОРУ -->
+      <div class="sidebar-social">
+        <div class="sidebar-social-title">Мы в социальных сетях</div>
+        <div class="social-grid-2">
+          <a id="sidebarTgLink" href="https://t.me/nashavereja" target="_blank" rel="noopener noreferrer" class="btn btn-tg btn-sm social-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            <span>Telegram</span>
+          </a>
+          <a id="sidebarVkLink" href="https://vk.ru/nashavereja" target="_blank" rel="noopener noreferrer" class="btn btn-vk btn-sm social-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.71-1.44-.86-.83-1.24-.94-1.46-.94-.3 0-.38.08-.38.49v1.31c0 .35-.11.56-1.04.56-1.54 0-3.24-.93-4.44-2.66-1.81-2.54-2.3-4.45-2.3-4.84 0-.21.08-.41.49-.41h1.46c.37 0 .51.17.65.56.71 2.06 1.91 3.86 2.4 3.86.19 0 .27-.08.27-.55v-2.14c-.06-.99-.58-1.08-.58-1.43 0-.17.14-.34.37-.34h2.29c.31 0 .42.16.42.53v2.89c0 .31.14.42.23.42.19 0 .34-.11.68-.45 1.05-1.18 1.8-2.99 1.8-2.99.1-.21.27-.41.64-.41h1.46c.44 0 .53.23.44.53-.18.84-1.95 3.34-1.95 3.34-.16.25-.22.37 0 .65.15.21.66.65 1 1.04.62.7 1.1 1.29 1.23 1.7.12.4-.08.61-.49.61z"/>
+            </svg>
+            <span>ВКонтакте</span>
+          </a>
+        </div>
+
+        <div class="sidebar-promo-box">
+          <p class="sidebar-promo-text">Для размещения вашей информации напишите администратору приложения</p>
+          <a id="sidebarWriteAdminBtn" href="https://vk.ru/nashavereja" target="_blank" rel="noopener noreferrer" class="btn btn-vk btn-sm social-icon sidebar-promo-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.71-1.44-.86-.83-1.24-.94-1.46-.94-.3 0-.38.08-.38.49v1.31c0 .35-.11.56-1.04.56-1.54 0-3.24-.93-4.44-2.66-1.81-2.54-2.3-4.45-2.3-4.84 0-.21.08-.41.49-.41h1.46c.37 0 .51.17.65.56.71 2.06 1.91 3.86 2.4 3.86.19 0 .27-.08.27-.55v-2.14c-.06-.99-.58-1.08-.58-1.43 0-.17.14-.34.37-.34h2.29c.31 0 .42.16.42.53v2.89c0 .31.14.42.23.42.19 0 .34-.11.68-.45 1.05-1.18 1.8-2.99 1.8-2.99.1-.21.27-.41.64-.41h1.46c.44 0 .53.23.44.53-.18.84-1.95 3.34-1.95 3.34-.16.25-.22.37 0 .65.15.21.66.65 1 1.04.62.7 1.1 1.29 1.23 1.7.12.4-.08.61-.49.61z"/>
+            </svg>
+            <span>Написать</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ОСНОВНОЙ КОНТЕЙНЕР КОНТЕНТА -->
+    <main class="main-area">
+      <div id="mainContent" class="content-container"></div>
+
+      <!-- ПОДВАЛ САЙТА -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span class="brand-logo-wrap" id="footerLogoSlot"></span>
+            <div>
+              <div style="font-weight:800; font-size:15px;">НАША ВЕРЕЯ — путеводитель</div>
+              <div style="font-size:12.5px; color:var(--ink-muted);">Справочник, достопримечательности и интерактивная карта города Верея</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a id="footerTgLink" href="https://t.me/nashavereja" target="_blank" rel="noopener noreferrer" class="btn btn-tg btn-sm social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              <span>Канал в Telegram</span>
+            </a>
+            <a id="footerVkLink" href="https://vk.ru/nashavereja" target="_blank" rel="noopener noreferrer" class="btn btn-vk btn-sm social-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.71-1.44-.86-.83-1.24-.94-1.46-.94-.3 0-.38.08-.38.49v1.31c0 .35-.11.56-1.04.56-1.54 0-3.24-.93-4.44-2.66-1.81-2.54-2.3-4.45-2.3-4.84 0-.21.08-.41.49-.41h1.46c.37 0 .51.17.65.56.71 2.06 1.91 3.86 2.4 3.86.19 0 .27-.08.27-.55v-2.14c-.06-.99-.58-1.08-.58-1.43 0-.17.14-.34.37-.34h2.29c.31 0 .42.16.42.53v2.89c0 .31.14.42.23.42.19 0 .34-.11.68-.45 1.05-1.18 1.8-2.99 1.8-2.99.1-.21.27-.41.64-.41h1.46c.44 0 .53.23.44.53-.18.84-1.95 3.34-1.95 3.34-.16.25-.22.37 0 .65.15.21.66.65 1 1.04.62.7 1.1 1.29 1.23 1.7.12.4-.08.61-.49.61z"/>
+              </svg>
+              <span>Группа ВКонтакте</span>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПОДРОБНОГО ПРОСМОТРА ОБЪЕКТА / ФОТО -->
+  <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card" id="detailModalBody"></div>
+  </div>
+
+  <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ -->
+  <div id="toastBox" class="toast-box"></div>
+
+  <script>
+    // =========================================================================
+    // 1. БАЗОВЫЕ КОНСТАНТЫ, НАСТРОЙКИ И СТАРТОВЫЙ СПРАВОЧНИК 18 РАЗДЕЛОВ
+    // =========================================================================
+    const VEREYA_CENTER = [55.3442, 36.1835];
+
+    const STORAGE_CATEGORIES_KEY = 'nasha_vereya_categories_v6';
+    const STORAGE_ITEMS_KEY = 'nasha_vereya_items_v6';
+    const STORAGE_GALLERY_KEY = 'nasha_vereya_gallery_v6';
+    const STORAGE_SETTINGS_KEY = 'nasha_vereya_settings_v6';
+
+    const DEFAULT_SETTINGS = {
+      telegramUrl: 'https://t.me/nashavereja',
+      vkUrl: 'https://vk.ru/nashavereja',
+      mapApiKey: '',
+      adminPin: '1234'
+    };
+
+    const ICON_OPTIONS = [
+      { id: 'sights', label: 'Кремль / Достопримечательности' },
+      { id: 'nature', label: 'Природа / Река' },
+      { id: 'museum', label: 'Музей / Колонны' },
+      { id: 'culture', label: 'Дом культуры / Театр' },
+      { id: 'transport', label: 'Автобус / Транспорт' },
+      { id: 'admin', label: 'Администрация / Крепость' },
+      { id: 'medicine', label: 'Медицина / Больница' },
+      { id: 'budget', label: 'Школа / Учреждения' },
+      { id: 'shops', label: 'Магазин / Павильон' },
+      { id: 'hotels', label: 'Отель / Гостиница' },
+      { id: 'mfc', label: 'МФЦ / Документы' },
+      { id: 'social', label: 'Социальные службы' },
+      { id: 'sport', label: 'Спорт / Стадион' },
+      { id: 'food', label: 'Кафе и рестораны' },
+      { id: 'specialists', label: 'Специалисты / Услуги' },
+      { id: 'entertainment', label: 'Развлечения / Парк' },
+      { id: 'autoservice', label: 'Автосервис / Ремонт' },
+      { id: 'carwash', label: 'Автомойка' }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'sights', iconId: 'sights', name: 'Достопримечательности', color: '#B85143', grad: 'linear-gradient(135deg, #B85143 0%, #D9854B 100%)', desc: 'Верейский кремль, земляные валы XIV века, соборы и купеческие Торговые ряды.' },
+      { id: 'nature', iconId: 'nature', name: 'Природа', color: '#4B7C4B', grad: 'linear-gradient(135deg, #4B7C4B 0%, #6B9E55 100%)', desc: 'Излучина реки Протвы, набережная, сосновые боры и святые родники.' },
+      { id: 'museum', iconId: 'museum', name: 'Музей', color: '#C48E28', grad: 'linear-gradient(135deg, #C48E28 0%, #E6B34B 100%)', desc: 'Верейский историко-краеведческий музей, экспозиции и выставки.' },
+      { id: 'culture', iconId: 'culture', name: 'Дом культуры', color: '#4B7C4B', grad: 'linear-gradient(135deg, #386038 0%, #4B7C4B 100%)', desc: 'Концерты, спектакли, творческие студии и городские праздники.' },
+      { id: 'transport', iconId: 'transport', name: 'Общественный транспорт', color: '#B85143', grad: 'linear-gradient(135deg, #973F33 0%, #B85143 100%)', desc: 'Автостанция Верея, автобусные маршруты № 23, 301, 42, 46 и остановки.' },
+      { id: 'admin', iconId: 'admin', name: 'Администрация города', color: '#B85143', grad: 'linear-gradient(135deg, #B85143 0%, #973F33 100%)', desc: 'Территориальное управление Верея, приём жителей и благоустройство.' },
+      { id: 'medicine', iconId: 'medicine', name: 'Медицина', color: '#B85143', grad: 'linear-gradient(135deg, #B85143 0%, #D1685A 100%)', desc: 'Верейская больница, поликлиника, скорая помощь и городские аптеки.' },
+      { id: 'budget', iconId: 'budget', name: 'Бюджетные учреждения', color: '#4B7C4B', grad: 'linear-gradient(135deg, #4B7C4B 0%, #7BA358 100%)', desc: 'Школа № 1, детские сады, школа искусств, библиотека и городские службы.' },
+      { id: 'shops', iconId: 'shops', name: 'Магазины', color: '#C48E28', grad: 'linear-gradient(135deg, #D49B2A 0%, #E6B34B 100%)', desc: 'Продуктовые супермаркеты, фермерские лавки и пункты выдачи заказов.' },
+      { id: 'hotels', iconId: 'hotels', name: 'Отели', color: '#B85143', grad: 'linear-gradient(135deg, #B85143 0%, #C48E28 100%)', desc: 'Гостевые дома в центре у кремля и базы отдыха на берегу Протвы.' },
+      { id: 'mfc', iconId: 'mfc', name: 'МФЦ', color: '#4B7C4B', grad: 'linear-gradient(135deg, #4B7C4B 0%, #386038 100%)', desc: 'Центр «Мои Документы» — государственные и муниципальные услуги.' },
+      { id: 'social', iconId: 'social', name: 'Социальные службы', color: '#4B7C4B', grad: 'linear-gradient(135deg, #588C58 0%, #4B7C4B 100%)', desc: 'Социальная защита населения, помощь ветеранам, семьям и пенсионерам.' },
+      { id: 'sport', iconId: 'sport', name: 'Спорт', color: '#4B7C4B', grad: 'linear-gradient(135deg, #386038 0%, #6B9E55 100%)', desc: 'Городской стадион «Верея», спортивные залы, каток и секции.' },
+      { id: 'food', iconId: 'food', name: 'Кафе и рестораны', color: '#B85143', grad: 'linear-gradient(135deg, #B85143 0%, #D9854B 100%)', desc: 'Пекарня с горячими калачами, кафе и рестораны русской кухни.' },
+      { id: 'specialists', iconId: 'specialists', name: 'Специалисты', color: '#4B7C4B', grad: 'linear-gradient(135deg, #4B7C4B 0%, #828A84 100%)', desc: 'Юристы, кадастровые инженеры, мастера бытового ремонта и услуг.' },
+      { id: 'entertainment', iconId: 'entertainment', name: 'Развлечения', color: '#C48E28', grad: 'linear-gradient(135deg, #E6B34B 0%, #B85143 100%)', desc: 'Скверы, детские площадки, ярмарки, прокат лодок и сапбордов.' },
+      { id: 'autoservice', iconId: 'autoservice', name: 'Автосервисы', color: '#4B7C4B', grad: 'linear-gradient(135deg, #386038 0%, #5C635E 100%)', desc: 'СТО, диагностика, слесарный ремонт и шиномонтаж в Верее.' },
+      { id: 'carwash', iconId: 'carwash', name: 'Автомойки', color: '#4B7C4B', grad: 'linear-gradient(135deg, #4B7C4B 0%, #5C949E 100%)', desc: 'Автомойки самообслуживания и круглосуточные моечные посты.' }
+    ];
+
+    // =========================================================================
+    // 2. ВСТРОЕННЫЙ ЛОГОТИП «НАША ВЕРЕЯ» И 18 ВЕКТОРНЫХ ИКОНОК РАЗДЕЛОВ
+    // =========================================================================
+    function renderBrandLogo(size = 40) {
+      const s = Number(size) || 40;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Наша Верея">
+        <rect width="200" height="200" rx="42" fill="#FFFFFF"/>
+        <path d="M26 94 A74 74 0 0 1 46 46 V94 Z" fill="#6B9E55"/>
+        <rect x="46" y="72" width="32" height="22" fill="#E6B34B"/>
+        <rect x="46" y="69" width="32" height="3.5" fill="#B85143"/>
+        <rect x="52" y="77" width="4" height="7" rx="1" fill="#B85143"/>
+        <rect x="61" y="77" width="4" height="7" rx="1" fill="#B85143"/>
+        <rect x="70" y="77" width="4" height="7" rx="1" fill="#B85143"/>
+        <path d="M50 69 V52 C50 45 72 45 72 52 V69 H64 V61 A4 4 0 0 0 56 61 V69 Z" fill="#E6B34B"/>
+        <path d="M47 52 C53 45 69 45 75 52 L71 46 H51 Z" fill="#4B7C4B"/>
+        <rect x="57" y="37" width="8" height="9" fill="#E6B34B"/>
+        <path d="M54 37 C54 27 68 27 68 37 Z" fill="#4B7C4B"/>
+        <line x1="61" y1="16" x2="61" y2="29" stroke="#4B7C4B" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="56" y1="21" x2="66" y2="21" stroke="#4B7C4B" stroke-width="3" stroke-linecap="round"/>
+        <rect x="78" y="61" width="42" height="33" fill="#E6B34B"/>
+        <polygon points="73,61 99,34 125,61" fill="#B85143"/>
+        <line x1="99" y1="24" x2="99" y2="35" stroke="#B85143" stroke-width="2.8" stroke-linecap="round"/>
+        <polygon points="99,24 110,27 99,30" fill="#B85143"/>
+        <rect x="86" y="66" width="3.5" height="6" rx="1" fill="#B85143"/>
+        <rect x="97.5" y="66" width="3.5" height="6" rx="1" fill="#B85143"/>
+        <rect x="109" y="66" width="3.5" height="6" rx="1" fill="#B85143"/>
+        <path d="M90 94 V83 A9 9 0 0 1 108 83 V94 H105 V83 A6 6 0 0 0 93 83 V94 Z" fill="#B85143"/>
+        <path d="M93 94 V83 A6 6 0 0 1 105 83 V94 Z" fill="#FFFFFF"/>
+        <rect x="120" y="72" width="24" height="22" fill="#E6B34B"/>
+        <rect x="120" y="69" width="24" height="3.5" fill="#B85143"/>
+        <rect x="125" y="77" width="4" height="7" rx="1" fill="#B85143"/>
+        <rect x="134" y="77" width="4" height="7" rx="1" fill="#B85143"/>
+        <path d="M144 69 H168 V94 H164 C160 82 150 77 144 79 Z" fill="#E6B34B"/>
+        <polygon points="143,69 156,53 169,69" fill="#B85143"/>
+        <path d="M26 98 H89 C93 107 79 109 64 112 C48 115 39 124 34 134 A74 74 0 0 1 26 98 Z" fill="#6B9E55"/>
+        <path d="M93 98 H114 C132 98 136 116 116 121 C96 126 83 130 83 139 C83 149 95 153 108 153 V169 A74 74 0 0 1 39 141 C45 129 57 120 77 117 C97 114 103 107 93 98 Z" fill="#4B7C4B"/>
+        <path d="M108 127 C95 128 89 133 89 139 C89 145 96 148 108 148 V127 Z" fill="#6B9E55"/>
+        <path d="M153 82 C142 82 134 90 134 100 C134 113 153 128 153 128 C153 128 172 113 172 100 C172 90 164 82 153 82 Z" fill="#B85143"/>
+        <circle cx="153" cy="100" r="7.5" fill="#FFFFFF"/>
+        <path d="M153 131 C153 138 138 138 131 144 L142 144 C149 139 156 138 156 131 Z" fill="#E6B34B"/>
+        <text x="113" y="152" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="20" letter-spacing="0.5" fill="#141715">НАША</text>
+        <text x="113" y="172" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="20" letter-spacing="0.5" fill="#141715">ВЕРЕЯ</text>
+      </svg>`;
+    }
+
+    function getCategoryIcon(iconKey, size = 36) {
+      const w = size;
+      const h = size;
+      const icons = {
+        sights: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <rect x="12" y="26" width="10" height="24" fill="#E6B34B"/>
+          <path d="M12 26 C12 19 22 19 22 26 Z" fill="#4B7C4B"/>
+          <line x1="17" y1="11" x2="17" y2="20" stroke="#4B7C4B" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="14" y1="15" x2="20" y2="15" stroke="#4B7C4B" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="22" y="24" width="20" height="26" fill="#E6B34B"/>
+          <polygon points="20,24 32,12 44,24" fill="#B85143"/>
+          <line x1="32" y1="7" x2="32" y2="13" stroke="#B85143" stroke-width="2"/>
+          <polygon points="32,7 38,9 32,11" fill="#B85143"/>
+          <path d="M28 50 V40 A4 4 0 0 1 36 40 V50 Z" fill="#FFFFFF"/>
+          <rect x="42" y="30" width="12" height="20" fill="#E6B34B"/>
+          <polygon points="41,30 48,22 55,30" fill="#B85143"/>
+          <line x1="8" y1="50" x2="56" y2="50" stroke="#4B7C4B" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+        nature: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <path d="M8 34 Q22 22 36 34" stroke="#4B7C4B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M26 28 Q35 22 44 28" stroke="#E6B34B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M10 52 C10 40 30 34 54 34 L54 52 Z" fill="#E6B34B"/>
+          <path d="M16 52 C18 44 34 44 30 38 C26 33 36 30 42 30 L36 36 C32 40 44 43 34 52 Z" fill="#4B7C4B"/>
+          <rect x="47" y="26" width="3" height="11" fill="#4B7C4B"/>
+          <circle cx="48.5" cy="21" r="7" fill="#4B7C4B"/>
+        </svg>`,
+        museum: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <polygon points="10,24 32,11 54,24" fill="#E6B34B"/>
+          <rect x="12" y="24" width="40" height="4" fill="#D49B2A"/>
+          <rect x="15" y="28" width="5" height="18" fill="#E6B34B"/>
+          <rect x="24" y="28" width="5" height="18" fill="#E6B34B"/>
+          <rect x="35" y="28" width="5" height="18" fill="#E6B34B"/>
+          <rect x="44" y="28" width="5" height="18" fill="#E6B34B"/>
+          <rect x="11" y="46" width="42" height="4" fill="#D49B2A"/>
+          <rect x="8" y="50" width="48" height="4" fill="#E6B34B"/>
+        </svg>`,
+        culture: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <polygon points="8,23 28,11 48,23" fill="#4B7C4B"/>
+          <rect x="10" y="23" width="36" height="3.5" fill="#386038"/>
+          <rect x="13" y="26.5" width="4.5" height="17" fill="#4B7C4B"/>
+          <rect x="21.5" y="26.5" width="4.5" height="17" fill="#4B7C4B"/>
+          <rect x="30" y="26.5" width="4.5" height="17" fill="#4B7C4B"/>
+          <rect x="38.5" y="26.5" width="4.5" height="17" fill="#4B7C4B"/>
+          <rect x="8" y="43.5" width="36" height="4.5" fill="#4B7C4B"/>
+          <path d="M35 34 H47 V43 C47 47 44 50 41 50 C38 50 35 47 35 43 V34 Z" fill="#B85143"/>
+          <circle cx="38.5" cy="39" r="1.2" fill="#FFFFFF"/><circle cx="43.5" cy="39" r="1.2" fill="#FFFFFF"/>
+          <path d="M44 38 H56 V47 C56 51 53 54 50 54 C47 54 44 51 44 47 V38 Z" fill="#E6B34B"/>
+          <circle cx="47.5" cy="43" r="1.2" fill="#1F2421"/><circle cx="52.5" cy="43" r="1.2" fill="#1F2421"/>
+        </svg>`,
+        transport: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <polygon points="16,44 48,44 56,56 8,56" fill="#4B7C4B"/>
+          <line x1="32" y1="45" x2="32" y2="55" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="3 3"/>
+          <rect x="17" y="10" width="30" height="34" rx="6" fill="#B85143"/>
+          <rect x="21" y="16" width="22" height="13" rx="2" fill="#FFFFFF"/>
+          <circle cx="22" cy="36" r="2.5" fill="#E6B34B"/>
+          <circle cx="42" cy="36" r="2.5" fill="#E6B34B"/>
+          <rect x="20" y="44" width="4" height="4" rx="1" fill="#1F2421"/>
+          <rect x="40" y="44" width="4" height="4" rx="1" fill="#1F2421"/>
+        </svg>`,
+        admin: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <rect x="10" y="30" width="14" height="22" fill="#B85143"/>
+          <rect x="10" y="26" width="4" height="4" fill="#B85143"/><rect x="17" y="26" width="4" height="4" fill="#B85143"/>
+          <rect x="40" y="30" width="14" height="22" fill="#B85143"/>
+          <rect x="43" y="26" width="4" height="4" fill="#B85143"/><rect x="50" y="26" width="4" height="4" fill="#B85143"/>
+          <rect x="23" y="22" width="18" height="30" fill="#B85143"/>
+          <polygon points="21,22 32,11 43,22" fill="#973F33"/>
+          <line x1="32" y1="6" x2="32" y2="12" stroke="#B85143" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="32" cy="27" r="3.5" fill="#FFFFFF"/>
+          <path d="M28 52 V42 A4 4 0 0 1 36 42 V52 Z" fill="#FFFFFF"/>
+        </svg>`,
+        medicine: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <rect x="10" y="22" width="32" height="30" rx="3" fill="#B85143"/>
+          <rect x="18" y="11" width="16" height="13" rx="7" fill="#B85143"/>
+          <circle cx="26" cy="17.5" r="5.5" fill="#FFFFFF"/>
+          <rect x="24.7" y="14" width="2.6" height="7" fill="#B85143"/>
+          <rect x="22.5" y="16.2" width="7" height="2.6" fill="#B85143"/>
+          <rect x="15" y="28" width="4" height="4" fill="#FFFFFF"/><rect x="24" y="28" width="4" height="4" fill="#FFFFFF"/><rect x="33" y="28" width="4" height="4" fill="#FFFFFF"/>
+          <rect x="15" y="36" width="4" height="4" fill="#FFFFFF"/><rect x="33" y="36" width="4" height="4" fill="#FFFFFF"/>
+          <rect x="23" y="41" width="6" height="11" fill="#FFFFFF"/>
+          <path d="M44 26 V34 A6 6 0 0 0 56 34 V26" stroke="#4B7C4B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M50 40 V47 A4 4 0 0 1 42 47" stroke="#4B7C4B" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="42" cy="46" r="3.5" fill="#4B7C4B"/>
+        </svg>`,
+        budget: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <polygon points="12,22 32,10 52,22" fill="#E6B34B"/>
+          <rect x="14" y="22" width="36" height="22" fill="#E6B34B"/>
+          <rect x="18" y="25" width="4" height="15" fill="#FFFFFF"/>
+          <rect x="30" y="25" width="4" height="15" fill="#FFFFFF"/>
+          <rect x="42" y="25" width="4" height="15" fill="#FFFFFF"/>
+          <path d="M14 38 L32 42 L50 38 V52 L32 55 L14 52 Z" fill="#4B7C4B"/>
+          <path d="M17 40 L31 43 V52 L17 49 Z" fill="#FFFFFF"/>
+          <path d="M47 40 L33 43 V52 L47 49 Z" fill="#FFFFFF"/>
+        </svg>`,
+        shops: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <rect x="14" y="28" width="36" height="22" fill="#E6B34B"/>
+          <rect x="20" y="33" width="14" height="11" rx="1.5" fill="#FFFFFF"/>
+          <rect x="38" y="33" width="7" height="17" fill="#FFFFFF"/>
+          <path d="M10 28 L15 15 H49 L54 28 Z" fill="#B85143"/>
+          <path d="M20 15 L18 28 H26 L27 15 Z" fill="#E6B34B"/>
+          <path d="M37 15 L38 28 H46 L44 15 Z" fill="#E6B34B"/>
+          <rect x="10" y="50" width="44" height="4" rx="2" fill="#E6B34B"/>
+        </svg>`,
+        hotels: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <rect x="16" y="10" width="16" height="10" rx="2" fill="#E6B34B"/>
+          <text x="24" y="18" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="9" font-weight="bold">H</text>
+          <rect x="12" y="20" width="24" height="32" rx="2" fill="#B85143"/>
+          <rect x="16" y="24" width="4" height="4" fill="#FFFFFF"/><rect x="24" y="24" width="4" height="4" fill="#FFFFFF"/>
+          <rect x="16" y="32" width="4" height="4" fill="#FFFFFF"/><rect x="24" y="32" width="4" height="4" fill="#FFFFFF"/>
+          <rect x="20" y="42" width="6" height="10" fill="#FFFFFF"/>
+          <rect x="34" y="37" width="3" height="15" fill="#E6B34B"/>
+          <rect x="52" y="42" width="3" height="10" fill="#E6B34B"/>
+          <rect x="34" y="44" width="21" height="5" fill="#E6B34B"/>
+          <rect x="38" y="40" width="7" height="4" rx="1.5" fill="#E6B34B"/>
+        </svg>`,
+        mfc: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <polygon points="10,27 22,19 34,27" fill="#4B7C4B"/>
+          <rect x="12" y="27" width="20" height="18" fill="#4B7C4B"/>
+          <rect x="15" y="30" width="3" height="3" fill="#FFFFFF"/><rect x="20.5" y="30" width="3" height="3" fill="#FFFFFF"/><rect x="26" y="30" width="3" height="3" fill="#FFFFFF"/>
+          <rect x="15" y="36" width="3" height="3" fill="#FFFFFF"/><rect x="20.5" y="36" width="3" height="3" fill="#FFFFFF"/><rect x="26" y="36" width="3" height="3" fill="#FFFFFF"/>
+          <rect x="36" y="21" width="16" height="22" rx="2" fill="#FFFFFF" stroke="#E6B34B" stroke-width="2.5"/>
+          <line x1="40" y1="27" x2="48" y2="27" stroke="#E6B34B" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="40" y1="32" x2="48" y2="32" stroke="#E6B34B" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="40" y1="37" x2="45" y2="37" stroke="#E6B34B" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M18 14 A19 19 0 0 1 52 19" stroke="#4B7C4B" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="53,15 54,22 47,20" fill="#4B7C4B"/>
+          <path d="M47 49 A19 19 0 0 1 14 46" stroke="#E6B34B" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="12,50 12,43 19,45" fill="#E6B34B"/>
+        </svg>`,
+        social: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="18" r="5.5" fill="#4B7C4B"/>
+          <path d="M23 33 C23 27 41 27 41 33 V39 H23 V33 Z" fill="#B85143"/>
+          <path d="M11 28 C11 40 16 49 29 53 L30 47 C21 43 18 36 17 28 C15 26 12 26 11 28 Z" fill="#4B7C4B"/>
+          <path d="M53 28 C53 40 48 49 35 53 L34 47 C43 43 46 36 47 28 C49 26 52 26 53 28 Z" fill="#4B7C4B"/>
+        </svg>`,
+        sport: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <path d="M12 46 Q32 39 52 46" stroke="#E6B34B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M15 51 Q32 45 49 51" stroke="#E6B34B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="34" cy="14" r="4.5" fill="#4B7C4B"/>
+          <path d="M24 23 L33 21 L42 25" stroke="#4B7C4B" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 21 L29 33 L21 42" stroke="#4B7C4B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M30 32 L39 36 L37 44" stroke="#4B7C4B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="46" cy="46" r="5" fill="#FFFFFF" stroke="#4B7C4B" stroke-width="2.2"/>
+          <circle cx="46" cy="46" r="1.8" fill="#4B7C4B"/>
+        </svg>`,
+        food: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <path d="M12 14 V25 C12 28 16 28 16 25 V14 M14 14 V50" stroke="#E6B34B" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="14" fill="#B85143"/>
+          <circle cx="32" cy="32" r="9.5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+          <path d="M50 14 C53 18 53 27 50 31 V50" stroke="#E6B34B" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+        specialists: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <circle cx="25" cy="20" r="7" fill="#4B7C4B"/>
+          <path d="M11 48 C11 37 17 31 25 31 C33 31 39 37 39 48 Z" fill="#4B7C4B"/>
+          <polygon points="23,31 27,31 26,41 25,43 24,41" fill="#FFFFFF"/>
+          <circle cx="46" cy="28" r="5.5" stroke="#E6B34B" stroke-width="3" fill="#FFFFFF"/>
+          <circle cx="44" cy="43" r="6.5" stroke="#E6B34B" stroke-width="3.2" fill="#FFFFFF"/>
+        </svg>`,
+        entertainment: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <circle cx="28" cy="28" r="16" stroke="#E6B34B" stroke-width="2.8" fill="none"/>
+          <line x1="28" y1="12" x2="28" y2="44" stroke="#E6B34B" stroke-width="1.8"/>
+          <line x1="12" y1="28" x2="44" y2="28" stroke="#E6B34B" stroke-width="1.8"/>
+          <line x1="17" y1="17" x2="39" y2="39" stroke="#E6B34B" stroke-width="1.8"/>
+          <line x1="39" y1="17" x2="17" y2="39" stroke="#E6B34B" stroke-width="1.8"/>
+          <path d="M28 28 L17 52 M28 28 L39 52 M14 52 H42" stroke="#E6B34B" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M36 35 H47 V43 C47 47 44.5 50 41.5 50 C38.5 50 36 47 36 43 V35 Z" fill="#B85143"/>
+          <path d="M44 39 H55 V47 C55 51 52.5 54 49.5 54 C46.5 54 44 51 44 47 V39 Z" fill="#4B7C4B"/>
+        </svg>`,
+        autoservice: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <path d="M13 30 L17 20 H35 L39 30 H13 Z" fill="#4B7C4B"/>
+          <rect x="10" y="29" width="32" height="13" rx="3" fill="#4B7C4B"/>
+          <circle cx="16" cy="35" r="2.2" fill="#FFFFFF"/>
+          <circle cx="36" cy="35" r="2.2" fill="#FFFFFF"/>
+          <rect x="13" y="42" width="5" height="4" rx="1" fill="#4B7C4B"/>
+          <rect x="34" y="42" width="5" height="4" rx="1" fill="#4B7C4B"/>
+          <path d="M49 23 V48" stroke="#B85143" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M44 15 C44 12 54 12 54 15 V21 C54 23 51 24 49 24 C47 24 44 23 44 21 V15 Z" fill="#B85143"/>
+          <rect x="47.5" y="12" width="3" height="6" fill="#FFFFFF"/>
+        </svg>`,
+        carwash: `<svg width="${w}" height="${h}" viewBox="0 0 64 64" fill="none">
+          <path d="M22 14 C22 10 42 10 42 14 Z" fill="#4B7C4B"/>
+          <line x1="26" y1="17" x2="25" y2="21" stroke="#4B7C4B" stroke-width="2" stroke-linecap="round"/>
+          <line x1="32" y1="17" x2="32" y2="21" stroke="#4B7C4B" stroke-width="2" stroke-linecap="round"/>
+          <line x1="38" y1="17" x2="39" y2="21" stroke="#4B7C4B" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 33 L22 24 H42 L46 33 H18 Z" fill="#4B7C4B"/>
+          <rect x="15" y="32" width="34" height="13" rx="3" fill="#4B7C4B"/>
+          <circle cx="21" cy="38" r="2.2" fill="#FFFFFF"/>
+          <circle cx="43" cy="38" r="2.2" fill="#FFFFFF"/>
+          <rect x="18" y="45" width="5" height="4" rx="1" fill="#4B7C4B"/>
+          <rect x="41" y="45" width="5" height="4" rx="1" fill="#4B7C4B"/>
+          <circle cx="11" cy="29" r="2.5" stroke="#4B7C4B" stroke-width="1.8"/>
+          <circle cx="53" cy="29" r="2.5" stroke="#4B7C4B" stroke-width="1.8"/>
+        </svg>`
+      };
+      return icons[iconKey] || icons.sights;
+    }
+
+    function createIllustrationDataUri(type, title, subtitle) {
+      const t = String(title || '').replace(/[<>&"']/g, ' ');
+      const s = String(subtitle || '').replace(/[<>&"']/g, ' ');
+      const palettes = {
+        kremlin: { sky: '#E6EFE6', hill: '#4B7C4B', wall: '#E6B34B', roof: '#B85143', water: '#7EB2C4' },
+        cathedral: { sky: '#EFE8D8', hill: '#4B7C4B', wall: '#FFFFFF', roof: '#4B7C4B', water: '#8AB8C7' },
+        river: { sky: '#DFF0EC', hill: '#588C58', wall: '#E6B34B', roof: '#B85143', water: '#4C9BB5' },
+        market: { sky: '#F4EDE0', hill: '#C9BFA9', wall: '#E6B34B', roof: '#B85143', water: '#8AB8C7' },
+        culture: { sky: '#F7F4ED', hill: '#4B7C4B', wall: '#FFFFFF', roof: '#B85143', water: '#8AB8C7' },
+        civic: { sky: '#EFE9DC', hill: '#4B7C4B', wall: '#FFFFFF', roof: '#4B7C4B', water: '#8AB8C7' }
+      };
+      const p = palettes[type] || palettes.kremlin;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+        <rect width="800" height="450" fill="${p.sky}"/>
+        <circle cx="655" cy="92" r="44" fill="#E6B34B" opacity="0.82"/>
+        <path d="M0 300 Q250 255 500 295 T800 275 L800 450 L0 450 Z" fill="${p.hill}"/>
+        <path d="M0 355 Q280 325 560 365 T800 350 L800 450 L0 450 Z" fill="${p.water}" opacity="0.88"/>
+        <rect x="230" y="190" width="340" height="95" rx="6" fill="${p.wall}"/>
+        <polygon points="210,190 400,115 590,190" fill="${p.roof}"/>
+        <rect x="372" y="220" width="56" height="65" rx="28" fill="#1F2421" opacity="0.78"/>
+        <rect x="265" y="215" width="34" height="36" rx="6" fill="#F7F4ED"/>
+        <rect x="500" y="215" width="34" height="36" rx="6" fill="#F7F4ED"/>
+        <rect x="24" y="368" width="752" height="62" rx="12" fill="#1F2421" fill-opacity="0.84"/>
+        <text x="44" y="396" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="20" font-weight="bold">${t.slice(0, 48)}</text>
+        <text x="44" y="418" fill="#E6B34B" font-family="Arial, sans-serif" font-size="14">${s.slice(0, 66)}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // 3. ПРЕДЗАПОЛНЕННЫЕ ДАННЫЕ ПО ГОРОДУ ВЕРЕЯ (ВСЕ 18 РАЗДЕЛОВ И ФОТОГАЛЕРЕЯ)
+    // =========================================================================
+    const INITIAL_ITEMS = [
+      {
+        id: 'sight-1', category: 'sights', theme: 'kremlin',
+        title: 'Верейский кремль и земляные валы XIV–XVI веков',
+        shortDesc: 'Древнее городище с валами высотой до 12 метров и смотровой площадкой на реку Протву.',
+        description: 'Уникальный памятник оборонного зодчества Подмосковья, основанный в 1371 году. С гребня валов открывается живописный панорамный вид на излучину реки Протвы, Заречье и старинные храмы города.',
+        address: 'г. Верея, Кремлёвский вал', lat: 55.3448, lng: 36.1815,
+        hours: 'Круглосуточно, вход свободный', tags: 'Кремль, Валы, 1371 год', showOnMap: true, photos: []
+      },
+      {
+        id: 'sight-2', category: 'sights', theme: 'cathedral',
+        title: 'Собор Рождества Христова (1552 г.)',
+        shortDesc: 'Белокаменный собор XVI века в сердце Верейского кремля.',
+        description: 'Древнейший каменный храм Вереи, возведённый по велению Ивана Грозного. В нижнем храме покоится прах героя Отечественной войны 1812 года генерал-лейтенанта И. С. Дорохова.',
+        address: 'г. Верея, пл. Советская, 1А', lat: 55.3444, lng: 36.1820,
+        hours: 'Ежедневно 08:00 – 18:00', tags: 'Собор XVI века, Кремль', showOnMap: true, photos: []
+      },
+      {
+        id: 'sight-3', category: 'sights', theme: 'market',
+        title: 'Купеческие Торговые ряды (Гостиный двор)',
+        shortDesc: 'Архитектурный ансамбль в стиле классицизма на Советской площади.',
+        description: 'Каменные Торговые ряды с арочными галереями построены в начале XIX века и сохраняют облик старинного уездного купеческого города.',
+        address: 'г. Верея, пл. Советская, 2–8', lat: 55.3438, lng: 36.1837,
+        hours: '09:00 – 20:00', tags: 'Гостиный двор, Архитектура', showOnMap: true, photos: []
+      },
+      {
+        id: 'sight-4', category: 'sights', theme: 'kremlin',
+        title: 'Памятник генералу И. С. Дорохову (1812 г.)',
+        shortDesc: 'Монумент в честь освобождения Вереи от наполеоновских войск в сентябре 1812 года.',
+        description: 'Установлен на высоком валу Верейского кремля в память о стремительном ночном штурме города отрядом генерал-лейтенанта И. С. Дорохова.',
+        address: 'г. Верея, пл. Советская, 1', lat: 55.3451, lng: 36.1808,
+        hours: 'Круглосуточно', tags: '1812 год, Генерал Дорохов', showOnMap: true, photos: []
+      },
+      {
+        id: 'nat-1', category: 'nature', theme: 'river',
+        title: 'Излучина реки Протвы и городская набережная',
+        shortDesc: 'Живописные берега чистой подмосковной реки у подножия кремлёвских холмов.',
+        description: 'Прогулочные тропы вдоль берега Протвы, места для летнего отдыха у воды, рыбалки и водных маршрутов на байдарках.',
+        address: 'г. Верея, ул. Набережная', lat: 55.3458, lng: 36.1802,
+        hours: 'Круглосуточно', tags: 'Река Протва, Прогулки', showOnMap: true, photos: []
+      },
+      {
+        id: 'nat-2', category: 'nature', theme: 'river',
+        title: 'Святой источник и купель прп. Пафнутия Боровского',
+        shortDesc: 'Природный родник с чистой ключевой водой и обустроенной деревянной купальней.',
+        description: 'Родник в зелёном овраге неподалёку от реки Протвы. Популярное место у жителей и гостей города.',
+        address: 'г. Верея, ул. Боровская (спуск к реке)', lat: 55.3412, lng: 36.1789,
+        hours: 'Круглосуточно', tags: 'Родник, Купель', showOnMap: true, photos: []
+      },
+      {
+        id: 'mus-1', category: 'museum', theme: 'civic',
+        title: 'Верейский историко-краеведческий музей',
+        shortDesc: 'Экспозиции об истории Вереи с 1371 года, войне 1812 года, 1941 году и купеческом быте.',
+        description: 'Расположен в старинном купеческом особняке на Советской площади. Проводятся экскурсии по залам музея и пешеходные прогулки по историческому центру.',
+        address: 'г. Верея, пл. Советская, 18', lat: 55.3433, lng: 36.1846,
+        phone: '+7 (496) 346-71-41', hours: 'Вт–Вс 10:00 – 17:00', tags: 'Музей, Экскурсии', showOnMap: true, photos: []
+      },
+      {
+        id: 'mus-2', category: 'museum', theme: 'civic',
+        title: 'Выставочный зал краеведения и народных ремёсел',
+        shortDesc: 'Тематические выставки художников Подмосковья, старинные фотографии и архивы Вереи.',
+        description: 'Регулярные сменные экспозиции, краеведческие лекции и мастер-классы для школьников и туристов.',
+        address: 'г. Верея, пл. Советская, 18 (2-й этаж)', lat: 55.3434, lng: 36.1848,
+        phone: '+7 (496) 346-71-41', hours: 'Вт–Вс 10:00 – 17:00', tags: 'Выставки, Краеведение', showOnMap: true, photos: []
+      },
+      {
+        id: 'cult-1', category: 'culture', theme: 'culture',
+        title: 'Дом культуры «Верея»',
+        shortDesc: 'Концерты, спектакли, городские праздники и творческие студии для детей и взрослых.',
+        description: 'Главная культурная площадка города: вокальные, хореографические и театральные коллективы, клуб «Активное долголетие».',
+        address: 'г. Верея, пл. Советская, 15', lat: 55.3431, lng: 36.1835,
+        phone: '+7 (496) 346-72-15', hours: 'Ежедневно 09:00 – 21:00', tags: 'Концерты, Студии, ДК', showOnMap: true, photos: []
+      },
+      {
+        id: 'trans-1', category: 'transport', theme: 'civic',
+        title: 'Автостанция «Верея» (маршруты № 23, 301, 42, 46)',
+        shortDesc: 'Автобусы до Наро-Фоминска (№ 23), Москвы м. Тушинская (№ 301), Можайска (№ 46) и ст. Дорохово (№ 42).',
+        description: 'Главный транспортный узел города: расписание пригородных и междугородних рейсов, билетная касса и зал ожидания.',
+        address: 'г. Верея, ул. Ленинская, 12', lat: 55.3424, lng: 36.1852,
+        phone: '+7 (496) 346-71-54', hours: '05:30 – 21:30', tags: 'Автостанция, № 23, № 301, № 42, № 46', showOnMap: true, photos: []
+      },
+      {
+        id: 'adm-1', category: 'admin', theme: 'civic',
+        title: 'Территориальное управление Верея Администрации Наро-Фоминского г.о.',
+        shortDesc: 'Местное самоуправление, приём граждан и вопросы благоустройства города Верея.',
+        description: 'Координация работы городских служб, благоустройство территорий и рассмотрение обращений жителей.',
+        address: 'г. Верея, пл. Советская, 16', lat: 55.3433, lng: 36.1841,
+        phone: '+7 (496) 346-71-33', hours: 'Пн–Чт 09:00 – 18:00, Пт 09:00 – 16:45', tags: 'Администрация, Приём граждан', showOnMap: true, photos: []
+      },
+      {
+        id: 'med-1', category: 'medicine', theme: 'civic',
+        title: 'Верейская больница и поликлиника',
+        shortDesc: 'Терапевтическое и педиатрическое отделения, врачи-специалисты, стационар и скорая помощь.',
+        description: 'Медицинское обслуживание жителей Вереи: приём врачей, стоматология, лаборатория и круглосуточная скорая помощь.',
+        address: 'г. Верея, ул. Больничная, 1', lat: 55.3402, lng: 36.1818,
+        phone: '122 / +7 (496) 346-71-03', hours: 'Поликлиника 08:00 – 20:00, Скорая 24/7', tags: 'Больница, Поликлиника', showOnMap: true, photos: []
+      },
+      {
+        id: 'budg-1', category: 'budget', theme: 'civic',
+        title: 'МОУ Верейская средняя общеобразовательная школа № 1',
+        shortDesc: 'Общеобразовательная школа (1–11 классы), кружки и центр «Точка роста».',
+        description: 'Главное учебное заведение города Верея: профильные классы, школьный краеведческий музей и спортивные секции.',
+        address: 'г. Верея, ул. Школьная, 10', lat: 55.3426, lng: 36.1874,
+        phone: '+7 (496) 346-71-85', hours: 'Пн–Пт 08:00 – 19:00', tags: 'Школа № 1, Образование', showOnMap: true, photos: []
+      },
+      {
+        id: 'budg-2', category: 'budget', theme: 'culture',
+        title: 'Верейская детская школа искусств (ДШИ) и городская библиотека',
+        shortDesc: 'Музыкальное, художественное отделения и общедоступный читальный зал.',
+        description: 'Обучение игре на музыкальных инструментах, живописи, а также краеведческий фонд городской библиотеки.',
+        address: 'г. Верея, ул. 1-я Советская, 8', lat: 55.3435, lng: 36.1816,
+        phone: '+7 (496) 346-71-92', hours: 'Пн–Сб 09:00 – 20:00', tags: 'ДШИ, Библиотека', showOnMap: true, photos: []
+      },
+      {
+        id: 'shop-1', category: 'shops', theme: 'market',
+        title: 'Торговые лавки и фермерские ряды на Советской площади',
+        shortDesc: 'Фермерские молочные продукты, мёд, свежая выпечка и сувениры Вереи.',
+        description: 'Магазины в исторических арках Торговых рядов: продукты, хозтовары, сувенирные магниты и открытки.',
+        address: 'г. Верея, пл. Советская, 4', lat: 55.3439, lng: 36.1839,
+        hours: '08:30 – 20:00', tags: 'Продукты, Фермерские лавки', showOnMap: true, photos: []
+      },
+      {
+        id: 'shop-2', category: 'shops', theme: 'market',
+        title: 'Супермаркет «Пятёрочка» и ПВЗ на Ленинской',
+        shortDesc: 'Продуктовый супермаркет и пункты выдачи заказов рядом с автостанцией.',
+        description: 'Широкий ассортимент продуктов питания, свежая выпечка и товары повседневного спроса.',
+        address: 'г. Верея, ул. Ленинская, 14', lat: 55.3422, lng: 36.1858,
+        hours: '08:00 – 22:00', tags: 'Супермаркет, ПВЗ', showOnMap: true, photos: []
+      },
+      {
+        id: 'hot-1', category: 'hotels', theme: 'kremlin',
+        title: 'Гостевой дом «У Кремля»',
+        shortDesc: 'Уютные номера в 2 минутах ходьбы от кремлёвских валов и Советской площади.',
+        description: 'Комфортное размещение в историческом центре Вереи, закрытая парковка и мангальная зона.',
+        address: 'г. Верея, ул. 1-я Советская, 5', lat: 55.3442, lng: 36.1815,
+        phone: '+7 (916) 440-13-71', hours: 'Круглосуточно', tags: 'Гостиница, Центр', showOnMap: true, photos: []
+      },
+      {
+        id: 'hot-2', category: 'hotels', theme: 'river',
+        title: 'База отдыха «Берег Протвы»',
+        shortDesc: 'Деревянные коттеджи в сосновом бору у реки, русская баня и прокат лодок.',
+        description: 'Семейный отдых на природе в Заречье: срубы, баня на дровах, рыбалка и лесные тропы.',
+        address: 'г. Верея, ул. Заречная, 42', lat: 55.3472, lng: 36.1845,
+        phone: '+7 (903) 712-88-90', hours: 'Круглосуточно', tags: 'Коттеджи, Баня', showOnMap: true, photos: []
+      },
+      {
+        id: 'mfc-1', category: 'mfc', theme: 'civic',
+        title: 'МФЦ «Мои Документы» — офис г. Верея',
+        shortDesc: 'Государственные и муниципальные услуги по принципу «одного окна».',
+        description: 'Оформление паспортов, СНИЛС, регистрация недвижимости (Росреестр), справки и услуги портала Госуслуг.',
+        address: 'г. Верея, пл. Советская, 16', lat: 55.3432, lng: 36.1843,
+        phone: '8 (800) 550-50-30', hours: 'Пн–Сб 08:00 – 20:00', tags: 'МФЦ, Госуслуги', showOnMap: true, photos: []
+      },
+      {
+        id: 'soc-1', category: 'social', theme: 'civic',
+        title: 'Отдел социальной защиты населения г. Верея',
+        shortDesc: 'Поддержка семей, ветеранов, пенсионеров и оформление социальных льгот.',
+        description: 'Оформление субсидий ЖКУ, социальных карт жителя Московской области и надомного обслуживания.',
+        address: 'г. Верея, ул. Кировская, 11', lat: 55.3436, lng: 36.1869,
+        phone: '+7 (496) 346-73-20', hours: 'Пн–Сб 08:00 – 20:00', tags: 'Соцзащита, Льготы', showOnMap: true, photos: []
+      },
+      {
+        id: 'sport-1', category: 'sport', theme: 'river',
+        title: 'Городской стадион «Верея»',
+        shortDesc: 'Футбольное поле, беговые дорожки, тренажёры, зимний каток и лыжная трасса.',
+        description: 'Главная спортивная площадка города для тренировок секций, турниров и сдачи нормативов ГТО.',
+        address: 'г. Верея, ул. Спартаковская, 18', lat: 55.3410, lng: 36.1848,
+        phone: '+7 (496) 346-74-55', hours: 'Ежедневно 08:00 – 22:00', tags: 'Стадион, Футбол, Каток', showOnMap: true, photos: []
+      },
+      {
+        id: 'food-1', category: 'food', theme: 'market',
+        title: 'Кафе-пекарня «Верейский Калач»',
+        shortDesc: 'Горячая выпечка из печи, ароматный кофе, пироги и домашние обеды.',
+        description: 'Уютное кафе рядом с Торговыми рядами. Свежие калачи, пельмени ручной лепки, блины и десерты.',
+        address: 'г. Верея, пл. Советская, 6', lat: 55.3439, lng: 36.1832,
+        phone: '+7 (925) 310-45-12', hours: 'Ежедневно 08:30 – 21:00', tags: 'Пекарня, Кофе, Обеды', showOnMap: true, photos: []
+      },
+      {
+        id: 'food-2', category: 'food', theme: 'market',
+        title: 'Ресторан «Протва»',
+        shortDesc: 'Блюда русской и европейской кухни, банкетный зал и обеды для гостей города.',
+        description: 'Ресторан для семейных ужинов, праздников и туристических групп.',
+        address: 'г. Верея, ул. Ленинская, 21', lat: 55.3419, lng: 36.1865,
+        phone: '+7 (496) 346-78-90', hours: 'Ежедневно 11:00 – 23:00', tags: 'Ресторан, Банкеты', showOnMap: true, photos: []
+      },
+      {
+        id: 'spec-1', category: 'specialists', theme: 'civic',
+        title: 'Юридическая консультация и оформление недвижимости',
+        shortDesc: 'Сопровождение сделок с домами и участками, наследство и земельное право.',
+        description: 'Правовая помощь жителям Вереи и окрестных СНТ, подготовка договоров и консультации.',
+        address: 'г. Верея, ул. Кировская, 7', lat: 55.3437, lng: 36.1862,
+        phone: '+7 (496) 346-75-10', hours: 'Пн–Пт 09:30 – 17:30', tags: 'Юрист, Недвижимость', showOnMap: true, photos: []
+      },
+      {
+        id: 'ent-1', category: 'entertainment', theme: 'culture',
+        title: 'Сквер Памяти, детский городок и прокат лодок у Протвы',
+        shortDesc: 'Благоустроенный сквер с детской площадкой в центре и прокат сапбордов на набережной.',
+        description: 'Центральный сквер для отдыха с детьми, городских ярмарок и летних прогулок по реке.',
+        address: 'г. Верея, пл. Советская (Сквер)', lat: 55.3441, lng: 36.1827,
+        hours: 'Круглосуточно', tags: 'Сквер, Детям, Прокат', showOnMap: true, photos: []
+      },
+      {
+        id: 'auto-1', category: 'autoservice', theme: 'civic',
+        title: 'Автосервис и шиномонтаж «Верея-Авто»',
+        shortDesc: 'Компьютерная диагностика, слесарный ремонт, замена масла и шиномонтаж.',
+        description: 'Обслуживание легковых автомобилей, балансировка колёс и ремонт ходовой части на въезде в город.',
+        address: 'г. Верея, ул. Дороховская, 15', lat: 55.3468, lng: 36.1878,
+        phone: '+7 (926) 811-22-33', hours: 'Ежедневно 09:00 – 20:00', tags: 'СТО, Шиномонтаж', showOnMap: true, photos: []
+      },
+      {
+        id: 'wash-1', category: 'carwash', theme: 'river',
+        title: 'Автомойка «Чистый Город» (24/7)',
+        shortDesc: 'Мойка самообслуживания с активной пеной, тёплой водой и пылесосом.',
+        description: 'Круглосуточные посты мойки высокого давления на въезде со стороны Дорохово.',
+        address: 'г. Верея, ул. Дороховская, 19', lat: 55.3474, lng: 36.1886,
+        hours: 'Круглосуточно', tags: 'Мойка 24/7, Самообслуживание', showOnMap: true, photos: []
+      }
+    ];
+
+    const INITIAL_GALLERY = [
+      { id: 'g-1', title: 'Панорама Верейского кремля и валов', rubric: 'Достопримечательности', theme: 'kremlin', location: 'г. Верея, Кремлёвский вал', date: '2026', description: 'Древнее городище XIV века над излучиной реки Протвы.', lat: 55.3448, lng: 36.1815 },
+      { id: 'g-2', title: 'Собор Рождества Христова (1552 г.)', rubric: 'История и архитектура', theme: 'cathedral', location: 'г. Верея, пл. Советская, 1А', date: '2026', description: 'Белокаменный собор XVI века на территории кремля.', lat: 55.3444, lng: 36.1820 },
+      { id: 'g-3', title: 'Купеческие Торговые ряды', rubric: 'Виды города', theme: 'market', location: 'г. Верея, пл. Советская', date: '2026', description: 'Арочные галереи Гостиного двора XIX века.', lat: 55.3438, lng: 36.1837 },
+      { id: 'g-4', title: 'Излучина реки Протвы у Набережной', rubric: 'Природа и Протва', theme: 'river', location: 'г. Верея, ул. Набережная', date: '2026', description: 'Живописные берега реки Протвы в черте города.', lat: 55.3458, lng: 36.1802 },
+      { id: 'g-5', title: 'День города у Дома культуры «Верея»', rubric: 'Мероприятия и ДК', theme: 'culture', location: 'г. Верея, пл. Советская, 15', date: '2026', description: 'Праздничные гуляния и выступления творческих коллективов.', lat: 55.3431, lng: 36.1835 },
+      { id: 'g-6', title: 'Верейский историко-краеведческий музей', rubric: 'История и архитектура', theme: 'civic', location: 'г. Верея, пл. Советская, 18', date: '2026', description: 'Старинный купеческий особняк на центральной площади.', lat: 55.3433, lng: 36.1846 },
+      { id: 'g-7', title: 'Утренний туман над Заречьем и Протвой', rubric: 'Природа и Протва', theme: 'river', location: 'г. Верея, ул. Заречная', date: '2026', description: 'Живописный рассвет у лесного берега реки Протвы.', lat: 55.3472, lng: 36.1845 },
+      { id: 'g-8', title: 'Советская площадь и Сквер Памяти', rubric: 'Виды города', theme: 'kremlin', location: 'г. Верея, пл. Советская', date: '2026', description: 'Исторический центр самого маленького и уютного города Подмосковья.', lat: 55.3441, lng: 36.1827 }
+    ];
+
+    // =========================================================================
+    // 4. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И БЕЗОПАСНЫЙ LOCALSTORAGE
+    // =========================================================================
+    const state = {
+      view: 'home',
+      searchQuery: '',
+      mapFilterCategory: 'all',
+      galleryFilter: 'Все',
+      lightboxIndex: 0,
+      adminAuthenticated: false,
+      adminTab: 'objects',
+      editingItemId: null,
+      draftPhotos: [],
+      draftLat: VEREYA_CENTER[0],
+      draftLng: VEREYA_CENTER[1],
+      selectedNewCatIcon: 'sights',
+      categories: [],
+      items: [],
+      gallery: [],
+      settings: { ...DEFAULT_SETTINGS }
+    };
+
+    function loadState() {
+      try {
+        const rawCats = localStorage.getItem(STORAGE_CATEGORIES_KEY);
+        const parsedCats = rawCats ? JSON.parse(rawCats) : null;
+        state.categories = Array.isArray(parsedCats) && parsedCats.length > 0
+          ? parsedCats
+          : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+      } catch (e) {
+        try { localStorage.removeItem(STORAGE_CATEGORIES_KEY); } catch (err) {}
+        state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+      }
+
+      try {
+        const rawItems = localStorage.getItem(STORAGE_ITEMS_KEY);
+        const parsedItems = rawItems ? JSON.parse(rawItems) : null;
+        state.items = Array.isArray(parsedItems) && parsedItems.length > 0
+          ? parsedItems
+          : JSON.parse(JSON.stringify(INITIAL_ITEMS));
+      } catch (e) {
+        try { localStorage.removeItem(STORAGE_ITEMS_KEY); } catch (err) {}
+        state.items = JSON.parse(JSON.stringify(INITIAL_ITEMS));
+      }
+
+      try {
+        const rawGal = localStorage.getItem(STORAGE_GALLERY_KEY);
+        const parsedGal = rawGal ? JSON.parse(rawGal) : null;
+        state.gallery = Array.isArray(parsedGal) && parsedGal.length > 0
+          ? parsedGal
+          : JSON.parse(JSON.stringify(INITIAL_GALLERY));
+      } catch (e) {
+        try { localStorage.removeItem(STORAGE_GALLERY_KEY); } catch (err) {}
+        state.gallery = JSON.parse(JSON.stringify(INITIAL_GALLERY));
+      }
+
+      try {
+        const rawSet = localStorage.getItem(STORAGE_SETTINGS_KEY);
+        if (rawSet) {
+          state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(rawSet) };
+        }
+        if (!state.settings.telegramUrl || state.settings.telegramUrl.includes('example')) {
+          state.settings.telegramUrl = DEFAULT_SETTINGS.telegramUrl;
+        }
+        if (!state.settings.vkUrl || state.settings.vkUrl.includes('example')) {
+          state.settings.vkUrl = DEFAULT_SETTINGS.vkUrl;
+        }
+      } catch (e) {
+        try { localStorage.removeItem(STORAGE_SETTINGS_KEY); } catch (err) {}
+        state.settings = { ...DEFAULT_SETTINGS };
+      }
+      applySocialLinks();
+    }
+
+    function saveCategories() {
+      try {
+        localStorage.setItem(STORAGE_CATEGORIES_KEY, JSON.stringify(state.categories));
+      } catch (e) {
+        showToast('Не удалось сохранить список разделов');
+      }
+      syncGuideToFirestore();
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_ITEMS_KEY, JSON.stringify(state.items));
+      } catch (e) {
+        showToast('Память браузера заполнена — удалите лишние фото');
+      }
+      syncGuideToFirestore();
+    }
+
+    function saveGallery() {
+      try {
+        localStorage.setItem(STORAGE_GALLERY_KEY, JSON.stringify(state.gallery));
+      } catch (e) {
+        showToast('Память браузера заполнена');
+      }
+      syncGuideToFirestore();
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(state.settings));
+      } catch (e) {}
+      applySocialLinks();
+      syncGuideToFirestore();
+    }
+
+    // =========================================================================
+    // СИНХРОНИЗАЦИЯ С CLOUD FIRESTORE (app_data/vereya_guide)
+    // =========================================================================
+    state.cloudStatus = 'connecting';
+    state.cloudStatusText = 'Подключение к Firestore (app_data/vereya_guide)...';
+
+    function setCloudStatus(status, text) {
+      state.cloudStatus = status;
+      state.cloudStatusText = text;
+      const badge = document.getElementById('firestoreStatusBadge');
+      if (badge) {
+        badge.textContent = text;
+        if (status === 'connected' || status === 'saved') {
+          badge.style.background = 'var(--pine-light)';
+          badge.style.color = 'var(--pine-dark)';
+          badge.style.borderColor = 'var(--pine)';
+        } else if (status === 'saving') {
+          badge.style.background = 'var(--ochre-light)';
+          badge.style.color = 'var(--ochre-dark)';
+          badge.style.borderColor = 'var(--ochre)';
+        } else if (status === 'error') {
+          badge.style.background = 'var(--terracotta-light)';
+          badge.style.color = 'var(--terracotta-dark)';
+          badge.style.borderColor = 'var(--terracotta)';
+        }
+      }
+    }
+
+    function applyCloudSnapshot(data) {
+      if (!data || typeof data !== 'object') return;
+      if (Array.isArray(data.categories) && data.categories.length > 0) {
+        state.categories = data.categories;
+        try { localStorage.setItem(STORAGE_CATEGORIES_KEY, JSON.stringify(state.categories)); } catch (e) {}
+      }
+      if (Array.isArray(data.items) && data.items.length > 0) {
+        state.items = data.items;
+        try { localStorage.setItem(STORAGE_ITEMS_KEY, JSON.stringify(state.items)); } catch (e) {}
+      }
+      if (Array.isArray(data.gallery) && data.gallery.length > 0) {
+        state.gallery = data.gallery;
+        try { localStorage.setItem(STORAGE_GALLERY_KEY, JSON.stringify(state.gallery)); } catch (e) {}
+      }
+      if (data.settings && typeof data.settings === 'object') {
+        state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+        try { localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(state.settings)); } catch (e) {}
+        applySocialLinks();
+      }
+      renderSidebar();
+      renderMain();
+    }
+
+    async function syncGuideToFirestore(manualTrigger = false) {
+      if (!window.firestoreBridge || !window.firestoreBridge.saveToCloud) {
+        if (manualTrigger) showToast('Модуль Firestore ещё инициализируется...');
+        return false;
+      }
+      const payload = {
+        categories: state.categories,
+        items: state.items,
+        gallery: state.gallery,
+        settings: state.settings,
+        updatedAt: new Date().toISOString()
+      };
+
+      const approxBytes = new Blob([JSON.stringify(payload)]).size;
+      if (approxBytes > 980000) {
+        const msg = 'Размер данных превышает лимит Firestore (1 МБ). Удалите лишние фото.';
+        setCloudStatus('error', msg);
+        showToast(msg);
+        return false;
+      }
+
+      setCloudStatus('saving', 'Сохранение в Firestore...');
+      try {
+        await window.firestoreBridge.saveToCloud(payload);
+        const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        setCloudStatus('saved', `Сохранено в Firestore (app_data/vereya_guide) • ${timeStr}`);
+        if (manualTrigger) showToast('Данные успешно сохранены в Firestore (app_data/vereya_guide)');
+        return true;
+      } catch (err) {
+        const code = err && err.code ? err.code : '';
+        const errMsg = code === 'permission-denied'
+          ? 'Ошибка прав доступа Firestore (проверьте Rules в консоли Firebase)'
+          : `Ошибка записи в Firestore: ${err.message || code || 'нет сети'}`;
+        setCloudStatus('error', errMsg);
+        showToast(errMsg);
+        return false;
+      }
+    }
+
+    window.onFirestoreSnapshotData = function(exists, data) {
+      if (exists && data) {
+        applyCloudSnapshot(data);
+        setCloudStatus('connected', 'Подключено к Firestore (app_data/vereya_guide)');
+      } else {
+        setCloudStatus('connected', 'Firestore подключён (документ app_data/vereya_guide будет создан при сохранении)');
+      }
+    };
+
+    window.onFirestoreSnapshotError = function(err) {
+      const code = err && err.code ? err.code : '';
+      setCloudStatus('error', code === 'permission-denied'
+        ? 'Нет прав чтения Firestore (app_data/vereya_guide)'
+        : 'Оффлайн-режим (используется локальный кэш)');
+    };
+
+    function applySocialLinks() {
+      const tg = state.settings.telegramUrl || DEFAULT_SETTINGS.telegramUrl;
+      const vk = state.settings.vkUrl || DEFAULT_SETTINGS.vkUrl;
+      ['sidebarTgLink', 'footerTgLink'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = tg;
+      });
+      ['sidebarVkLink', 'footerVkLink', 'sidebarWriteAdminBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = vk;
+      });
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.remove('show'), 3200);
+    }
+
+    function getCategoryMeta(catId) {
+      return state.categories.find(c => c.id === catId) || state.categories[0] || DEFAULT_CATEGORIES[0];
+    }
+
+    // =========================================================================
+    // 5. НАВИГАЦИЯ И БОКОВОЕ МЕНЮ
+    // =========================================================================
+    function toggleMobileSidebar(forceClose) {
+      const sb = document.getElementById('sidebarNav');
+      if (!sb) return;
+      if (forceClose === true) sb.classList.remove('open');
+      else sb.classList.toggle('open');
+    }
+
+    function navigateTo(viewId) {
+      state.view = viewId;
+      state.searchQuery = '';
+      const searchInput = document.getElementById('globalSearchInput');
+      if (searchInput) searchInput.value = '';
+      const clearBtn = document.getElementById('searchClearBtn');
+      if (clearBtn) clearBtn.style.display = 'none';
+
+      toggleMobileSidebar(true);
+      renderSidebar();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleGlobalSearch(q) {
+      state.searchQuery = String(q || '').trim();
+      const clearBtn = document.getElementById('searchClearBtn');
+      if (clearBtn) clearBtn.style.display = state.searchQuery ? 'block' : 'none';
+      renderMain();
+    }
+
+    function clearGlobalSearch() {
+      state.searchQuery = '';
+      const searchInput = document.getElementById('globalSearchInput');
+      if (searchInput) searchInput.value = '';
+      const clearBtn = document.getElementById('searchClearBtn');
+      if (clearBtn) clearBtn.style.display = 'none';
+      renderMain();
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('sidebarMenuContainer');
+      if (!container) return;
+
+      const totalObjects = state.items.length;
+      const totalPhotos = state.gallery.length;
+      const catCount = state.categories.length;
+
+      let html = `
+        <button type="button" class="nav-item ${state.view === 'home' ? 'active' : ''}" onclick="navigateTo('home')">
+          <span class="nav-item-left">
+            <span class="nav-icon-badge nav-icon" style="color:var(--pine);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
+            <span class="nav-item-title">Главная путеводителя</span>
+          </span>
+        </button>
+
+        <div class="nav-group-label">Разделы города (${catCount})</div>
+      `;
+
+      state.categories.forEach(cat => {
+        const count = state.items.filter(i => i.category === cat.id).length;
+        const active = state.view === cat.id ? 'active' : '';
+        html += `
+          <button type="button" class="nav-item ${active}" onclick="navigateTo('${cat.id}')">
+            <span class="nav-item-left">
+              <span class="nav-icon-badge nav-icon">
+                ${getCategoryIcon(cat.iconId || cat.id, 22)}
+              </span>
+              <span class="nav-item-title">${escapeHtml(cat.name)}</span>
+            </span>
+            <span class="nav-badge">${count}</span>
+          </button>
+        `;
+      });
+
+      html += `
+        <div class="nav-group-label">Медиа и карта</div>
+        <button type="button" class="nav-item ${state.view === 'gallery' ? 'active' : ''}" onclick="navigateTo('gallery')">
+          <span class="nav-item-left">
+            <span class="nav-icon-badge nav-icon" style="color:var(--pine);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </span>
+            <span class="nav-item-title">Фотогалерея</span>
+          </span>
+          <span class="nav-badge">${totalPhotos}</span>
+        </button>
+
+        <button type="button" class="nav-item ${state.view === 'map' ? 'active' : ''}" onclick="navigateTo('map')">
+          <span class="nav-item-left">
+            <span class="nav-icon-badge nav-icon" style="color:var(--terracotta);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span class="nav-item-title">Интерактивная карта города</span>
+          </span>
+          <span class="nav-badge">${totalObjects}</span>
+        </button>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 6. РЕНДЕР ОСНОВНОЙ ОБЛАСТИ
+    // =========================================================================
+    function renderMain() {
+      const container = document.getElementById('mainContent');
+      if (!container) return;
+
+      if (state.searchQuery) {
+        renderSearchResults(container, state.searchQuery);
+        return;
+      }
+
+      if (state.view === 'home') renderHomeView(container);
+      else if (state.view === 'map') renderMapView(container);
+      else if (state.view === 'gallery') renderGalleryView(container);
+      else if (state.view === 'admin') renderAdminView(container);
+      else renderCategoryView(container, state.view);
+    }
+
+    // --- ГЛАВНАЯ СТРАНИЦА ---
+    function renderHomeView(container) {
+      let catsHtml = state.categories.map(cat => {
+        const count = state.items.filter(i => i.category === cat.id).length;
+        return `
+          <button type="button" class="cat-card" onclick="navigateTo('${cat.id}')">
+            <div class="cat-card-top">
+              <span class="cat-icon-box">
+                ${getCategoryIcon(cat.iconId || cat.id, 36)}
+              </span>
+              <span class="cat-count-pill">${count}</span>
+            </div>
+            <div>
+              <h3 class="cat-name">${escapeHtml(cat.name)}</h3>
+              <p class="cat-desc">${escapeHtml(cat.desc || '')}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <section class="hero-card">
+          <div class="hero-badge">Основан в 1371 году • Московская область</div>
+          <h1 class="hero-title">Добро пожаловать в путеводитель «Наша Верея»</h1>
+          <p class="hero-text">
+            Полный справочник самого живописного исторического города Подмосковья: древний кремль, храмы, берега реки Протвы, музей, учреждения, магазины, транспорт и интерактивная карта всех объектов.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-terracotta icon-sm" onclick="navigateTo('map')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Интерактивная карта города</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="section-header">
+          <h2 class="section-title">Разделы путеводителя (${state.categories.length})</h2>
+          <span style="font-size:13px; color:var(--ink-muted);">Нажмите на раздел для просмотра мест, адресов и фото</span>
+        </div>
+
+        <div class="categories-grid">${catsHtml}</div>
+      `;
+    }
+
+    // --- СТРАНИЦА РАЗДЕЛА ---
+    function renderCategoryView(container, catId) {
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) {
+        navigateTo('home');
+        return;
+      }
+      const items = state.items.filter(i => i.category === cat.id);
+
+      container.innerHTML = `
+        <div style="background:#FFFFFF; border:1px solid var(--border-soft); border-radius:var(--radius-lg); overflow:hidden; margin-bottom:20px; box-shadow:var(--shadow-xs);">
+          <div style="height:82px; background:${cat.grad}; padding:16px 24px; display:flex; align-items:flex-end; justify-content:space-between;">
+            <div style="color:#FFFFFF; font-size:12.5px; font-weight:600;">
+              <span style="cursor:pointer; text-decoration:underline;" onclick="navigateTo('home')">Главная</span> / ${escapeHtml(cat.name)}
+            </div>
+            <span style="background:rgba(255,255,255,0.94); color:var(--ink); padding:4px 12px; border-radius:999px; font-size:12px; font-weight:700;">
+              Объектов: ${items.length}
+            </span>
+          </div>
+          <div style="padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div class="cat-icon-box">
+                ${getCategoryIcon(cat.iconId || cat.id, 36)}
+              </div>
+              <div>
+                <h1 style="margin:0; font-size:24px; font-weight:800;">${escapeHtml(cat.name)}</h1>
+                <p style="margin:4px 0 0; font-size:13.5px; color:var(--ink-muted);">${escapeHtml(cat.desc || '')}</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-terracotta btn-sm" onclick="openMapFiltered('${cat.id}')">Показать на карте</button>
+              <button type="button" class="btn btn-pine btn-sm" onclick="openAdminAdd('${cat.id}')">+ Добавить объект</button>
+            </div>
+          </div>
+        </div>
+
+        ${items.length === 0
+          ? `<div style="background:#FFFFFF; border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:36px; text-align:center;">
+              <p style="margin:0 0 12px; color:var(--ink-muted);">В этом разделе пока нет записей.</p>
+              <button type="button" class="btn btn-pine" onclick="openAdminAdd('${cat.id}')">Добавить первый объект</button>
+            </div>`
+          : `<div class="objects-grid">${items.map(renderObjectCard).join('')}</div>`
+        }
+      `;
+    }
+
+    function renderObjectCard(item) {
+      const cat = getCategoryMeta(item.category);
+      const userPhotos = Array.isArray(item.photos) ? item.photos : [];
+      const hasUserPhoto = userPhotos.length > 0 && userPhotos[0].url;
+      const imgUrl = hasUserPhoto
+        ? userPhotos[0].url
+        : createIllustrationDataUri(item.theme || 'kremlin', item.title, item.address || cat.name);
+      const hasCoords = item.showOnMap !== false && isFinite(Number(item.lat)) && isFinite(Number(item.lng));
+
+      return `
+        <article class="obj-card">
+          <div class="obj-cover" onclick="openObjectModal('${item.id}')">
+            <img src="${imgUrl}" alt="${escapeHtml(item.title)}" />
+            <span class="obj-cat-tag" style="color:${cat.color}">${escapeHtml(cat.name)}</span>
+            ${userPhotos.length > 1 ? `<span class="obj-photo-count">Фото: ${userPhotos.length}</span>` : ''}
+          </div>
+          <div class="obj-body">
+            <div>
+              <h3 class="obj-title" onclick="openObjectModal('${item.id}')">${escapeHtml(item.title)}</h3>
+              <p class="obj-short">${escapeHtml(item.shortDesc || item.description || '')}</p>
+              <div class="obj-meta-list">
+                ${item.address ? `<div class="obj-meta-row"><strong>Адрес:</strong> <span>${escapeHtml(item.address)}</span></div>` : ''}
+                ${item.hours ? `<div class="obj-meta-row"><strong>Режим:</strong> <span>${escapeHtml(item.hours)}</span></div>` : ''}
+                ${item.phone ? `<div class="obj-meta-row"><strong>Тел.:</strong> <span>${escapeHtml(item.phone)}</span></div>` : ''}
+              </div>
+            </div>
+
+            <div class="obj-footer">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openObjectModal('${item.id}')">Подробнее</button>
+              ${hasCoords ? `<button type="button" class="btn btn-terracotta btn-sm" onclick="focusOnMap('${item.id}')">На карте</button>` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // --- РЕЗУЛЬТАТЫ ПОИСКА ---
+    function renderSearchResults(container, query) {
+      const q = query.toLowerCase();
+      const found = state.items.filter(item => {
+        const cat = getCategoryMeta(item.category);
+        return (
+          (item.title && item.title.toLowerCase().includes(q)) ||
+          (item.shortDesc && item.shortDesc.toLowerCase().includes(q)) ||
+          (item.description && item.description.toLowerCase().includes(q)) ||
+          (item.address && item.address.toLowerCase().includes(q)) ||
+          (item.tags && item.tags.toLowerCase().includes(q)) ||
+          cat.name.toLowerCase().includes(q)
+        );
+      });
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Результаты поиска: «${escapeHtml(query)}»</h1>
+            <div style="font-size:13px; color:var(--ink-muted);">Найдено объектов: ${found.length}</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearGlobalSearch()">Сбросить поиск</button>
+        </div>
+        ${found.length === 0
+          ? `<div style="background:#FFFFFF; border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:32px; text-align:center; color:var(--ink-muted);">По вашему запросу ничего не найдено.</div>`
+          : `<div class="objects-grid">${found.map(renderObjectCard).join('')}</div>`
+        }
+      `;
+    }
+
+    // =========================================================================
+    // 7. ИНТЕРАКТИВНАЯ КАРТА ГОРОДА (ЯНДЕКС.КАРТЫ API 2.1)
+    // =========================================================================
+    let ymapsReadyPromise = null;
+    let mainYandexMap = null;
+    let focusItemIdAfterLoad = null;
+    let focusCoordsAfterLoad = null;
+
+    function ensureYandexMapsLoaded() {
+      if (window.ymaps && typeof window.ymaps.ready === 'function') {
+        return new Promise(resolve => window.ymaps.ready(() => resolve(window.ymaps)));
+      }
+      if (ymapsReadyPromise) return ymapsReadyPromise;
+
+      ymapsReadyPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        const keyPart = state.settings.mapApiKey ? `&apikey=${encodeURIComponent(state.settings.mapApiKey)}` : '';
+        script.src = `https://api-maps.yandex.ru/2.1/?lang=ru_RU${keyPart}`;
+        script.async = true;
+        script.onload = () => {
+          if (window.ymaps && typeof window.ymaps.ready === 'function') {
+            window.ymaps.ready(() => resolve(window.ymaps));
+          } else {
+            reject(new Error('API карты не инициализировано'));
+          }
+        };
+        script.onerror = () => reject(new Error('Не удалось загрузить скрипт карты'));
+        document.head.appendChild(script);
+      });
+      return ymapsReadyPromise;
+    }
+
+    function openMapFiltered(catId) {
+      state.mapFilterCategory = catId || 'all';
+      navigateTo('map');
+    }
+
+    function focusOnMap(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      state.mapFilterCategory = 'all';
+      focusItemIdAfterLoad = itemId;
+      navigateTo('map');
+    }
+
+    function focusCoordsOnMap(lat, lng) {
+      if (!isFinite(Number(lat)) || !isFinite(Number(lng))) return;
+      state.mapFilterCategory = 'all';
+      focusCoordsAfterLoad = [Number(lat), Number(lng)];
+      navigateTo('map');
+    }
+
+    function renderMapView(container) {
+      const filteredItems = state.items.filter(item => {
+        if (item.showOnMap === false) return false;
+        if (!isFinite(Number(item.lat)) || !isFinite(Number(item.lng))) return false;
+        if (state.mapFilterCategory !== 'all' && item.category !== state.mapFilterCategory) return false;
+        return true;
+      });
+
+      const optionsHtml = `<option value="all">Все разделы (${state.items.filter(i => i.showOnMap !== false).length})</option>` +
+        state.categories.map(c => {
+          const cnt = state.items.filter(i => i.category === c.id && i.showOnMap !== false).length;
+          return `<option value="${c.id}" ${state.mapFilterCategory === c.id ? 'selected' : ''}>${escapeHtml(c.name)} (${cnt})</option>`;
+        }).join('');
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Интерактивная карта города</h1>
+            <div style="font-size:13px; color:var(--ink-muted);">Все объекты из ${state.categories.length} разделов справочника с адресами, фото и маршрутами</div>
+          </div>
+          <button type="button" class="btn btn-pine btn-sm" onclick="navigateTo('admin')">+ Добавить объект на карту</button>
+        </div>
+
+        <div class="map-wrapper">
+          <div class="map-toolbar">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <label for="mapCatFilter" style="font-weight:700; font-size:13px;">Фильтр раздела:</label>
+              <select id="mapCatFilter" class="form-select" style="width:auto; min-width:230px;" onchange="changeMapFilter(this.value)">
+                ${optionsHtml}
+              </select>
+            </div>
+            <div style="font-size:12.5px; color:var(--ink-muted);">
+              Показано меток: <strong>${filteredItems.length}</strong>
+            </div>
+          </div>
+
+          <div id="yandexMapCanvas" class="map-canvas-box">
+            <div id="mapLoadingOverlay" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px; color:var(--ink-muted); font-weight:600;">
+              Загрузка Интерактивной карты города...
+            </div>
+          </div>
+
+          <div class="map-fallback-box">
+            <div style="font-size:13px; color:var(--ink-muted); margin-bottom:10px;">
+              Нажмите на любую метку на карте для просмотра карточки объекта или выберите место из списка ниже:
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+              ${filteredItems.map(it => `
+                <button type="button" class="btn btn-outline btn-sm" onclick="panMainMapTo('${it.id}')">${escapeHtml(it.title)}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      initMainYandexMap(filteredItems);
+    }
+
+    function changeMapFilter(catId) {
+      state.mapFilterCategory = catId;
+      renderMain();
+    }
+
+    function initMainYandexMap(itemsToShow) {
+      const mapEl = document.getElementById('yandexMapCanvas');
+      if (!mapEl) return;
+
+      ensureYandexMapsLoaded()
+        .then(ymaps => {
+          const overlay = document.getElementById('mapLoadingOverlay');
+          if (overlay) overlay.remove();
+
+          if (mainYandexMap) {
+            try { mainYandexMap.destroy(); } catch (e) {}
+            mainYandexMap = null;
+          }
+
+          mainYandexMap = new ymaps.Map('yandexMapCanvas', {
+            center: VEREYA_CENTER,
+            zoom: 14,
+            controls: ['zoomControl', 'typeSelector', 'fullscreenControl', 'geolocationControl']
+          });
+
+          const clusterer = new ymaps.Clusterer({
+            preset: 'islands#darkGreenClusterIcons',
+            groupByCoordinates: false,
+            clusterDisableClickZoom: false
+          });
+
+          const placemarks = [];
+          let targetPlacemark = null;
+
+          itemsToShow.forEach(item => {
+            const cat = getCategoryMeta(item.category);
+            const coords = [Number(item.lat), Number(item.lng)];
+            const routeUrl = `https://yandex.ru/maps/?rtext=~${coords[0]},${coords[1]}&rtt=auto`;
+            const userPhotos = Array.isArray(item.photos) ? item.photos : [];
+            const photoUrl = userPhotos.length > 0 && userPhotos[0].url
+              ? userPhotos[0].url
+              : createIllustrationDataUri(item.theme || 'kremlin', item.title, item.address || cat.name);
+
+            const balloonHtml = `
+              <div style="font-family:sans-serif; max-width:260px; padding:4px;">
+                <img src="${photoUrl}" style="width:100%; height:96px; object-fit:cover; border-radius:8px; margin-bottom:6px; display:block;" />
+                <div style="font-size:11px; font-weight:700; color:${cat.color}; margin-bottom:3px;">${escapeHtml(cat.name)}</div>
+                <div style="font-size:14px; font-weight:800; color:#1F2421; margin-bottom:5px;">${escapeHtml(item.title)}</div>
+                <div style="font-size:12px; color:#5C635E; margin-bottom:6px;">${escapeHtml(item.shortDesc || '')}</div>
+                ${item.address ? `<div style="font-size:11.5px; margin-bottom:4px;"><b>Адрес:</b> ${escapeHtml(item.address)}</div>` : ''}
+                ${item.phone ? `<div style="font-size:11.5px; margin-bottom:6px;"><b>Тел.:</b> ${escapeHtml(item.phone)}</div>` : ''}
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" onclick="openObjectModal('${item.id}')" style="background:#4B7C4B; color:#fff; border:none; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:600; cursor:pointer;">Подробнее</button>
+                  <a href="${routeUrl}" target="_blank" rel="noopener noreferrer" style="background:#B85143; color:#fff; text-decoration:none; border-radius:6px; padding:5px 10px; font-size:12px; font-weight:600;">Маршрут</a>
+                </div>
+              </div>
+            `;
+
+            const pm = new ymaps.Placemark(coords, {
+              hintContent: item.title,
+              balloonContentBody: balloonHtml
+            }, {
+              iconColor: cat.color || '#B85143'
+            });
+
+            placemarks.push(pm);
+            if (focusItemIdAfterLoad === item.id) {
+              targetPlacemark = pm;
+            }
+          });
+
+          clusterer.add(placemarks);
+          mainYandexMap.geoObjects.add(clusterer);
+
+          if (targetPlacemark) {
+            const c = targetPlacemark.geometry.getCoordinates();
+            mainYandexMap.setCenter(c, 17);
+            setTimeout(() => {
+              try { targetPlacemark.balloon.open(); } catch (e) {}
+            }, 300);
+            focusItemIdAfterLoad = null;
+          } else if (focusCoordsAfterLoad) {
+            mainYandexMap.setCenter(focusCoordsAfterLoad, 17);
+            focusCoordsAfterLoad = null;
+          }
+        })
+        .catch(() => {
+          const overlay = document.getElementById('mapLoadingOverlay');
+          if (overlay) {
+            overlay.innerHTML = `
+              <div style="max-width:440px; text-align:center; padding:16px;">
+                <div style="color:var(--terracotta); font-weight:800; margin-bottom:6px;">Не удалось загрузить Интерактивную карту города</div>
+                <div style="font-size:13px; color:var(--ink-muted); margin-bottom:12px;">Проверьте подключение к интернету или откройте карту Вереи во внешней вкладке, а также выберите любой объект из списка ниже.</div>
+                <a href="https://yandex.ru/maps/?ll=36.1835%2C55.3445&z=14" target="_blank" rel="noopener noreferrer" class="btn btn-terracotta btn-sm">Открыть Верею на Яндекс.Картах</a>
+              </div>
+            `;
+          }
+        });
+    }
+
+    function panMainMapTo(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      if (mainYandexMap) {
+        mainYandexMap.setCenter([Number(item.lat), Number(item.lng)], 17, { duration: 300 });
+      }
+      openObjectModal(itemId);
+    }
+
+    // =========================================================================
+    // 8. ФОТОГАЛЕРЕЯ И ЛАЙТБОКС С ПЕРЕЛИСТЫВАНИЕМ
+    // =========================================================================
+    function getFilteredGalleryList() {
+      return state.galleryFilter === 'Все'
+        ? state.gallery
+        : state.gallery.filter(g => g.rubric === state.galleryFilter);
+    }
+
+    function renderGalleryView(container) {
+      const rubrics = ['Все', 'Виды города', 'Достопримечательности', 'Природа и Протва', 'Мероприятия и ДК', 'История и архитектура'];
+      const list = getFilteredGalleryList();
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Фотогалерея города Верея</h1>
+            <div style="font-size:13px; color:var(--ink-muted);">Живописные панорамы, храмы, берега Протвы и события города</div>
+          </div>
+          <button type="button" class="btn btn-pine btn-sm" onclick="openAdminGallery()">+ Добавить фото</button>
+        </div>
+
+        <div class="gallery-filters">
+          ${rubrics.map(r => `
+            <button type="button" class="filter-chip ${state.galleryFilter === r ? 'active' : ''}" onclick="setGalleryFilter('${r}')">${r}</button>
+          `).join('')}
+        </div>
+
+        <div class="gallery-grid">
+          ${list.map((photo, idx) => {
+            const imgSrc = photo.image || createIllustrationDataUri(photo.theme || 'kremlin', photo.title, photo.location || 'г. Верея');
+            return `
+              <div class="gallery-card" onclick="openPhotoLightbox(${idx})">
+                <div class="gallery-thumb">
+                  <img src="${imgSrc}" alt="${escapeHtml(photo.title)}" />
+                  <span class="obj-cat-tag">${escapeHtml(photo.rubric || 'Виды города')}</span>
+                </div>
+                <div style="padding:13px 15px;">
+                  <div style="font-weight:700; font-size:15px; margin-bottom:4px;">${escapeHtml(photo.title)}</div>
+                  <div style="font-size:12.5px; color:var(--ink-muted);">${escapeHtml(photo.location || 'г. Верея')}</div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function setGalleryFilter(r) {
+      state.galleryFilter = r;
+      renderMain();
+    }
+
+    function openPhotoLightbox(index) {
+      const list = getFilteredGalleryList();
+      if (!list.length) return;
+      state.lightboxIndex = (index + list.length) % list.length;
+      const photo = list[state.lightboxIndex];
+      const imgSrc = photo.image || createIllustrationDataUri(photo.theme || 'kremlin', photo.title, photo.location || 'г. Верея');
+      const modal = document.getElementById('detailModal');
+      const body = document.getElementById('detailModalBody');
+
+      body.innerHTML = `
+        <div style="position:relative; background:#1F2421;">
+          <img src="${imgSrc}" alt="${escapeHtml(photo.title)}" style="width:100%; max-height:62vh; object-fit:contain; display:block; margin:0 auto;" />
+          <button type="button" onclick="closeModal()" style="position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:999px; border:none; background:rgba(255,255,255,0.92); font-size:18px; font-weight:700; cursor:pointer;">✕</button>
+          ${list.length > 1 ? `
+            <button type="button" onclick="openPhotoLightbox(${state.lightboxIndex - 1})" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:999px; border:none; background:rgba(255,255,255,0.9); font-size:18px; font-weight:800; cursor:pointer;">‹</button>
+            <button type="button" onclick="openPhotoLightbox(${state.lightboxIndex + 1})" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:999px; border:none; background:rgba(255,255,255,0.9); font-size:18px; font-weight:800; cursor:pointer;">›</button>
+          ` : ''}
+        </div>
+        <div style="padding:20px 24px;">
+          <div style="font-size:12px; font-weight:700; color:var(--pine); margin-bottom:4px;">
+            ${escapeHtml(photo.rubric || 'Фотогалерея')} • ${escapeHtml(photo.date || '')} (${state.lightboxIndex + 1} из ${list.length})
+          </div>
+          <h2 style="margin:0 0 8px; font-size:20px;">${escapeHtml(photo.title)}</h2>
+          <p style="margin:0 0 12px; color:var(--ink-muted); font-size:14px;">${escapeHtml(photo.description || '')}</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            ${photo.location ? `<div style="font-size:13px; color:var(--ink);"><strong>Место съёмки:</strong> ${escapeHtml(photo.location)}</div>` : '<span></span>'}
+            ${isFinite(Number(photo.lat)) && isFinite(Number(photo.lng))
+              ? `<button type="button" class="btn btn-terracotta btn-sm" onclick="closeModal(); focusCoordsOnMap(${photo.lat}, ${photo.lng})">Показать на карте</button>`
+              : ''}
+          </div>
+        </div>
+      `;
+      modal.classList.add('open');
+    }
+
+    // =========================================================================
+    // 9. МОДАЛЬНОЕ ОКНО ПОДРОБНОГО ПРОСМОТРА ОБЪЕКТА
+    // =========================================================================
+    function openObjectModal(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      const cat = getCategoryMeta(item.category);
+      const photos = Array.isArray(item.photos) ? item.photos : [];
+      const mainImg = photos.length > 0 && photos[0].url
+        ? photos[0].url
+        : createIllustrationDataUri(item.theme || 'kremlin', item.title, item.address || cat.name);
+      const hasCoords = item.showOnMap !== false && isFinite(Number(item.lat)) && isFinite(Number(item.lng));
+      const routeUrl = hasCoords ? `https://yandex.ru/maps/?rtext=~${item.lat},${item.lng}&rtt=auto` : '';
+
+      const thumbsHtml = photos.length > 1
+        ? `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            ${photos.map((p, idx) => `
+              <img src="${p.url}" alt="Фото ${idx + 1}" onclick="document.getElementById('modalMainPhoto').src='${p.url}'"
+                   style="width:76px; height:58px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid var(--border-soft);" />
+            `).join('')}
+           </div>`
+        : '';
+
+      const modal = document.getElementById('detailModal');
+      const body = document.getElementById('detailModalBody');
+
+      body.innerHTML = `
+        <div style="position:relative; background:var(--bg-cream-alt);">
+          <img id="modalMainPhoto" src="${mainImg}" alt="${escapeHtml(item.title)}" style="width:100%; max-height:320px; object-fit:cover; display:block;" />
+          <button type="button" onclick="closeModal()" style="position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:999px; border:none; background:rgba(255,255,255,0.94); font-size:18px; font-weight:700; cursor:pointer;">✕</button>
+          <span class="obj-cat-tag" style="color:${cat.color}">${escapeHtml(cat.name)}</span>
+        </div>
+
+        <div style="padding:22px 24px;">
+          <h2 style="margin:0 0 8px; font-size:22px; font-weight:800;">${escapeHtml(item.title)}</h2>
+          ${thumbsHtml}
+          <p style="margin:14px 0 16px; color:var(--ink); font-size:14.5px; line-height:1.6;">
+            ${escapeHtml(item.description || item.shortDesc || '')}
+          </p>
+
+          <div class="obj-meta-list" style="margin-bottom:18px;">
+            ${item.address ? `<div class="obj-meta-row"><strong>Адрес:</strong> <span>${escapeHtml(item.address)}</span></div>` : ''}
+            ${item.hours ? `<div class="obj-meta-row"><strong>Режим работы:</strong> <span>${escapeHtml(item.hours)}</span></div>` : ''}
+            ${item.phone ? `<div class="obj-meta-row"><strong>Телефон:</strong> <a href="tel:${escapeHtml(item.phone)}" style="color:var(--pine); font-weight:600;">${escapeHtml(item.phone)}</a></div>` : ''}
+            ${item.tags ? `<div class="obj-meta-row"><strong>Теги:</strong> <span>${escapeHtml(item.tags)}</span></div>` : ''}
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${hasCoords ? `<button type="button" class="btn btn-terracotta btn-sm" onclick="closeModal(); focusOnMap('${item.id}')">Показать на карте</button>` : ''}
+              ${hasCoords ? `<a href="${routeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Построить маршрут</a>` : ''}
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal(); openAdminEdit('${item.id}')">Редактировать</button>
+          </div>
+        </div>
+      `;
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    // =========================================================================
+    // 10. КАБИНЕТ АДМИНИСТРАТОРА (PIN: 1234) + УПРАВЛЕНИЕ РАЗДЕЛАМИ
+    // =========================================================================
+    let adminMiniMap = null;
+    let adminMiniMarker = null;
+
+    function openAdminAdd(catId) {
+      state.adminTab = 'objects';
+      state.editingItemId = null;
+      state.draftPhotos = [];
+      state.draftLat = VEREYA_CENTER[0];
+      state.draftLng = VEREYA_CENTER[1];
+      state._preselectCategory = catId || (state.categories[0] ? state.categories[0].id : 'sights');
+      navigateTo('admin');
+    }
+
+    function openAdminEdit(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+      state.adminTab = 'objects';
+      state.editingItemId = item.id;
+      state.draftPhotos = Array.isArray(item.photos) ? JSON.parse(JSON.stringify(item.photos)) : [];
+      state.draftLat = isFinite(Number(item.lat)) ? Number(item.lat) : VEREYA_CENTER[0];
+      state.draftLng = isFinite(Number(item.lng)) ? Number(item.lng) : VEREYA_CENTER[1];
+      navigateTo('admin');
+    }
+
+    function openAdminGallery() {
+      state.adminTab = 'gallery';
+      navigateTo('admin');
+    }
+
+    function renderAdminView(container) {
+      if (!state.adminAuthenticated) {
+        container.innerHTML = `
+          <div class="admin-panel" style="max-width:420px; margin:30px auto; text-align:center;">
+            <h1 style="margin:0 0 8px; font-size:22px; font-weight:800;">Кабинет администратора</h1>
+            <p style="margin:0 0 18px; font-size:13.5px; color:var(--ink-muted);">
+              Введите PIN-код администратора для управления разделами, фотогалереей и объектами на Интерактивной карте города (по умолчанию: <strong>1234</strong>).
+            </p>
+            <input id="adminPinInput" type="password" class="form-input" placeholder="Введите PIN-код" style="text-align:center; font-size:18px; letter-spacing:4px; margin-bottom:12px;"
+                   onkeydown="if(event.key==='Enter') checkAdminPin()" />
+            <button type="button" class="btn btn-pine" style="width:100%;" onclick="checkAdminPin()">Войти в кабинет</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Кабинет администратора «Наша Верея»</h1>
+            <div style="font-size:13px; color:var(--ink-muted);">Создание и удаление разделов, редактирование объектов и синхронизация с Cloud Firestore</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="firestoreStatusBadge" style="font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; background:var(--pine-light); color:var(--pine-dark); border:1px solid var(--pine);">
+              ${escapeHtml(state.cloudStatusText)}
+            </span>
+            <button type="button" class="btn btn-terracotta btn-sm" onclick="syncGuideToFirestore(true)">Сохранить в облако</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="logoutAdmin()">Выйти</button>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-tabs">
+            <button type="button" class="btn ${state.adminTab === 'objects' ? 'btn-pine' : 'btn-outline'} btn-sm" onclick="switchAdminTab('objects')">Объекты и услуги (${state.items.length})</button>
+            <button type="button" class="btn ${state.adminTab === 'categories' ? 'btn-pine' : 'btn-outline'} btn-sm" onclick="switchAdminTab('categories')">Разделы (${state.categories.length})</button>
+            <button type="button" class="btn ${state.adminTab === 'gallery' ? 'btn-pine' : 'btn-outline'} btn-sm" onclick="switchAdminTab('gallery')">Фотогалерея города</button>
+            <button type="button" class="btn ${state.adminTab === 'settings' ? 'btn-pine' : 'btn-outline'} btn-sm" onclick="switchAdminTab('settings')">Соцсети, настройки и JSON</button>
+          </div>
+
+          <div id="adminTabBody"></div>
+        </div>
+      `;
+
+      const tabBody = document.getElementById('adminTabBody');
+      if (state.adminTab === 'objects') renderAdminObjectsTab(tabBody);
+      else if (state.adminTab === 'categories') renderAdminCategoriesTab(tabBody);
+      else if (state.adminTab === 'gallery') renderAdminGalleryTab(tabBody);
+      else renderAdminSettingsTab(tabBody);
+    }
+
+    function checkAdminPin() {
+      const val = (document.getElementById('adminPinInput')?.value || '').trim();
+      if (val === (state.settings.adminPin || '1234')) {
+        state.adminAuthenticated = true;
+        renderMain();
+        showToast('Вход выполнен');
+      } else {
+        showToast('Неверный PIN-код (по умолчанию 1234)');
+      }
+    }
+
+    function logoutAdmin() {
+      state.adminAuthenticated = false;
+      renderMain();
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      renderMain();
+    }
+
+    // --- ВКЛАДКА УПРАВЛЕНИЯ РАЗДЕЛАМИ (СОЗДАНИЕ, СОРТИРОВКА И УДАЛЕНИЕ) ---
+    function renderAdminCategoriesTab(el) {
+      el.innerHTML = `
+        <div style="background:var(--bg-cream); border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:18px; margin-bottom:22px;">
+          <h2 style="margin:0 0 12px; font-size:17px; font-weight:800;">Создать новый раздел справочника</h2>
+          <div class="form-grid">
+            <div>
+              <label class="form-label">Название нового раздела *</label>
+              <input id="newCatName" type="text" class="form-input" placeholder="Например: Аптеки и оптика" />
+            </div>
+
+            <div>
+              <label class="form-label">Цветовой акцент раздела и меток на карте</label>
+              <select id="newCatColor" class="form-select">
+                <option value="#4B7C4B">Хвойно-зелёный (#4B7C4B)</option>
+                <option value="#B85143">Терракотово-кирпичный (#B85143)</option>
+                <option value="#C48E28">Охристо-золотистый (#C48E28)</option>
+              </select>
+            </div>
+
+            <div class="form-full">
+              <label class="form-label">Краткое описание раздела</label>
+              <input id="newCatDesc" type="text" class="form-input" placeholder="Например: Круглосуточные аптеки и пункты выдачи лекарств в городе Верея" />
+            </div>
+
+            <div class="form-full">
+              <label class="form-label">Выберите иконку для нового раздела</label>
+              <div class="icon-picker-grid">
+                ${ICON_OPTIONS.map(opt => `
+                  <button type="button" class="icon-picker-item ${state.selectedNewCatIcon === opt.id ? 'selected' : ''}"
+                          title="${opt.label}" onclick="selectNewCategoryIcon('${opt.id}')">
+                    ${getCategoryIcon(opt.id, 32)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="form-full" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:6px;">
+              <button type="button" class="btn btn-pine" onclick="createNewCategory()">+ Создать раздел</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="restoreDefaultCategories()">Восстановить стандартные 18 разделов</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 12px; font-size:16px; font-weight:800;">Текущие разделы путеводителя (${state.categories.length})</h3>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${state.categories.map((cat, idx) => {
+            const count = state.items.filter(i => i.category === cat.id).length;
+            return `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border:1px solid var(--border-soft); border-radius:var(--radius-sm); background:#FFFFFF; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                  <span class="nav-icon-badge nav-icon">${getCategoryIcon(cat.iconId || cat.id, 22)}</span>
+                  <div style="min-width:0;">
+                    <div style="font-weight:800; font-size:14.5px; color:var(--ink);">${escapeHtml(cat.name)} <span style="font-weight:600; font-size:12px; color:var(--ink-muted);">(${count} об.)</span></div>
+                    <div style="font-size:12px; color:var(--ink-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:460px;">${escapeHtml(cat.desc || '')}</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <button type="button" class="btn btn-outline btn-sm" ${idx === 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="moveCategory(${idx}, -1)" title="Переместить выше">↑</button>
+                  <button type="button" class="btn btn-outline btn-sm" ${idx === state.categories.length - 1 ? 'disabled style="opacity:0.4;"' : ''} onclick="moveCategory(${idx}, 1)" title="Переместить ниже">↓</button>
+                  <button type="button" class="btn btn-ghost btn-sm" style="color:var(--terracotta);" onclick="deleteCategoryById('${cat.id}')">Удалить раздел</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function selectNewCategoryIcon(iconId) {
+      state.selectedNewCatIcon = iconId;
+      renderMain();
+    }
+
+    function createNewCategory() {
+      const name = (document.getElementById('newCatName')?.value || '').trim();
+      if (!name) {
+        showToast('Введите название нового раздела');
+        return;
+      }
+      const color = document.getElementById('newCatColor')?.value || '#4B7C4B';
+      const desc = (document.getElementById('newCatDesc')?.value || '').trim() || `Объекты и услуги раздела «${name}» в городе Верея.`;
+      const gradMap = {
+        '#4B7C4B': 'linear-gradient(135deg, #4B7C4B 0%, #6B9E55 100%)',
+        '#B85143': 'linear-gradient(135deg, #B85143 0%, #D9854B 100%)',
+        '#C48E28': 'linear-gradient(135deg, #C48E28 0%, #E6B34B 100%)'
+      };
+
+      const newCat = {
+        id: 'cat-' + Date.now(),
+        iconId: state.selectedNewCatIcon || 'sights',
+        name,
+        color,
+        grad: gradMap[color] || gradMap['#4B7C4B'],
+        desc
+      };
+
+      state.categories.push(newCat);
+      saveCategories();
+      renderSidebar();
+      renderMain();
+      showToast(`Раздел «${name}» успешно создан`);
+    }
+
+    function moveCategory(index, delta) {
+      const targetIndex = index + delta;
+      if (targetIndex < 0 || targetIndex >= state.categories.length) return;
+      const temp = state.categories[index];
+      state.categories[index] = state.categories[targetIndex];
+      state.categories[targetIndex] = temp;
+      saveCategories();
+      renderSidebar();
+      renderMain();
+    }
+
+    function deleteCategoryById(catId) {
+      const cat = state.categories.find(c => c.id === catId);
+      if (!cat) return;
+      if (state.categories.length <= 1) {
+        showToast('Нельзя удалить последний оставшийся раздел');
+        return;
+      }
+      const linkedCount = state.items.filter(i => i.category === catId).length;
+      const confirmMsg = linkedCount > 0
+        ? `Удалить раздел «${cat.name}» и все привязанные к нему объекты (${linkedCount} шт.)?`
+        : `Удалить пустой раздел «${cat.name}»?`;
+
+      if (!window.confirm(confirmMsg)) return;
+
+      state.categories = state.categories.filter(c => c.id !== catId);
+      state.items = state.items.filter(i => i.category !== catId);
+      if (state.mapFilterCategory === catId) state.mapFilterCategory = 'all';
+
+      saveCategories();
+      saveItems();
+      renderSidebar();
+      renderMain();
+      showToast(`Раздел «${cat.name}» удалён`);
+    }
+
+    function restoreDefaultCategories() {
+      state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+      saveCategories();
+      renderSidebar();
+      renderMain();
+      showToast('Стандартные 18 разделов восстановлены');
+    }
+
+    // --- ВКЛАДКА ОБЪЕКТЫ И УСЛУГИ ---
+    function renderAdminObjectsTab(el) {
+      const editingItem = state.editingItemId ? state.items.find(i => i.id === state.editingItemId) : null;
+      const fallbackCatId = state.categories[0] ? state.categories[0].id : 'sights';
+      const selectedCat = editingItem ? editingItem.category : (state._preselectCategory || fallbackCatId);
+
+      el.innerHTML = `
+        <div style="background:var(--bg-cream); border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:18px; margin-bottom:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+            <h2 style="margin:0; font-size:17px; font-weight:800;">
+              ${editingItem ? 'Редактирование объекта / услуги' : 'Добавить новый объект или услугу в раздел'}
+            </h2>
+            ${editingItem ? `<button type="button" class="btn btn-outline btn-sm" onclick="resetAdminForm()">Отменить редактирование</button>` : ''}
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label class="form-label">Раздел справочника *</label>
+              <select id="admCat" class="form-select">
+                ${state.categories.map(c => `<option value="${c.id}" ${c.id === selectedCat ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label">Название объекта или услуги *</label>
+              <input id="admTitle" type="text" class="form-input" placeholder="Например: Кафе «Верейский дворик»" value="${escapeHtml(editingItem?.title || '')}" />
+            </div>
+
+            <div class="form-full">
+              <label class="form-label">Краткое описание (для карточки и балуна на карте)</label>
+              <input id="admShortDesc" type="text" class="form-input" placeholder="Коротко о главном..." value="${escapeHtml(editingItem?.shortDesc || '')}" />
+            </div>
+
+            <div class="form-full">
+              <label class="form-label">Полное описание объекта, услуг, цен или истории</label>
+              <textarea id="admDesc" rows="3" class="form-textarea" placeholder="Подробное описание...">${escapeHtml(editingItem?.description || '')}</textarea>
+            </div>
+
+            <div>
+              <label class="form-label">Адрес в городе Верея (для автоматического отображения на карте)</label>
+              <div style="display:flex; gap:8px;">
+                <input id="admAddress" type="text" class="form-input" placeholder="г. Верея, пл. Советская, 10" value="${escapeHtml(editingItem?.address || 'г. Верея, ')}" />
+                <button type="button" class="btn btn-terracotta btn-sm" onclick="geocodeAdminAddress()">Найти на карте</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label">Координаты (Широта / Долгота)</label>
+              <div style="display:flex; gap:8px;">
+                <input id="admLat" type="number" step="0.000001" class="form-input" value="${state.draftLat}" onchange="updateDraftCoordsFromInputs()" />
+                <input id="admLng" type="number" step="0.000001" class="form-input" value="${state.draftLng}" onchange="updateDraftCoordsFromInputs()" />
+              </div>
+            </div>
+
+            <div class="form-full">
+              <label class="form-label">Уточнение точки на Интерактивной карте (кликните по карте или перетащите метку):</label>
+              <div id="adminMiniMapBox" class="mini-map-box"></div>
+            </div>
+
+            <div>
+              <label class="form-label">Телефон</label>
+              <input id="admPhone" type="text" class="form-input" placeholder="+7 (496) 346-..." value="${escapeHtml(editingItem?.phone || '')}" />
+            </div>
+
+            <div>
+              <label class="form-label">Режим работы</label>
+              <input id="admHours" type="text" class="form-input" placeholder="Ежедневно 09:00 – 20:00" value="${escapeHtml(editingItem?.hours || '')}" />
+            </div>
+
+            <div class="form-full">
+              <label class="form-label">Теги (через запятую)</label>
+              <input id="admTags" type="text" class="form-input" placeholder="Парковка, Экскурсии, Кофе" value="${escapeHtml(editingItem?.tags || '')}" />
+            </div>
+
+            <div class="form-full" style="background:#FFFFFF; border:1px solid var(--border-soft); border-radius:var(--radius-sm); padding:12px;">
+              <label class="form-label">Фотографии объекта или услуги (первое фото — обложка)</label>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <input type="file" id="admPhotoFile" accept="image/*" multiple onchange="handleAdminPhotoUpload(this.files)" style="font-size:13px;" />
+                <input type="text" id="admPhotoUrlInput" class="form-input" placeholder="Или вставьте ссылку URL на фото..." style="max-width:280px;" />
+                <button type="button" class="btn btn-outline btn-sm" onclick="addAdminPhotoByUrl()">Добавить по URL</button>
+              </div>
+              <div id="admPhotoPreviewList" class="photo-preview-list"></div>
+            </div>
+
+            <div class="form-full" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:6px;">
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; cursor:pointer;">
+                <input id="admShowOnMap" type="checkbox" ${editingItem?.showOnMap !== false ? 'checked' : ''} />
+                <span>Отображать объект на общей Интерактивной карте города</span>
+              </label>
+
+              <button type="button" class="btn btn-pine" onclick="saveAdminObject()">
+                ${editingItem ? 'Сохранить изменения' : 'Добавить объект в справочник'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 12px; font-size:16px; font-weight:800;">Все объекты справочника (${state.items.length})</h3>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${state.items.map(it => {
+            const cat = getCategoryMeta(it.category);
+            return `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border:1px solid var(--border-soft); border-radius:var(--radius-sm); background:#FFFFFF; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span class="nav-icon-badge nav-icon">${getCategoryIcon(cat.iconId || cat.id, 22)}</span>
+                  <div>
+                    <span style="font-size:11.5px; font-weight:700; color:${cat.color};">${escapeHtml(cat.name)}</span>
+                    <div style="font-weight:700; font-size:14.5px;">${escapeHtml(it.title)}</div>
+                    <div style="font-size:12px; color:var(--ink-muted);">${escapeHtml(it.address || 'Без адреса')}</div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="openAdminEdit('${it.id}')">Изменить</button>
+                  <button type="button" class="btn btn-ghost btn-sm" style="color:var(--terracotta);" onclick="deleteAdminObject('${it.id}')">Удалить</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      renderAdminPhotoPreviews();
+      initAdminMiniMap();
+    }
+
+    function renderAdminPhotoPreviews() {
+      const box = document.getElementById('admPhotoPreviewList');
+      if (!box) return;
+      if (state.draftPhotos.length === 0) {
+        box.innerHTML = '<div style="font-size:12px; color:var(--ink-subtle);">Фотографии не добавлены — будет использована фирменная иллюстрация раздела.</div>';
+        return;
+      }
+      box.innerHTML = state.draftPhotos.map((p, idx) => `
+        <div class="photo-preview-item ${idx === 0 ? 'is-cover' : ''}">
+          <img src="${p.url}" alt="Фото ${idx + 1}" />
+          <div class="photo-preview-actions">
+            ${idx > 0 ? `<button type="button" class="btn btn-ochre btn-sm" style="padding:2px 6px; font-size:11px;" onclick="setDraftCover(${idx})" title="Сделать обложкой">★</button>` : ''}
+            <button type="button" class="btn btn-terracotta btn-sm" style="padding:2px 6px; font-size:11px;" onclick="removeDraftPhoto(${idx})" title="Удалить">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 800;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAdminPhotoUpload(files) {
+      if (!files || !files.length) return;
+      for (const f of Array.from(files)) {
+        try {
+          const dataUrl = await compressImageFile(f);
+          state.draftPhotos.push({ url: dataUrl });
+        } catch (e) {}
+      }
+      renderAdminPhotoPreviews();
+      showToast('Фотографии загружены');
+    }
+
+    function addAdminPhotoByUrl() {
+      const inp = document.getElementById('admPhotoUrlInput');
+      const url = (inp?.value || '').trim();
+      if (!url) return;
+      state.draftPhotos.push({ url });
+      inp.value = '';
+      renderAdminPhotoPreviews();
+    }
+
+    function setDraftCover(idx) {
+      const [picked] = state.draftPhotos.splice(idx, 1);
+      if (picked) state.draftPhotos.unshift(picked);
+      renderAdminPhotoPreviews();
+    }
+
+    function removeDraftPhoto(idx) {
+      state.draftPhotos.splice(idx, 1);
+      renderAdminPhotoPreviews();
+    }
+
+    function initAdminMiniMap() {
+      const box = document.getElementById('adminMiniMapBox');
+      if (!box) return;
+
+      ensureYandexMapsLoaded()
+        .then(ymaps => {
+          if (adminMiniMap) {
+            try { adminMiniMap.destroy(); } catch (e) {}
+            adminMiniMap = null;
+          }
+          const startCoords = [Number(state.draftLat) || VEREYA_CENTER[0], Number(state.draftLng) || VEREYA_CENTER[1]];
+          adminMiniMap = new ymaps.Map('adminMiniMapBox', {
+            center: startCoords,
+            zoom: 16,
+            controls: ['zoomControl']
+          });
+
+          adminMiniMarker = new ymaps.Placemark(startCoords, {
+            hintContent: 'Перетащите метку в нужное место'
+          }, {
+            preset: 'islands#redDotIcon',
+            draggable: true
+          });
+
+          adminMiniMarker.events.add('dragend', () => {
+            const c = adminMiniMarker.geometry.getCoordinates();
+            setAdminCoords(c[0], c[1]);
+          });
+
+          adminMiniMap.events.add('click', e => {
+            const c = e.get('coords');
+            adminMiniMarker.geometry.setCoordinates(c);
+            setAdminCoords(c[0], c[1]);
+          });
+
+          adminMiniMap.geoObjects.add(adminMiniMarker);
+        })
+        .catch(() => {
+          box.innerHTML = '<div style="padding:20px; text-align:center; font-size:13px; color:var(--ink-muted);">Мини-карта временно недоступна оффлайн. Вы можете ввести координаты вручную или нажать «Найти на карте».</div>';
+        });
+    }
+
+    function setAdminCoords(lat, lng) {
+      state.draftLat = Number(Number(lat).toFixed(6));
+      state.draftLng = Number(Number(lng).toFixed(6));
+      const latEl = document.getElementById('admLat');
+      const lngEl = document.getElementById('admLng');
+      if (latEl) latEl.value = state.draftLat;
+      if (lngEl) lngEl.value = state.draftLng;
+    }
+
+    function updateDraftCoordsFromInputs() {
+      const lat = parseFloat(document.getElementById('admLat')?.value);
+      const lng = parseFloat(document.getElementById('admLng')?.value);
+      if (isFinite(lat) && isFinite(lng)) {
+        state.draftLat = lat;
+        state.draftLng = lng;
+        if (adminMiniMarker && adminMiniMap) {
+          adminMiniMarker.geometry.setCoordinates([lat, lng]);
+          adminMiniMap.setCenter([lat, lng]);
+        }
+      }
+    }
+
+    const VEREYA_STREETS_FALLBACK = {
+      'советская': [55.3438, 36.1835],
+      'кремлевский': [55.3448, 36.1812],
+      'кремлёвский': [55.3448, 36.1812],
+      'ленинская': [55.3422, 36.1858],
+      'кировская': [55.3436, 36.1865],
+      '1-я советская': [55.3435, 36.1818],
+      'набережная': [55.3458, 36.1802],
+      'боровская': [55.3412, 36.1789],
+      'дороховская': [55.3468, 36.1878],
+      'школьная': [55.3426, 36.1874],
+      'спартаковская': [55.3410, 36.1848],
+      'больничная': [55.3402, 36.1818],
+      'заречная': [55.3472, 36.1845]
+    };
+
+    function geocodeAdminAddress() {
+      const rawAddr = (document.getElementById('admAddress')?.value || '').trim();
+      if (!rawAddr) {
+        showToast('Введите адрес для поиска на карте');
+        return;
+      }
+      const query = rawAddr.toLowerCase().includes('верея') ? rawAddr : `Московская область, г. Верея, ${rawAddr}`;
+
+      ensureYandexMapsLoaded()
+        .then(ymaps => ymaps.geocode(query, { results: 1 }))
+        .then(res => {
+          const firstGeo = res.geoObjects.get(0);
+          if (firstGeo) {
+            const c = firstGeo.geometry.getCoordinates();
+            setAdminCoords(c[0], c[1]);
+            if (adminMiniMarker && adminMiniMap) {
+              adminMiniMarker.geometry.setCoordinates(c);
+              adminMiniMap.setCenter(c, 17);
+            }
+            showToast('Координаты определены по адресу');
+          } else {
+            applyLocalStreetGeocode(rawAddr);
+          }
+        })
+        .catch(() => applyLocalStreetGeocode(rawAddr));
+    }
+
+    function applyLocalStreetGeocode(addr) {
+      const lower = addr.toLowerCase();
+      for (const [street, base] of Object.entries(VEREYA_STREETS_FALLBACK)) {
+        if (lower.includes(street)) {
+          const jitterLat = base[0] + (Math.random() - 0.5) * 0.0006;
+          const jitterLng = base[1] + (Math.random() - 0.5) * 0.0006;
+          setAdminCoords(jitterLat, jitterLng);
+          if (adminMiniMarker && adminMiniMap) {
+            adminMiniMarker.geometry.setCoordinates([jitterLat, jitterLng]);
+            adminMiniMap.setCenter([jitterLat, jitterLng], 16);
+          }
+          showToast('Точка найдена по улице города Верея');
+          return;
+        }
+      }
+      showToast('Уточните точку кликом по мини-карте');
+    }
+
+    function saveAdminObject() {
+      const title = (document.getElementById('admTitle')?.value || '').trim();
+      if (!title) {
+        showToast('Укажите название объекта или услуги');
+        return;
+      }
+      const category = document.getElementById('admCat')?.value || (state.categories[0]?.id || 'sights');
+      const shortDesc = (document.getElementById('admShortDesc')?.value || '').trim();
+      const description = (document.getElementById('admDesc')?.value || '').trim();
+      const address = (document.getElementById('admAddress')?.value || '').trim();
+      const phone = (document.getElementById('admPhone')?.value || '').trim();
+      const hours = (document.getElementById('admHours')?.value || '').trim();
+      const tags = (document.getElementById('admTags')?.value || '').trim();
+      const showOnMap = Boolean(document.getElementById('admShowOnMap')?.checked);
+      const lat = parseFloat(document.getElementById('admLat')?.value) || VEREYA_CENTER[0];
+      const lng = parseFloat(document.getElementById('admLng')?.value) || VEREYA_CENTER[1];
+
+      if (state.editingItemId) {
+        const idx = state.items.findIndex(i => i.id === state.editingItemId);
+        if (idx !== -1) {
+          state.items[idx] = {
+            ...state.items[idx],
+            category, title, shortDesc, description, address, phone, hours, tags, showOnMap, lat, lng,
+            photos: [...state.draftPhotos]
+          };
+        }
+        showToast('Изменения сохранены и обновлены на карте');
+      } else {
+        state.items.unshift({
+          id: 'obj-' + Date.now(),
+          category, theme: 'kremlin',
+          title, shortDesc, description, address, phone, hours, tags, showOnMap, lat, lng,
+          photos: [...state.draftPhotos]
+        });
+        showToast('Новый объект добавлен в справочник и на карту');
+      }
+
+      saveItems();
+      resetAdminForm();
+      renderSidebar();
+      renderMain();
+    }
+
+    function resetAdminForm() {
+      state.editingItemId = null;
+      state.draftPhotos = [];
+      state.draftLat = VEREYA_CENTER[0];
+      state.draftLng = VEREYA_CENTER[1];
+      renderMain();
+    }
+
+    function deleteAdminObject(id) {
+      state.items = state.items.filter(i => i.id !== id);
+      saveItems();
+      renderSidebar();
+      renderMain();
+      showToast('Объект удалён');
+    }
+
+    // --- ВКЛАДКА ФОТОГАЛЕРЕИ ---
+    let draftGalleryDataUrl = '';
+
+    function renderAdminGalleryTab(el) {
+      const rubrics = ['Виды города', 'Достопримечательности', 'Природа и Протва', 'Мероприятия и ДК', 'История и архитектура'];
+      el.innerHTML = `
+        <div style="background:var(--bg-cream); border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:18px; margin-bottom:20px;">
+          <h2 style="margin:0 0 12px; font-size:17px; font-weight:800;">Добавить фотографию в фотогалерею города</h2>
+          <div class="form-grid">
+            <div>
+              <label class="form-label">Название снимка *</label>
+              <input id="galTitle" type="text" class="form-input" placeholder="Например: Закат над Верейским кремлём" />
+            </div>
+            <div>
+              <label class="form-label">Рубрика</label>
+              <select id="galRubric" class="form-select">
+                ${rubrics.map(r => `<option value="${r}">${r}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Место съёмки</label>
+              <input id="galLocation" type="text" class="form-input" placeholder="г. Верея, Кремлёвский вал" />
+            </div>
+            <div>
+              <label class="form-label">Дата / сезон</label>
+              <input id="galDate" type="text" class="form-input" placeholder="Осень 2026" />
+            </div>
+            <div class="form-full">
+              <label class="form-label">Описание фотографии</label>
+              <input id="galDesc" type="text" class="form-input" placeholder="Краткий рассказ о снимке..." />
+            </div>
+            <div class="form-full">
+              <label class="form-label">Загрузить файл фото с устройства или указать URL</label>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <input type="file" accept="image/*" onchange="handleGalleryFile(this.files)" style="font-size:13px;" />
+                <input id="galUrl" type="text" class="form-input" placeholder="Или ссылка URL на изображение..." style="max-width:300px;" />
+              </div>
+            </div>
+            <div class="form-full">
+              <button type="button" class="btn btn-pine" onclick="addGalleryPhoto()">Опубликовать в фотогалерее</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          ${state.gallery.map(g => {
+            const src = g.image || createIllustrationDataUri(g.theme || 'kremlin', g.title, g.location || 'г. Верея');
+            return `
+              <div class="gallery-card">
+                <div class="gallery-thumb" style="height:140px;">
+                  <img src="${src}" alt="${escapeHtml(g.title)}" />
+                </div>
+                <div style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <div style="min-width:0;">
+                    <div style="font-weight:700; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(g.title)}</div>
+                    <div style="font-size:11.5px; color:var(--ink-muted);">${escapeHtml(g.rubric)}</div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" style="color:var(--terracotta);" onclick="deleteGalleryPhoto('${g.id}')">Удалить</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    async function handleGalleryFile(files) {
+      if (!files || !files[0]) return;
+      try {
+        draftGalleryDataUrl = await compressImageFile(files[0]);
+        showToast('Файл фотографии готов к публикации');
+      } catch (e) {}
+    }
+
+    function addGalleryPhoto() {
+      const title = (document.getElementById('galTitle')?.value || '').trim();
+      if (!title) {
+        showToast('Укажите название снимка');
+        return;
+      }
+      const rubric = document.getElementById('galRubric')?.value || 'Виды города';
+      const location = (document.getElementById('galLocation')?.value || '').trim() || 'г. Верея';
+      const date = (document.getElementById('galDate')?.value || '').trim() || '2026';
+      const description = (document.getElementById('galDesc')?.value || '').trim();
+      const url = (document.getElementById('galUrl')?.value || '').trim();
+      const finalImg = draftGalleryDataUrl || url || '';
+
+      state.gallery.unshift({
+        id: 'gal-' + Date.now(),
+        title, rubric, location, date, description,
+        theme: 'kremlin',
+        image: finalImg,
+        lat: VEREYA_CENTER[0],
+        lng: VEREYA_CENTER[1]
+      });
+      draftGalleryDataUrl = '';
+      saveGallery();
+      renderSidebar();
+      renderMain();
+      showToast('Фотография добавлена в фотогалерею');
+    }
+
+    function deleteGalleryPhoto(id) {
+      state.gallery = state.gallery.filter(g => g.id !== id);
+      saveGallery();
+      renderSidebar();
+      renderMain();
+      showToast('Фото удалено');
+    }
+
+    // --- ВКЛАДКА НАСТРОЙКИ СОЦСЕТЕЙ, КАРТЫ И JSON ---
+    function renderAdminSettingsTab(el) {
+      el.innerHTML = `
+        <div class="form-grid" style="max-width:740px;">
+          <div>
+            <label class="form-label">Ссылка на Telegram-канал</label>
+            <input id="setTgUrl" type="url" class="form-input" value="${escapeHtml(state.settings.telegramUrl)}" />
+          </div>
+          <div>
+            <label class="form-label">Ссылка на группу ВКонтакте (также используется на кнопке «Написать»)</label>
+            <input id="setVkUrl" type="url" class="form-input" value="${escapeHtml(state.settings.vkUrl)}" />
+          </div>
+          <div>
+            <label class="form-label">Бесплатный API-ключ геокодера карты (опционально)</label>
+            <input id="setMapKey" type="text" class="form-input" placeholder="Ключ из Кабинета разработчика (необязательно)" value="${escapeHtml(state.settings.mapApiKey || '')}" />
+          </div>
+          <div>
+            <label class="form-label">PIN-код входа в кабинет администратора</label>
+            <input id="setAdminPin" type="text" class="form-input" value="${escapeHtml(state.settings.adminPin || '1234')}" />
+          </div>
+          <div class="form-full" style="display:flex; gap:10px; flex-wrap:wrap; padding-top:8px;">
+            <button type="button" class="btn btn-pine" onclick="saveAdminSettingsForm()">Сохранить</button>
+            <button type="button" class="btn btn-outline" onclick="exportDatabaseJson()">Экспорт базы в JSON</button>
+            <label class="btn btn-outline" style="cursor:pointer;">
+              Импорт из JSON
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="importDatabaseJson(this.files)" />
+            </label>
+            <button type="button" class="btn btn-ghost" style="color:var(--terracotta);" onclick="resetDemoDatabase()">Сбросить к исходным данным Вереи</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveAdminSettingsForm() {
+      state.settings.telegramUrl = (document.getElementById('setTgUrl')?.value || '').trim() || DEFAULT_SETTINGS.telegramUrl;
+      state.settings.vkUrl = (document.getElementById('setVkUrl')?.value || '').trim() || DEFAULT_SETTINGS.vkUrl;
+      state.settings.mapApiKey = (document.getElementById('setMapKey')?.value || '').trim();
+      state.settings.adminPin = (document.getElementById('setAdminPin')?.value || '').trim() || '1234';
+      saveSettings();
+      showToast('Настройки сохранены и отправлены в Firestore');
+    }
+
+    function saveAdminSettingsForm() {
+      state.settings.telegramUrl = (document.getElementById('setTgUrl')?.value || '').trim() || DEFAULT_SETTINGS.telegramUrl;
+      state.settings.vkUrl = (document.getElementById('setVkUrl')?.value || '').trim() || DEFAULT_SETTINGS.vkUrl;
+      state.settings.mapApiKey = (document.getElementById('setMapKey')?.value || '').trim();
+      state.settings.adminPin = (document.getElementById('setAdminPin')?.value || '').trim() || '1234';
+      saveSettings();
+      showToast('Настройки сохранены');
+    }
+
+    function exportDatabaseJson() {
+      const payload = {
+        categories: state.categories,
+        items: state.items,
+        gallery: state.gallery,
+        settings: state.settings
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nasha-vereya-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Резервная копия JSON скачана');
+    }
+
+    function importDatabaseJson(files) {
+      if (!files || !files[0]) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.categories) && data.categories.length > 0) state.categories = data.categories;
+          if (Array.isArray(data.items)) state.items = data.items;
+          if (Array.isArray(data.gallery)) state.gallery = data.gallery;
+          if (data.settings) state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+          saveCategories();
+          saveItems();
+          saveGallery();
+          saveSettings();
+          renderSidebar();
+          renderMain();
+          showToast('База данных успешно импортирована');
+        } catch (err) {
+          showToast('Ошибка чтения файла JSON');
+        }
+      };
+      reader.readAsText(files[0]);
+    }
+
+    function resetDemoDatabase() {
+      try {
+        localStorage.removeItem(STORAGE_CATEGORIES_KEY);
+        localStorage.removeItem(STORAGE_ITEMS_KEY);
+        localStorage.removeItem(STORAGE_GALLERY_KEY);
+      } catch (e) {}
+      loadState();
+      renderSidebar();
+      renderMain();
+      syncGuideToFirestore(true);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 11. ГАРАНТИРОВАННАЯ ИНИЦИАЛИЗАЦИЯ ПРИЛОЖЕНИЯ
+    // =========================================================================
+    function initApp() {
+      try {
+        const headerLogo = document.getElementById('headerLogoSlot');
+        const footerLogo = document.getElementById('footerLogoSlot');
+        if (headerLogo) headerLogo.innerHTML = renderBrandLogo(40);
+        if (footerLogo) footerLogo.innerHTML = renderBrandLogo(40);
+
+        loadState();
+        renderSidebar();
+        renderMain();
+
+        document.addEventListener('keydown', e => {
+          const modal = document.getElementById('detailModal');
+          if (!modal || !modal.classList.contains('open')) return;
+          if (e.key === 'Escape') closeModal();
+          else if (e.key === 'ArrowLeft' && state.view === 'gallery') openPhotoLightbox(state.lightboxIndex - 1);
+          else if (e.key === 'ArrowRight' && state.view === 'gallery') openPhotoLightbox(state.lightboxIndex + 1);
+        });
+      } catch (err) {
+        console.error('Ошибка инициализации приложения:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+
+  <!-- МОДУЛЬНОЕ ПОДКЛЮЧЕНИЕ FIREBASE И CLOUD FIRESTORE (SDK v11) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDer5R39lbOE0Y2_QCTq_PUB3CgamDCU-8",
+      authDomain: "nashavereya.firebaseapp.com",
+      projectId: "nashavereya",
+      storageBucket: "nashavereya.firebasestorage.app",
+      messagingSenderId: "295812398967",
+      appId: "1:295812398967:web:f9946c7c30e8734bf6eb72",
+      measurementId: "G-T4DSYHBQ41"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try {
+      getAnalytics(app);
+    } catch (e) {}
+
+    const db = getFirestore(app);
+    const guideDocRef = doc(db, "app_data", "vereya_guide");
+
+    window.firestoreBridge = {
+      saveToCloud: async (payload) => {
+        await setDoc(guideDocRef, payload);
+      }
+    };
+
+    onSnapshot(
+      guideDocRef,
+      (snapshot) => {
+        if (typeof window.onFirestoreSnapshotData === "function") {
+          window.onFirestoreSnapshotData(snapshot.exists(), snapshot.exists() ? snapshot.data() : null);
+        }
+      },
+      (error) => {
+        console.error("Firestore onSnapshot error:", error);
+        if (typeof window.onFirestoreSnapshotError === "function") {
+          window.onFirestoreSnapshotError(error);
+        }
+      }
+    );
+  </script>
+</body>
+</html>
+```
