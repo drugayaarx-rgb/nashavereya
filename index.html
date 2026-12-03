@@ -10,9 +10,7 @@
       --card: #FFFFFF;
       --border: #DFD4BE;
       --green: #4B7C4B;
-      --green-dark: #3A633A;
       --terra: #B85143;
-      --terra-dark: #9A3F33;
       --ochre: #E6B34B;
       --text: #1F2421;
       --muted: #666B68;
@@ -28,7 +26,6 @@
     }
     svg { max-width: 100%; display: block; }
 
-    /* Шапка */
     .topbar {
       position: sticky;
       top: 0;
@@ -70,11 +67,13 @@
       padding: 2px;
       flex-shrink: 0;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .brand-title { font-size: 17px; font-weight: 800; letter-spacing: 0.3px; line-height: 1.1; }
     .brand-sub { font-size: 12px; color: var(--muted); }
 
-    /* Поиск */
     .search-bar {
       padding: 10px 14px;
       background: #FAF8F3;
@@ -92,10 +91,8 @@
     }
     .search-input:focus { border-color: var(--green); }
 
-    /* Контейнер */
     .container { max-width: 960px; margin: 0 auto; padding: 14px; }
 
-    /* Баннер */
     .hero {
       background: var(--card);
       border: 1px solid var(--border);
@@ -118,7 +115,6 @@
     .hero h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; }
     .hero p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
 
-    /* Кнопки */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -138,7 +134,6 @@
     .btn-danger { background: #FCEAEA; color: #B42318; border: 1px solid #F5C2C2; }
     .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 9px; }
 
-    /* Сетка разделов */
     .section-head {
       display: flex;
       align-items: center;
@@ -182,7 +177,6 @@
     .cat-name { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.25; }
     .cat-count { font-size: 11px; color: var(--muted); }
 
-    /* Карточки объектов */
     .item-list { display: flex; flex-direction: column; gap: 12px; }
     .item-card {
       background: var(--card);
@@ -204,7 +198,6 @@
     .item-desc { font-size: 14px; margin: 8px 0 12px; color: #333; }
     .item-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    /* Боковое меню */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -295,7 +288,6 @@
       margin-bottom: 8px;
     }
 
-    /* Карта */
     #ymapContainer {
       width: 100%;
       height: 62vh;
@@ -306,7 +298,6 @@
       background: #EDE7DA;
     }
 
-    /* Фотогалерея */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -322,7 +313,6 @@
     .gallery-card img { width: 100%; height: 130px; object-fit: cover; display: block; }
     .gallery-card-cap { padding: 8px 10px; font-size: 12.5px; font-weight: 700; }
 
-    /* Модальные окна */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -355,13 +345,9 @@
       font-family: inherit;
     }
 
-    /* Скрытие админ-кнопок до ввода PIN */
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
-    body.is-admin .admin-only-block { display: block !important; }
-    .admin-only-block { display: none !important; }
 
-    /* Подвал */
     .footer {
       margin-top: 28px;
       padding: 18px 14px 28px;
@@ -376,7 +362,6 @@
 </head>
 <body>
 
-  <!-- Верхняя шапка -->
   <header class="topbar">
     <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="Меню">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2421" stroke-width="2.4" stroke-linecap="round">
@@ -387,7 +372,28 @@
     </button>
 
     <div class="brand-trigger" id="secretLogoTrigger" title="Наша Верея">
-      <div class="brand-logo-box" id="headerLogoSlot"></div>
+      <div class="brand-logo-box" id="headerLogoSlot">
+        <svg viewBox="0 0 100 100" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" rx="18" fill="#FFFFFF"/>
+          <path d="M16 48 C16 32 24 22 30 18 L30 48 Z" fill="#4B7C4B"/>
+          <rect x="33" y="18" width="12" height="30" fill="#4B7C4B"/>
+          <polygon points="39,7 31,18 47,18" fill="#4B7C4B"/>
+          <rect x="38" y="3" width="2" height="6" fill="#4B7C4B"/>
+          <rect x="36" y="5" width="6" height="2" fill="#4B7C4B"/>
+          <rect x="26" y="34" width="44" height="14" fill="#E6B34B"/>
+          <polygon points="54,18 42,34 66,34" fill="#B85143"/>
+          <rect x="53" y="12" width="2" height="7" fill="#B85143"/>
+          <polygon points="55,12 61,14 55,16" fill="#B85143"/>
+          <rect x="70" y="32" width="14" height="16" fill="#E6B34B"/>
+          <polygon points="77,22 68,32 86,32" fill="#B85143"/>
+          <path d="M51 48 A5 5 0 0 1 61 48 Z" fill="#FFFFFF"/>
+          <path d="M16 51 C20 75 38 88 56 88 L56 76 C44 76 38 68 44 63 C50 58 68 62 68 53 C68 49 60 48 52 48 L16 48 Z" fill="#4B7C4B"/>
+          <path d="M76 36 C70 36 66 40 66 46 C66 53 76 63 76 63 C76 63 86 53 86 46 C86 40 82 36 76 36 Z" fill="#B85143"/>
+          <circle cx="76" cy="46" r="3.5" fill="#FFFFFF"/>
+          <text x="58" y="74" font-family="Arial, sans-serif" font-weight="900" font-size="11" fill="#1F2421">НАША</text>
+          <text x="58" y="86" font-family="Arial, sans-serif" font-weight="900" font-size="11" fill="#1F2421">ВЕРЕЯ</text>
+        </svg>
+      </div>
       <div>
         <div class="brand-title">НАША ВЕРЕЯ</div>
         <div class="brand-sub" id="cloudStatusText">городской путеводитель</div>
@@ -397,20 +403,16 @@
     <button type="button" class="btn btn-green btn-sm admin-only" id="openAdminPanelBtn">Админка</button>
   </header>
 
-  <!-- Поиск -->
   <div class="search-bar">
     <input type="search" id="globalSearchInput" class="search-input" placeholder="Поиск мест, услуг, адресов в Верее..." />
   </div>
 
-  <!-- Основной контент -->
   <main class="container" id="appMain"></main>
 
-  <!-- Подвал (также поддерживает 5 нажатий для входа в админку) -->
   <footer class="footer" id="secretFooterTrigger">
     © 2026 «Наша Верея» — путеводитель по городу Верея, Московская область
   </footer>
 
-  <!-- Боковое меню -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="sideDrawer">
     <div class="drawer-header">
@@ -435,7 +437,6 @@
     </div>
   </aside>
 
-  <!-- Модальное окно ввода PIN-кода -->
   <div class="modal-backdrop" id="pinModal">
     <div class="modal-box" style="max-width:360px;text-align:center;">
       <h3 style="margin:0 0 8px;">Вход для администратора</h3>
@@ -449,40 +450,15 @@
     </div>
   </div>
 
-  <!-- Модальное окно детального просмотра / редактирования / админки -->
   <div class="modal-backdrop" id="mainModal">
     <div class="modal-box" id="mainModalContent"></div>
   </div>
 
-  <!-- 1. Автономный синхронный скрипт UI (работает мгновенно и без интернета/VPN) -->
   <script>
     (function () {
-      const STORAGE_KEY = 'nasha_vereya_state_v4';
+      var STORAGE_KEY = 'nasha_vereya_state_v4';
 
-      const LOGO_SVG = `
-        <svg viewBox="0 0 100 100" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
-          <rect width="100" height="100" rx="18" fill="#FFFFFF"/>
-          <path d="M16 48 C16 32 24 22 30 18 L30 48 Z" fill="#4B7C4B"/>
-          <rect x="33" y="18" width="12" height="30" fill="#4B7C4B"/>
-          <polygon points="39,7 31,18 47,18" fill="#4B7C4B"/>
-          <rect x="38" y="3" width="2" height="6" fill="#4B7C4B"/>
-          <rect x="36" y="5" width="6" height="2" fill="#4B7C4B"/>
-          <rect x="26" y="34" width="44" height="14" fill="#E6B34B"/>
-          <polygon points="54,18 42,34 66,34" fill="#B85143"/>
-          <rect x="53" y="12" width="2" height="7" fill="#B85143"/>
-          <polygon points="55,12 61,14 55,16" fill="#B85143"/>
-          <rect x="70" y="32" width="14" height="16" fill="#E6B34B"/>
-          <polygon points="77,22 68,32 86,32" fill="#B85143"/>
-          <path d="M51 48 A5 5 0 0 1 61 48 Z" fill="#FFFFFF"/>
-          <path d="M16 51 C20 75 38 88 56 88 L56 76 C44 76 38 68 44 63 C50 58 68 62 68 53 C68 49 60 48 52 48 L16 48 Z" fill="#4B7C4B"/>
-          <path d="M76 36 C70 36 66 40 66 46 C66 53 76 63 76 63 C76 63 86 53 86 46 C86 40 82 36 76 36 Z" fill="#B85143"/>
-          <circle cx="76" cy="46" r="3.5" fill="#FFFFFF"/>
-          <text x="58" y="74" font-family="Arial, sans-serif" font-weight="900" font-size="11" fill="#1F2421">НАША</text>
-          <text x="58" y="86" font-family="Arial, sans-serif" font-weight="900" font-size="11" fill="#1F2421">ВЕРЕЯ</text>
-        </svg>
-      `;
-
-      const ICONS = {
+      var ICONS = {
         sights: '<svg viewBox="0 0 36 36"><rect x="6" y="16" width="24" height="14" rx="2" fill="#E6B34B"/><polygon points="18,6 10,16 26,16" fill="#B85143"/><rect x="11" y="8" width="5" height="8" fill="#4B7C4B"/><path d="M15 30v-6a3 3 0 0 1 6 0v6z" fill="#fff"/></svg>',
         nature: '<svg viewBox="0 0 36 36"><path d="M4 26c6-6 10 2 16-4s8 2 12-2v10H4z" fill="#4B7C4B"/><circle cx="25" cy="12" r="5" fill="#4B7C4B"/><rect x="24" y="16" width="2" height="7" fill="#B85143"/><path d="M6 14c4-3 8 0 12-3" stroke="#E6B34B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
         museum: '<svg viewBox="0 0 36 36"><polygon points="18,6 5,14 31,14" fill="#E6B34B"/><rect x="8" y="15" width="3" height="12" fill="#E6B34B"/><rect x="14" y="15" width="3" height="12" fill="#E6B34B"/><rect x="19" y="15" width="3" height="12" fill="#E6B34B"/><rect x="25" y="15" width="3" height="12" fill="#E6B34B"/><rect x="5" y="27" width="26" height="3" fill="#B85143"/></svg>',
@@ -503,7 +479,7 @@
         carwash: '<svg viewBox="0 0 36 36"><rect x="8" y="19" width="20" height="8" rx="2" fill="#4B7C4B"/><polygon points="11,19 13,14 23,14 25,19" fill="#4B7C4B"/><path d="M10 8h16" stroke="#E6B34B" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="11" r="1.3" fill="#4B7C4B"/><circle cx="18" cy="11" r="1.3" fill="#4B7C4B"/><circle cx="22" cy="11" r="1.3" fill="#4B7C4B"/></svg>'
       };
 
-      const DEFAULT_CATEGORIES = [
+      var DEFAULT_CATEGORIES = [
         { id: 'sights', name: 'Достопримечательности', icon: 'sights' },
         { id: 'nature', name: 'Природа', icon: 'nature' },
         { id: 'museum', name: 'Музей', icon: 'museum' },
@@ -524,7 +500,7 @@
         { id: 'carwash', name: 'Автомойки', icon: 'carwash' }
       ];
 
-      const DEFAULT_ITEMS = [
+      var DEFAULT_ITEMS = [
         { id: '1', catId: 'sights', title: 'Верейский кремль и земляные валы', address: 'г. Верея, Советская площадь', phone: '', hours: 'Круглосуточно', desc: 'Древнее городище XIV века на высоком берегу реки Протвы с панорамным видом на город.', lat: 55.3442, lng: 36.1835 },
         { id: '2', catId: 'sights', title: 'Собор Рождества Христова', address: 'г. Верея, Советская пл., д. 1', phone: '+7 (496) 346-71-42', hours: '08:00 – 19:00', desc: 'Главный исторический храм Вереи внутри кремлёвских валов, построенный в XVI–XVIII веках.', lat: 55.3446, lng: 36.1829 },
         { id: '3', catId: 'sights', title: 'Торговые ряды в Верее', address: 'г. Верея, Советская площадь', phone: '', hours: '09:00 – 20:00', desc: 'Памятник архитектуры классицизма начала XIX века в самом центре города.', lat: 55.3431, lng: 36.1852 },
@@ -538,7 +514,7 @@
         { id: '11', catId: 'mfc', title: 'МФЦ «Мои Документы» Верея', address: 'г. Верея, Советская пл., д. 14', phone: '8 (800) 550-50-30', hours: 'Пн–Сб 08:00 – 20:00', desc: 'Приём и выдача государственных и муниципальных услуг.', lat: 55.3433, lng: 36.1856 }
       ];
 
-      const DEFAULT_GALLERY = [
+      var DEFAULT_GALLERY = [
         { id: 'g1', title: 'Верейский кремль и Собор Рождества Христова', place: 'Советская площадь' },
         { id: 'g2', title: 'Излучина реки Протвы у валов', place: 'ул. Набережная' },
         { id: 'g3', title: 'Исторические Торговые ряды', place: 'Центр Вереи' },
@@ -546,28 +522,21 @@
       ];
 
       function makeBannerDataUri(title, subtitle) {
-        const safeTitle = String(title || 'Наша Верея').slice(0, 34).replace(/[<>&"']/g, '');
-        const safeSub = String(subtitle || 'г. Верея').slice(0, 40).replace(/[<>&"']/g, '');
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#F7F1E3"/>
-              <stop offset="100%" stop-color="#E7DEC8"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="320" fill="url(#bg)"/>
-          <path d="M0 245 Q 220 195 430 235 T 800 215 L 800 320 L 0 320 Z" fill="#4B7C4B" opacity="0.22"/>
-          <path d="M0 270 Q 260 235 520 265 T 800 250 L 800 320 L 0 320 Z" fill="#4B7C4B" opacity="0.38"/>
-          <rect x="60" y="135" width="90" height="55" rx="6" fill="#E6B34B" opacity="0.85"/>
-          <polygon points="105,95 52,135 158,135" fill="#B85143" opacity="0.9"/>
-          <text x="190" y="145" font-family="Arial, sans-serif" font-weight="800" font-size="26" fill="#1F2421">${safeTitle}</text>
-          <text x="190" y="178" font-family="Arial, sans-serif" font-weight="600" font-size="17" fill="#5A605C">${safeSub}</text>
-        </svg>`;
+        var safeTitle = String(title || 'Наша Верея').slice(0, 34).replace(/[<>&"']/g, '');
+        var safeSub = String(subtitle || 'г. Верея').slice(0, 40).replace(/[<>&"']/g, '');
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">' +
+          '<rect width="800" height="320" fill="#F3ECE0"/>' +
+          '<path d="M0 245 Q 220 195 430 235 T 800 215 L 800 320 L 0 320 Z" fill="#4B7C4B" opacity="0.22"/>' +
+          '<path d="M0 270 Q 260 235 520 265 T 800 250 L 800 320 L 0 320 Z" fill="#4B7C4B" opacity="0.38"/>' +
+          '<rect x="60" y="135" width="90" height="55" rx="6" fill="#E6B34B" opacity="0.85"/>' +
+          '<polygon points="105,95 52,135 158,135" fill="#B85143" opacity="0.9"/>' +
+          '<text x="190" y="145" font-family="Arial, sans-serif" font-weight="800" font-size="26" fill="#1F2421">' + safeTitle + '</text>' +
+          '<text x="190" y="178" font-family="Arial, sans-serif" font-weight="600" font-size="17" fill="#5A605C">' + safeSub + '</text>' +
+          '</svg>';
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
-      // Состояние приложения
-      let state = {
+      var state = {
         pin: '1234',
         vkUrl: 'https://vk.ru/nashavereja',
         tgUrl: 'https://t.me/nashavereja',
@@ -576,16 +545,15 @@
         gallery: JSON.parse(JSON.stringify(DEFAULT_GALLERY))
       };
 
-      let currentRoute = 'home';
-      let currentCatId = null;
-      let isAdmin = false;
-      let ymapInstance = null;
+      var currentRoute = 'home';
+      var currentCatId = null;
+      var isAdmin = false;
+      var ymapInstance = null;
 
-      // Загрузка из localStorage
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        var raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
+          var parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.categories) && parsed.categories.length) state.categories = parsed.categories;
           if (parsed && Array.isArray(parsed.items)) state.items = parsed.items;
           if (parsed && Array.isArray(parsed.gallery)) state.gallery = parsed.gallery;
@@ -605,7 +573,6 @@
         }
       }
 
-      // Приём данных из Cloud Firestore (если модуль подключился)
       window.__applyCloudState = function (cloudData) {
         if (!cloudData || typeof cloudData !== 'object') return;
         if (Array.isArray(cloudData.categories) && cloudData.categories.length) state.categories = cloudData.categories;
@@ -620,35 +587,40 @@
         renderCurrentView();
       };
 
-      window.__getCurrentAppState = function () {
-        return state;
-      };
-
       function syncSocialLinks() {
-        const vk1 = document.getElementById('drawerVkLink');
-        const vk2 = document.getElementById('sidebarWriteAdminBtn');
-        const tg1 = document.getElementById('drawerTgLink');
+        var vk1 = document.getElementById('drawerVkLink');
+        var vk2 = document.getElementById('sidebarWriteAdminBtn');
+        var tg1 = document.getElementById('drawerTgLink');
         if (vk1) vk1.href = state.vkUrl || 'https://vk.ru/nashavereja';
         if (vk2) vk2.href = state.vkUrl || 'https://vk.ru/nashavereja';
         if (tg1) tg1.href = state.tgUrl || 'https://t.me/nashavereja';
       }
 
-      // Секретный жест: 5 быстрых нажатий по логотипу или подвалу
-      let tapCount = 0;
-      let tapTimer = null;
+      // Секретный жест: 5 нажатий по логотипу или подвалу
+      var tapCount = 0;
+      var tapTimer = null;
       function handleSecretTap() {
         tapCount++;
         clearTimeout(tapTimer);
-        tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
+        var subEl = document.getElementById('cloudStatusText');
+        if (tapCount >= 2 && tapCount < 5 && subEl) {
+          subEl.textContent = 'Ещё ' + (5 - tapCount) + ' нажатия...';
+        }
+        tapTimer = setTimeout(function () {
+          tapCount = 0;
+          if (subEl) subEl.textContent = 'городской путеводитель';
+        }, 2500);
+
         if (tapCount >= 5) {
           tapCount = 0;
+          if (subEl) subEl.textContent = 'городской путеводитель';
           if (isAdmin) {
             openAdminPanel();
           } else {
             document.getElementById('pinInput').value = '';
             document.getElementById('pinErrorMsg').style.display = 'none';
             document.getElementById('pinModal').classList.add('open');
-            setTimeout(() => document.getElementById('pinInput').focus(), 100);
+            setTimeout(function () { document.getElementById('pinInput').focus(); }, 100);
           }
         }
       }
@@ -656,12 +628,12 @@
       document.getElementById('secretLogoTrigger').addEventListener('click', handleSecretTap);
       document.getElementById('secretFooterTrigger').addEventListener('click', handleSecretTap);
 
-      document.getElementById('cancelPinBtn').addEventListener('click', () => {
+      document.getElementById('cancelPinBtn').addEventListener('click', function () {
         document.getElementById('pinModal').classList.remove('open');
       });
 
       function verifyPin() {
-        const val = document.getElementById('pinInput').value.trim();
+        var val = document.getElementById('pinInput').value.trim();
         if (val === state.pin) {
           isAdmin = true;
           document.body.classList.add('is-admin');
@@ -673,12 +645,11 @@
         }
       }
       document.getElementById('submitPinBtn').addEventListener('click', verifyPin);
-      document.getElementById('pinInput').addEventListener('keydown', (e) => {
+      document.getElementById('pinInput').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') verifyPin();
       });
       document.getElementById('openAdminPanelBtn').addEventListener('click', openAdminPanel);
 
-      // Боковое меню
       function openDrawer() {
         document.getElementById('sideDrawer').classList.add('open');
         document.getElementById('drawerBackdrop').classList.add('open');
@@ -691,34 +662,33 @@
       document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
       document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
 
-      document.querySelectorAll('.drawer [data-nav]').forEach(el => {
-        el.addEventListener('click', (e) => {
+      var navEls = document.querySelectorAll('.drawer [data-nav]');
+      for (var n = 0; n < navEls.length; n++) {
+        navEls[n].addEventListener('click', function (e) {
           e.preventDefault();
-          const nav = el.getAttribute('data-nav');
+          var nav = this.getAttribute('data-nav');
           closeDrawer();
           navigateTo(nav, null);
         });
-      });
+      }
 
       function renderDrawerCategories() {
-        const box = document.getElementById('drawerCategoriesList');
-        box.innerHTML = state.categories.map(cat => `
-          <div class="nav-item ${currentRoute === 'category' && currentCatId === cat.id ? 'active' : ''}" data-cat="${cat.id}">
-            ${ICONS[cat.icon] || ICONS.sights}
-            <span>${cat.name}</span>
-          </div>
-        `).join('');
-        box.querySelectorAll('[data-cat]').forEach(el => {
-          el.addEventListener('click', (e) => {
+        var box = document.getElementById('drawerCategoriesList');
+        box.innerHTML = state.categories.map(function (cat) {
+          var cls = (currentRoute === 'category' && currentCatId === cat.id) ? 'nav-item active' : 'nav-item';
+          return '<div class="' + cls + '" data-cat="' + cat.id + '">' + (ICONS[cat.icon] || ICONS.sights) + '<span>' + cat.name + '</span></div>';
+        }).join('');
+        var catEls = box.querySelectorAll('[data-cat]');
+        for (var i = 0; i < catEls.length; i++) {
+          catEls[i].addEventListener('click', function (e) {
             e.preventDefault();
-            const cid = el.getAttribute('data-cat');
+            var cid = this.getAttribute('data-cat');
             closeDrawer();
             navigateTo('category', cid);
           });
-        });
+        }
       }
 
-      // Навигация без перезагрузки страницы (защита от 500 Server Error)
       function navigateTo(route, catId) {
         currentRoute = route;
         currentCatId = catId || null;
@@ -728,29 +698,22 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // Поиск
-      document.getElementById('globalSearchInput').addEventListener('input', (e) => {
-        const q = e.target.value.trim().toLowerCase();
+      document.getElementById('globalSearchInput').addEventListener('input', function (e) {
+        var q = e.target.value.trim().toLowerCase();
         if (!q) {
           renderCurrentView();
           return;
         }
-        const found = state.items.filter(it =>
-          (it.title || '').toLowerCase().includes(q) ||
-          (it.address || '').toLowerCase().includes(q) ||
-          (it.desc || '').toLowerCase().includes(q)
-        );
-        const main = document.getElementById('appMain');
-        main.innerHTML = `
-          <div class="section-head">
-            <h2>Результаты поиска (${found.length})</h2>
-            <button type="button" class="btn btn-outline btn-sm" id="clearSearchBtn">Сбросить</button>
-          </div>
-          <div class="item-list">
-            ${found.length ? found.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">По вашему запросу ничего не найдено.</p></div>'}
-          </div>
-        `;
-        document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        var found = state.items.filter(function (it) {
+          return (it.title || '').toLowerCase().indexOf(q) !== -1 ||
+                 (it.address || '').toLowerCase().indexOf(q) !== -1 ||
+                 (it.desc || '').toLowerCase().indexOf(q) !== -1;
+        });
+        var main = document.getElementById('appMain');
+        main.innerHTML = '<div class="section-head"><h2>Результаты поиска (' + found.length + ')</h2><button type="button" class="btn btn-outline btn-sm" id="clearSearchBtn">Сбросить</button></div><div class="item-list">' +
+          (found.length ? found.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">По вашему запросу ничего не найдено.</p></div>') +
+          '</div>';
+        document.getElementById('clearSearchBtn').addEventListener('click', function () {
           document.getElementById('globalSearchInput').value = '';
           renderCurrentView();
         });
@@ -758,223 +721,199 @@
       });
 
       function renderItemCard(item) {
-        const imgSrc = item.photo || makeBannerDataUri(item.title, item.address);
-        return `
-          <article class="item-card">
-            <img src="${imgSrc}" alt="" class="item-cover" />
-            <div class="item-body">
-              <h3 class="item-title">${item.title}</h3>${item.address ? `<div class="item-meta">📍 ${item.address}</div>` : ''}
-              ${item.hours ? `<div class="item-meta">🕒 ${item.hours}</div>` : ''}
-              ${item.phone ? `<div class="item-meta">📞 ${item.phone}</div>` : ''}
-              <p class="item-desc">${item.desc || ''}</p>
-              <div class="item-actions">
-                <button type="button" class="btn btn-terra btn-sm" data-map-item="${item.id}">Показать на карте</button>
-                <button type="button" class="btn btn-green btn-sm admin-only" data-edit-item="${item.id}">Редактировать</button>
-                <button type="button" class="btn btn-danger btn-sm admin-only" data-del-item="${item.id}">Удалить</button>
-              </div>
-            </div>
-          </article>
-        `;
+        var imgSrc = item.photo || makeBannerDataUri(item.title, item.address);
+        return '<article class="item-card">' +
+          '<img src="' + imgSrc + '" alt="" class="item-cover" />' +
+          '<div class="item-body">' +
+            '<h3 class="item-title">' + item.title + '</h3>' +
+            (item.address ? '<div class="item-meta">📍 ' + item.address + '</div>' : '') +
+            (item.hours ? '<div class="item-meta">🕒 ' + item.hours + '</div>' : '') +
+            (item.phone ? '<div class="item-meta">📞 ' + item.phone + '</div>' : '') +
+            '<p class="item-desc">' + (item.desc || '') + '</p>' +
+            '<div class="item-actions">' +
+              '<button type="button" class="btn btn-terra btn-sm" data-map-item="' + item.id + '">Показать на карте</button>' +
+              '<button type="button" class="btn btn-green btn-sm admin-only" data-edit-item="' + item.id + '">Редактировать</button>' +
+              '<button type="button" class="btn btn-danger btn-sm admin-only" data-del-item="' + item.id + '">Удалить</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
       }
 
       function bindItemCardEvents() {
-        document.querySelectorAll('[data-map-item]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            navigateTo('map', null);
-          });
-        });
-        document.querySelectorAll('[data-edit-item]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            openItemEditor(btn.getAttribute('data-edit-item'));
-          });
-        });
-        document.querySelectorAll('[data-del-item]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-del-item');
+        var mapBtns = document.querySelectorAll('[data-map-item]');
+        for (var i = 0; i < mapBtns.length; i++) {
+          mapBtns[i].addEventListener('click', function () { navigateTo('map', null); });
+        }
+        var editBtns = document.querySelectorAll('[data-edit-item]');
+        for (var j = 0; j < editBtns.length; j++) {
+          editBtns[j].addEventListener('click', function () { openItemEditor(this.getAttribute('data-edit-item')); });
+        }
+        var delBtns = document.querySelectorAll('[data-del-item]');
+        for (var k = 0; k < delBtns.length; k++) {
+          delBtns[k].addEventListener('click', function () {
+            var id = this.getAttribute('data-del-item');
             if (confirm('Удалить этот объект?')) {
-              state.items = state.items.filter(x => x.id !== id);
+              state.items = state.items.filter(function (x) { return x.id !== id; });
               persistState(true);
               renderCurrentView();
             }
           });
-        });
+        }
       }
 
       function renderCurrentView() {
-        const main = document.getElementById('appMain');
+        var main = document.getElementById('appMain');
 
         if (currentRoute === 'home') {
-          main.innerHTML = `
-            <section class="hero">
-              <span class="hero-badge">Основан в 1371 году • Московская область</span>
-              <h1>Добро пожаловать в путеводитель «Наша Верея»</h1>
-              <p>Полный справочник самого живописного исторического города Подмосковья: древний кремль, храмы, берега реки Протвы, музей, учреждения, магазины, транспорт и интерактивная карта всех объектов.</p>
-              <button type="button" class="btn btn-terra" id="heroMapBtn">📍 Интерактивная карта города</button>
-            </section>
+          var cardsHtml = state.categories.map(function (cat) {
+            var cnt = state.items.filter(function (i) { return i.catId === cat.id; }).length;
+            return '<div class="cat-card" data-open-cat="' + cat.id + '">' +
+              '<div class="cat-icon-wrap">' + (ICONS[cat.icon] || ICONS.sights) + '</div>' +
+              '<div class="cat-name">' + cat.name + '</div>' +
+              '<div class="cat-count">Объектов: ' + cnt + '</div>' +
+            '</div>';
+          }).join('');
 
-            <div class="section-head">
-              <h2>Разделы справочника (${state.categories.length})</h2>
-            </div>
-            <div class="cat-grid">
-              ${state.categories.map(cat => {
-                const cnt = state.items.filter(i => i.catId === cat.id).length;
-                return `
-                  <div class="cat-card" data-open-cat="${cat.id}">
-                    <div class="cat-icon-wrap">${ICONS[cat.icon] || ICONS.sights}</div>
-                    <div class="cat-name">${cat.name}</div>
-                    <div class="cat-count">Объектов: ${cnt}</div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `;
-          document.getElementById('heroMapBtn').addEventListener('click', () => navigateTo('map', null));
-          main.querySelectorAll('[data-open-cat]').forEach(card => {
-            card.addEventListener('click', () => navigateTo('category', card.getAttribute('data-open-cat')));
-          });
+          main.innerHTML =
+            '<section class="hero">' +
+              '<span class="hero-badge">Основан в 1371 году • Московская область</span>' +
+              '<h1>Добро пожаловать в путеводитель «Наша Верея»</h1>' +
+              '<p>Полный справочник самого живописного исторического города Подмосковья: древний кремль, храмы, берега реки Протвы, музей, учреждения, магазины, транспорт и интерактивная карта всех объектов.</p>' +
+              '<button type="button" class="btn btn-terra" id="heroMapBtn">📍 Интерактивная карта города</button>' +
+            '</section>' +
+            '<div class="section-head"><h2>Разделы справочника (' + state.categories.length + ')</h2></div>' +
+            '<div class="cat-grid">' + cardsHtml + '</div>';
+
+          document.getElementById('heroMapBtn').addEventListener('click', function () { navigateTo('map', null); });
+          var catCards = main.querySelectorAll('[data-open-cat]');
+          for (var c = 0; c < catCards.length; c++) {
+            catCards[c].addEventListener('click', function () {
+              navigateTo('category', this.getAttribute('data-open-cat'));
+            });
+          }
           return;
         }
 
         if (currentRoute === 'category') {
-          const cat = state.categories.find(c => c.id === currentCatId) || state.categories[0];
-          const list = state.items.filter(i => i.catId === cat.id);
-          main.innerHTML = `
-            <div class="section-head">
-              <button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button>
-              <button type="button" class="btn btn-green btn-sm admin-only" id="addItemInCatBtn">+ Добавить объект</button>
-            </div>
-            <div class="hero" style="padding:14px 16px;display:flex;align-items:center;gap:12px;">
-              <div class="cat-icon-wrap">${ICONS[cat.icon] || ICONS.sights}</div>
-              <div>
-                <h2 style="margin:0;font-size:20px;">${cat.name}</h2>
-                <div style="font-size:13px;color:var(--muted);">Найдено объектов: ${list.length}</div>
-              </div>
-            </div>
-            <div class="item-list">
-              ${list.length ? list.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">В этом разделе пока нет добавленных объектов.</p></div>'}
-            </div>
-          `;
-          document.getElementById('backHomeBtn').addEventListener('click', () => navigateTo('home', null));
-          const addBtn = document.getElementById('addItemInCatBtn');
-          if (addBtn) addBtn.addEventListener('click', () => openItemEditor(null, cat.id));
+          var cat = state.categories.filter(function (c) { return c.id === currentCatId; })[0] || state.categories[0];
+          var list = state.items.filter(function (i) { return i.catId === cat.id; });
+          main.innerHTML =
+            '<div class="section-head">' +
+              '<button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button>' +
+              '<button type="button" class="btn btn-green btn-sm admin-only" id="addItemInCatBtn">+ Добавить объект</button>' +
+            '</div>' +
+            '<div class="hero" style="padding:14px 16px;display:flex;align-items:center;gap:12px;">' +
+              '<div class="cat-icon-wrap">' + (ICONS[cat.icon] || ICONS.sights) + '</div>' +
+              '<div><h2 style="margin:0;font-size:20px;">' + cat.name + '</h2><div style="font-size:13px;color:var(--muted);">Найдено объектов: ' + list.length + '</div></div>' +
+            '</div>' +
+            '<div class="item-list">' + (list.length ? list.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">В этом разделе пока нет добавленных объектов.</p></div>') + '</div>';
+
+          document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null); });
+          var addBtn = document.getElementById('addItemInCatBtn');
+          if (addBtn) addBtn.addEventListener('click', function () { openItemEditor(null, cat.id); });
           bindItemCardEvents();
           return;
         }
 
         if (currentRoute === 'gallery') {
-          main.innerHTML = `
-            <div class="section-head">
-              <button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button>
-              <button type="button" class="btn btn-green btn-sm admin-only" id="addPhotoBtn">+ Добавить фото</button>
-            </div>
-            <h2 style="margin:0 0 12px;">Фотогалерея Вереи</h2>
-            <div class="gallery-grid">
-              ${state.gallery.map(g => {
-                const src = g.url || makeBannerDataUri(g.title, g.place);
-                return `
-                  <div class="gallery-card" data-view-photo="${g.id}">
-                    <img src="${src}" alt="" />
-                    <div class="gallery-card-cap">${g.title}</div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `;
-          document.getElementById('backHomeBtn').addEventListener('click', () => navigateTo('home', null));
-          const addPhotoBtn = document.getElementById('addPhotoBtn');
+          var galHtml = state.gallery.map(function (g) {
+            var src = g.url || makeBannerDataUri(g.title, g.place);
+            return '<div class="gallery-card" data-view-photo="' + g.id + '"><img src="' + src + '" alt="" /><div class="gallery-card-cap">' + g.title + '</div></div>';
+          }).join('');
+
+          main.innerHTML =
+            '<div class="section-head">' +
+              '<button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button>' +
+              '<button type="button" class="btn btn-green btn-sm admin-only" id="addPhotoBtn">+ Добавить фото</button>' +
+            '</div>' +
+            '<h2 style="margin:0 0 12px;">Фотогалерея Вереи</h2>' +
+            '<div class="gallery-grid">' + galHtml + '</div>';
+
+          document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null); });
+          var addPhotoBtn = document.getElementById('addPhotoBtn');
           if (addPhotoBtn) addPhotoBtn.addEventListener('click', openPhotoAdder);
-          main.querySelectorAll('[data-view-photo]').forEach(card => {
-            card.addEventListener('click', () => {
-              const g = state.gallery.find(x => x.id === card.getAttribute('data-view-photo'));
+
+          var gCards = main.querySelectorAll('[data-view-photo]');
+          for (var gIdx = 0; gIdx < gCards.length; gIdx++) {
+            gCards[gIdx].addEventListener('click', function () {
+              var pid = this.getAttribute('data-view-photo');
+              var g = state.gallery.filter(function (x) { return x.id === pid; })[0];
               if (!g) return;
-              const src = g.url || makeBannerDataUri(g.title, g.place);
-              openModal(`
-                <img src="${src}" style="width:100%;border-radius:12px;margin-bottom:10px;" />
-                <h3 style="margin:0 0 4px;">${g.title}</h3>
-                <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">📍 ${g.place || 'г. Верея'}</p>
-                <div style="display:flex;gap:8px;justify-content:flex-end;">
-                  <button type="button" class="btn btn-danger btn-sm admin-only" id="delPhotoModalBtn">Удалить</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="closeModalBtn">Закрыть</button>
-                </div>
-              `);
+              var src = g.url || makeBannerDataUri(g.title, g.place);
+              openModal(
+                '<img src="' + src + '" style="width:100%;border-radius:12px;margin-bottom:10px;" />' +
+                '<h3 style="margin:0 0 4px;">' + g.title + '</h3>' +
+                '<p style="margin:0 0 12px;color:var(--muted);font-size:13px;">📍 ' + (g.place || 'г. Верея') + '</p>' +
+                '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+                  '<button type="button" class="btn btn-danger btn-sm admin-only" id="delPhotoModalBtn">Удалить</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" id="closeModalBtn">Закрыть</button>' +
+                '</div>'
+              );
               document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-              const delP = document.getElementById('delPhotoModalBtn');
-              if (delP) delP.addEventListener('click', () => {
-                state.gallery = state.gallery.filter(x => x.id !== g.id);
+              var delP = document.getElementById('delPhotoModalBtn');
+              if (delP) delP.addEventListener('click', function () {
+                state.gallery = state.gallery.filter(function (x) { return x.id !== g.id; });
                 persistState(true);
                 closeModal();
                 renderCurrentView();
               });
             });
-          });
+          }
           return;
         }
 
         if (currentRoute === 'map') {
-          main.innerHTML = `
-            <div class="section-head">
-              <button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button>
-              <button type="button" class="btn btn-green btn-sm admin-only" id="addMapObjBtn">+ Добавить объект на карту</button>
-            </div>
-            <h2 style="margin:0 0 10px;">Интерактивная карта города</h2>
-            <div id="ymapContainer">
-              <div style="padding:20px;text-align:center;color:var(--muted);">Загрузка карты города Верея...</div>
-            </div>
-          `;
-          document.getElementById('backHomeBtn').addEventListener('click', () => navigateTo('home', null));
-          const addMapBtn = document.getElementById('addMapObjBtn');
-          if (addMapBtn) addMapBtn.addEventListener('click', () => openItemEditor(null));
+          main.innerHTML =
+            '<div class="section-head">' +
+              '<button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button>' +
+              '<button type="button" class="btn btn-green btn-sm admin-only" id="addMapObjBtn">+ Добавить объект на карту</button>' +
+            '</div>' +
+            '<h2 style="margin:0 0 10px;">Интерактивная карта города</h2>' +
+            '<div id="ymapContainer"><div style="padding:20px;text-align:center;color:var(--muted);">Загрузка карты города Верея...</div></div>';
+
+          document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null); });
+          var addMapBtn = document.getElementById('addMapObjBtn');
+          if (addMapBtn) addMapBtn.addEventListener('click', function () { openItemEditor(null); });
           initYandexMap();
         }
       }
 
-      // Инициализация Яндекс.Карты с безопасным откатом при блокировке VPN
       function initYandexMap() {
-        const container = document.getElementById('ymapContainer');
+        var container = document.getElementById('ymapContainer');
         if (!container) return;
 
         function buildMap() {
           if (!window.ymaps) return;
-          window.ymaps.ready(() => {
+          window.ymaps.ready(function () {
             container.innerHTML = '';
             ymapInstance = new window.ymaps.Map('ymapContainer', {
               center: [55.3435, 36.1845],
               zoom: 14,
               controls: ['zoomControl', 'geolocationControl']
             });
-            state.items.forEach(item => {
+            state.items.forEach(function (item) {
               if (!item.lat || !item.lng) return;
-              const pm = new window.ymaps.Placemark([Number(item.lat), Number(item.lng)], {
+              var pm = new window.ymaps.Placemark([Number(item.lat), Number(item.lng)], {
                 balloonContentHeader: item.title,
-                balloonContentBody: `${item.address || ''}<br/>${item.hours \vert{}\vert{} ''}<br/>${item.phone || ''}`
+                balloonContentBody: (item.address || '') + '<br/>' + (item.hours || '') + '<br/>' + (item.phone || '')
               }, { preset: 'islands#redDotIcon' });
               ymapInstance.geoObjects.add(pm);
             });
           });
         }
 
-        if (window.ymaps) {
-          buildMap();
-          return;
-        }
+        if (window.ymaps) { buildMap(); return; }
 
-        const script = document.createElement('script');
+        var script = document.createElement('script');
         script.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
         script.async = true;
         script.onload = buildMap;
-        script.onerror = () => {
-          container.innerHTML = `
-            <div style="padding:20px;text-align:center;">
-              <p style="font-weight:700;margin-bottom:6px;">Не удалось загрузить внешнюю карту</p>
-              <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Возможно, включённый VPN блокирует сервер Яндекс.Карт. Вы можете открыть карту города напрямую или отключить VPN.</p>
-              <a href="https://yandex.ru/maps/?ll=36.1845%2C55.3435&z=14" target="_blank" rel="noopener noreferrer" class="btn btn-terra btn-sm">Открыть Верею в Яндекс.Картах</a>
-            </div>
-          `;
+        script.onerror = function () {
+          container.innerHTML = '<div style="padding:20px;text-align:center;"><p style="font-weight:700;margin-bottom:6px;">Не удалось загрузить внешнюю карту</p><p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Возможно, включённый VPN блокирует сервер Яндекс.Карт.</p><a href="https://yandex.ru/maps/?ll=36.1845%2C55.3435&z=14" target="_blank" rel="noopener noreferrer" class="btn btn-terra btn-sm">Открыть Верею в Яндекс.Картах</a></div>';
         };
         document.head.appendChild(script);
       }
 
-      // Модальное окно
       function openModal(html) {
         document.getElementById('mainModalContent').innerHTML = html;
         document.getElementById('mainModal').classList.add('open');
@@ -982,73 +921,46 @@
       function closeModal() {
         document.getElementById('mainModal').classList.remove('open');
       }
-      document.getElementById('mainModal').addEventListener('click', (e) => {
+      document.getElementById('mainModal').addEventListener('click', function (e) {
         if (e.target.id === 'mainModal') closeModal();
       });
 
-      // Редактор объекта
       function openItemEditor(itemId, defaultCatId) {
-        const existing = itemId ? state.items.find(x => x.id === itemId) : null;
-        const catId = existing ? existing.catId : (defaultCatId || state.categories[0].id);
-        openModal(`
-          <h3 style="margin:0 0 12px;">${existing ? 'Редактировать объект' : 'Новый объект'}</h3>
-          <div class="form-group">
-            <label>Раздел</label>
-            <select id="edCat" class="form-control">
-              ${state.categories.map(c => `<option value="${c.id}" ${c.id === catId ? 'selected' : ''}>${c.name}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Название</label>
-            <input type="text" id="edTitle" class="form-control" value="${existing ? existing.title : ''}" placeholder="Например: Кафе «Верейский дворик»" />
-          </div>
-          <div class="form-group">
-            <label>Адрес в Верее</label>
-            <input type="text" id="edAddr" class="form-control" value="${existing ? existing.address : 'г. Верея, '}" />
-          </div>
-          <div class="form-group">
-            <label>Телефон</label>
-            <input type="text" id="edPhone" class="form-control" value="${existing ? existing.phone : ''}" placeholder="+7 (___) ___-__-__" />
-          </div>
-          <div class="form-group">
-            <label>Режим работы</label>
-            <input type="text" id="edHours" class="form-control" value="${existing ? existing.hours : ''}" placeholder="09:00 – 20:00" />
-          </div>
-          <div class="form-group">
-            <label>Описание</label>
-            <textarea id="edDesc" rows="3" class="form-control">${existing ? existing.desc : ''}</textarea>
-          </div>
-          <div class="form-group">
-            <label>Фотография (выбрать файл с устройства)</label>
-            <input type="file" id="edPhotoFile" accept="image/*" class="form-control" />
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <div class="form-group">
-              <label>Широта (lat)</label>
-              <input type="text" id="edLat" class="form-control" value="${existing ? existing.lat : '55.3435'}" />
-            </div>
-            <div class="form-group">
-              <label>Долгота (lng)</label>
-              <input type="text" id="edLng" class="form-control" value="${existing ? existing.lng : '36.1845'}" />
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
-            <button type="button" class="btn btn-outline" id="edCancelBtn">Отмена</button>
-            <button type="button" class="btn btn-green" id="edSaveBtn">Сохранить</button>
-          </div>
-        `);
+        var existing = itemId ? state.items.filter(function (x) { return x.id === itemId; })[0] : null;
+        var catId = existing ? existing.catId : (defaultCatId || state.categories[0].id);
+        var catOpts = state.categories.map(function (c) {
+          return '<option value="' + c.id + '" ' + (c.id === catId ? 'selected' : '') + '>' + c.name + '</option>';
+        }).join('');
 
-        let uploadedDataUrl = existing ? existing.photo : '';
-        document.getElementById('edPhotoFile').addEventListener('change', (e) => {
-          const file = e.target.files[0];
+        openModal(
+          '<h3 style="margin:0 0 12px;">' + (existing ? 'Редактировать объект' : 'Новый объект') + '</h3>' +
+          '<div class="form-group"><label>Раздел</label><select id="edCat" class="form-control">' + catOpts + '</select></div>' +
+          '<div class="form-group"><label>Название</label><input type="text" id="edTitle" class="form-control" value="' + (existing ? existing.title : '') + '" /></div>' +
+          '<div class="form-group"><label>Адрес в Верее</label><input type="text" id="edAddr" class="form-control" value="' + (existing ? existing.address : 'г. Верея, ') + '" /></div>' +
+          '<div class="form-group"><label>Телефон</label><input type="text" id="edPhone" class="form-control" value="' + (existing ? existing.phone : '') + '" /></div>' +
+          '<div class="form-group"><label>Режим работы</label><input type="text" id="edHours" class="form-control" value="' + (existing ? existing.hours : '') + '" /></div>' +
+          '<div class="form-group"><label>Описание</label><textarea id="edDesc" rows="3" class="form-control">' + (existing ? existing.desc : '') + '</textarea></div>' +
+          '<div class="form-group"><label>Фотография (выбрать с устройства)</label><input type="file" id="edPhotoFile" accept="image/*" class="form-control" /></div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+            '<div class="form-group"><label>Широта (lat)</label><input type="text" id="edLat" class="form-control" value="' + (existing ? existing.lat : '55.3435') + '" /></div>' +
+            '<div class="form-group"><label>Долгота (lng)</label><input type="text" id="edLng" class="form-control" value="' + (existing ? existing.lng : '36.1845') + '" /></div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">' +
+            '<button type="button" class="btn btn-outline" id="edCancelBtn">Отмена</button>' +
+            '<button type="button" class="btn btn-green" id="edSaveBtn">Сохранить</button>' +
+          '</div>'
+        );
+
+        var uploadedDataUrl = existing ? existing.photo : '';
+        document.getElementById('edPhotoFile').addEventListener('change', function (e) {
+          var file = e.target.files[0];
           if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const img = new Image();
-            img.onload = () => {
-              const canvas = document.createElement('canvas');
-              const maxW = 640;
-              const scale = Math.min(1, maxW / img.width);
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var canvas = document.createElement('canvas');
+              var scale = Math.min(1, 640 / img.width);
               canvas.width = img.width * scale;
               canvas.height = img.height * scale;
               canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -1060,13 +972,13 @@
         });
 
         document.getElementById('edCancelBtn').addEventListener('click', closeModal);
-        document.getElementById('edSaveBtn').addEventListener('click', () => {
-          const title = document.getElementById('edTitle').value.trim();
+        document.getElementById('edSaveBtn').addEventListener('click', function () {
+          var title = document.getElementById('edTitle').value.trim();
           if (!title) { alert('Введите название объекта'); return; }
-          const obj = {
+          var obj = {
             id: existing ? existing.id : 'obj_' + Date.now(),
             catId: document.getElementById('edCat').value,
-            title,
+            title: title,
             address: document.getElementById('edAddr').value.trim(),
             phone: document.getElementById('edPhone').value.trim(),
             hours: document.getElementById('edHours').value.trim(),
@@ -1076,8 +988,9 @@
             photo: uploadedDataUrl
           };
           if (existing) {
-            const idx = state.items.findIndex(x => x.id === existing.id);
-            state.items[idx] = obj;
+            for (var i = 0; i < state.items.length; i++) {
+              if (state.items[i].id === existing.id) { state.items[i] = obj; break; }
+            }
           } else {
             state.items.unshift(obj);
           }
@@ -1087,37 +1000,27 @@
         });
       }
 
-      // Добавление фото в галерею
       function openPhotoAdder() {
-        openModal(`
-          <h3 style="margin:0 0 12px;">Добавить фото в галерею</h3>
-          <div class="form-group">
-            <label>Подпись к фото</label>
-            <input type="text" id="phTitle" class="form-control" placeholder="Например: Закат над Протвой" />
-          </div>
-          <div class="form-group">
-            <label>Место съёмки</label>
-            <input type="text" id="phPlace" class="form-control" value="г. Верея" />
-          </div>
-          <div class="form-group">
-            <label>Выберите фото с устройства</label>
-            <input type="file" id="phFile" accept="image/*" class="form-control" />
-          </div>
-          <div style="display:flex;gap:8px;justify-content:flex-end;">
-            <button type="button" class="btn btn-outline" id="phCancel">Отмена</button>
-            <button type="button" class="btn btn-green" id="phSave">Сохранить</button>
-          </div>
-        `);
-        let imgData = '';
-        document.getElementById('phFile').addEventListener('change', (e) => {
-          const f = e.target.files[0];
+        openModal(
+          '<h3 style="margin:0 0 12px;">Добавить фото в галерею</h3>' +
+          '<div class="form-group"><label>Подпись к фото</label><input type="text" id="phTitle" class="form-control" placeholder="Например: Закат над Протвой" /></div>' +
+          '<div class="form-group"><label>Место съёмки</label><input type="text" id="phPlace" class="form-control" value="г. Верея" /></div>' +
+          '<div class="form-group"><label>Выберите фото с устройства</label><input type="file" id="phFile" accept="image/*" class="form-control" /></div>' +
+          '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+            '<button type="button" class="btn btn-outline" id="phCancel">Отмена</button>' +
+            '<button type="button" class="btn btn-green" id="phSave">Сохранить</button>' +
+          '</div>'
+        );
+        var imgData = '';
+        document.getElementById('phFile').addEventListener('change', function (e) {
+          var f = e.target.files[0];
           if (!f) return;
-          const r = new FileReader();
-          r.onload = (ev) => {
-            const im = new Image();
-            im.onload = () => {
-              const c = document.createElement('canvas');
-              const sc = Math.min(1, 720 / im.width);
+          var r = new FileReader();
+          r.onload = function (ev) {
+            var im = new Image();
+            im.onload = function () {
+              var c = document.createElement('canvas');
+              var sc = Math.min(1, 720 / im.width);
               c.width = im.width * sc;
               c.height = im.height * sc;
               c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
@@ -1128,11 +1031,11 @@
           r.readAsDataURL(f);
         });
         document.getElementById('phCancel').addEventListener('click', closeModal);
-        document.getElementById('phSave').addEventListener('click', () => {
-          const title = document.getElementById('phTitle').value.trim() || 'Фото Вереи';
+        document.getElementById('phSave').addEventListener('click', function () {
+          var title = document.getElementById('phTitle').value.trim() || 'Фото Вереи';
           state.gallery.unshift({
             id: 'gal_' + Date.now(),
-            title,
+            title: title,
             place: document.getElementById('phPlace').value.trim(),
             url: imgData
           });
@@ -1142,77 +1045,72 @@
         });
       }
 
-      // Кабинет администратора (разделы, смена PIN, сохранение в Firestore)
       function openAdminPanel() {
-        openModal(`
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-            <h3 style="margin:0;">Кабинет администратора</h3>
-            <button type="button" class="btn btn-outline btn-sm" id="admCloseBtn">✕</button>
-          </div>
+        var iconOpts = Object.keys(ICONS).map(function (k) { return '<option value="' + k + '">' + k + '</option>'; }).join('');
+        var catListHtml = state.categories.map(function (c) {
+          return '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:4px;font-size:13px;">' +
+            '<span>' + c.name + '</span>' +
+            '<button type="button" class="btn btn-danger btn-sm" data-del-cat="' + c.id + '">Удалить</button>' +
+          '</div>';
+        }).join('');
 
-          <div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">
-            <div style="font-weight:700;margin-bottom:8px;">Управление разделами</div>
-            <div style="display:flex;gap:6px;margin-bottom:8px;">
-              <input type="text" id="newCatName" class="form-control" placeholder="Название нового раздела..." />
-              <select id="newCatIcon" class="form-control" style="max-width:130px;">
-                ${Object.keys(ICONS).map(k => `<option value="${k}">${k}</option>`).join('')}
-              </select>
-              <button type="button" class="btn btn-green btn-sm" id="addCatBtn">+</button>
-            </div>
-            <div id="admCatList" style="max-height:180px;overflow-y:auto;">
-              ${state.categories.map(c => `
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:4px;font-size:13px;">
-                  <span>${c.name}</span>
-                  <button type="button" class="btn btn-danger btn-sm" data-del-cat="${c.id}">Удалить</button>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">
-            <div style="font-weight:700;margin-bottom:8px;">Смена PIN-кода администратора</div>
-            <div style="display:flex;gap:8px;">
-              <input type="text" inputmode="numeric" id="newPinInput" class="form-control" placeholder="Новый PIN (4–8 цифр)" value="${state.pin}" />
-              <button type="button" class="btn btn-terra btn-sm" id="savePinBtn">Сменить PIN</button>
-            </div>
-          </div>
-
-          <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" id="logoutAdminBtn">Выйти из режима админа</button>
-            <button type="button" class="btn btn-green" id="syncCloudNowBtn">Сохранить в облако</button>
-          </div>
-        `);
+        openModal(
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
+            '<h3 style="margin:0;">Кабинет администратора</h3>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="admCloseBtn">✕</button>' +
+          '</div>' +
+          '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
+            '<div style="font-weight:700;margin-bottom:8px;">Управление разделами</div>' +
+            '<div style="display:flex;gap:6px;margin-bottom:8px;">' +
+              '<input type="text" id="newCatName" class="form-control" placeholder="Название нового раздела..." />' +
+              '<select id="newCatIcon" class="form-control" style="max-width:120px;">' + iconOpts + '</select>' +
+              '<button type="button" class="btn btn-green btn-sm" id="addCatBtn">+</button>' +
+            '</div>' +
+            '<div style="max-height:180px;overflow-y:auto;">' + catListHtml + '</div>' +
+          '</div>' +
+          '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
+            '<div style="font-weight:700;margin-bottom:8px;">Смена PIN-кода администратора</div>' +
+            '<div style="display:flex;gap:8px;">' +
+              '<input type="text" inputmode="numeric" id="newPinInput" class="form-control" placeholder="Новый PIN (4–8 цифр)" value="' + state.pin + '" />' +
+              '<button type="button" class="btn btn-terra btn-sm" id="savePinBtn">Сменить PIN</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-outline btn-sm" id="logoutAdminBtn">Выйти из режима админа</button>' +
+            '<button type="button" class="btn btn-green" id="syncCloudNowBtn">Сохранить в облако</button>' +
+          '</div>'
+        );
 
         document.getElementById('admCloseBtn').addEventListener('click', closeModal);
-
-        document.getElementById('addCatBtn').addEventListener('click', () => {
-          const name = document.getElementById('newCatName').value.trim();
+        document.getElementById('addCatBtn').addEventListener('click', function () {
+          var name = document.getElementById('newCatName').value.trim();
           if (!name) return;
-          const icon = document.getElementById('newCatIcon').value;
-          state.categories.push({ id: 'cat_' + Date.now(), name, icon });
+          var icon = document.getElementById('newCatIcon').value;
+          state.categories.push({ id: 'cat_' + Date.now(), name: name, icon: icon });
           persistState(true);
           renderDrawerCategories();
           renderCurrentView();
           openAdminPanel();
         });
 
-        document.querySelectorAll('[data-del-cat]').forEach(btn => {
-          btn.addEventListener('click', () => {
+        var delCatBtns = document.querySelectorAll('[data-del-cat]');
+        for (var i = 0; i < delCatBtns.length; i++) {
+          delCatBtns[i].addEventListener('click', function () {
             if (state.categories.length <= 1) { alert('Нельзя удалить последний раздел'); return; }
-            const cid = btn.getAttribute('data-del-cat');
+            var cid = this.getAttribute('data-del-cat');
             if (confirm('Удалить этот раздел и все его объекты?')) {
-              state.categories = state.categories.filter(c => c.id !== cid);
-              state.items = state.items.filter(i => i.catId !== cid);
+              state.categories = state.categories.filter(function (c) { return c.id !== cid; });
+              state.items = state.items.filter(function (it) { return it.catId !== cid; });
               persistState(true);
               renderDrawerCategories();
               renderCurrentView();
               openAdminPanel();
             }
           });
-        });
+        }
 
-        document.getElementById('savePinBtn').addEventListener('click', () => {
-          const np = document.getElementById('newPinInput').value.trim();
+        document.getElementById('savePinBtn').addEventListener('click', function () {
+          var np = document.getElementById('newPinInput').value.trim();
           if (!/^\d{4,8}$/.test(np)) {
             alert('PIN-код должен состоять из 4–8 цифр');
             return;
@@ -1222,68 +1120,65 @@
           alert('Новый PIN-код сохранён: ' + np);
         });
 
-        document.getElementById('logoutAdminBtn').addEventListener('click', () => {
+        document.getElementById('logoutAdminBtn').addEventListener('click', function () {
           isAdmin = false;
           document.body.classList.remove('is-admin');
           closeModal();
           renderCurrentView();
         });
 
-        document.getElementById('syncCloudNowBtn').addEventListener('click', () => {
+        document.getElementById('syncCloudNowBtn').addEventListener('click', function () {
           persistState(true);
           alert('Данные сохранены!');
         });
       }
 
-      // Первый рендер
-      document.getElementById('headerLogoSlot').innerHTML = LOGO_SVG;
       syncSocialLinks();
       renderDrawerCategories();
       renderCurrentView();
     })();
   </script>
 
-  <!-- 2. Изолированное подключение Cloud Firestore (не блокирует интерфейс при VPN/офлайне) -->
   <script type="module">
-    try {
-      const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js");
-      const { getFirestore, doc, onSnapshot, setDoc } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js");
+    async function initCloudSync() {
+      try {
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js");
+        const { getFirestore, doc, onSnapshot, setDoc } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js");
 
-      const firebaseConfig = {
-        apiKey: "AIzaSyDer5R39lbOE0Y2_QCTq_PUB3CgamDCU-8",
-        authDomain: "nashavereya.firebaseapp.com",
-        projectId: "nashavereya",
-        storageBucket: "nashavereya.firebasestorage.app",
-        messagingSenderId: "295812398967",
-        appId: "1:295812398967:web:f9946c7c30e8734bf6eb72",
-        measurementId: "G-T4DSYHBQ41"
-      };
+        const firebaseConfig = {
+          apiKey: "AIzaSyDer5R39lbOE0Y2_QCTq_PUB3CgamDCU-8",
+          authDomain: "nashavereya.firebaseapp.com",
+          projectId: "nashavereya",
+          storageBucket: "nashavereya.firebasestorage.app",
+          messagingSenderId: "295812398967",
+          appId: "1:295812398967:web:f9946c7c30e8734bf6eb72",
+          measurementId: "G-T4DSYHBQ41"
+        };
 
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      const guideDocRef = doc(db, "app_data", "vereya_guide");
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const guideDocRef = doc(db, "app_data", "vereya_guide");
 
-      onSnapshot(guideDocRef, (snap) => {
-        if (snap.exists() && typeof window.__applyCloudState === "function") {
-          window.__applyCloudState(snap.data());
-        }
-      }, (err) => {
-        console.warn("Firestore offline/VPN fallback:", err.message);
-      });
+        onSnapshot(guideDocRef, (snap) => {
+          if (snap.exists() && typeof window.__applyCloudState === "function") {
+            window.__applyCloudState(snap.data());
+          }
+        });
 
-      window.__saveToFirestore = async function (payload) {
-        try {
-          await setDoc(guideDocRef, {
-            ...payload,
-            updatedAt: new Date().toISOString()
-          });
-        } catch (err) {
-          console.warn("Ошибка записи в Firestore:", err.message);
-        }
-      };
-    } catch (e) {
-      console.warn("Firebase SDK недоступен при текущем подключении/VPN:", e.message);
+        window.__saveToFirestore = async function (payload) {
+          try {
+            await setDoc(guideDocRef, Object.assign({}, payload, {
+              updatedAt: new Date().toISOString()
+            }));
+          } catch (err) {
+            console.warn("Firestore write error:", err);
+          }
+        };
+      } catch (e) {
+        console.warn("Firebase unavailable:", e);
+      }
     }
+    initCloudSync();
   </script>
 </body>
 </html>
