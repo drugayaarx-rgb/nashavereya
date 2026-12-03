@@ -561,7 +561,7 @@
 
       var state = {
         pin: '1234',
-        vkUrl: 'https://vk.com/nashavereja',
+        vkUrl: 'https://vk.ru/nashavereja',
         tgUrl: 'https://t.me/nashavereja',
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
         items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
@@ -609,7 +609,6 @@
         renderCurrentView();
       };
 
-      // Универсальный запуск Telegram и ВКонтакте через deep-link без переброса в магазин приложений и без застревания внутри WebView
       function triggerDeepLink(deepUrl, webUrl, appName) {
         var link = document.createElement('a');
         link.href = deepUrl;
@@ -640,7 +639,7 @@
               '<input type="text" readonly class="form-control" value="' + webUrl + '" style="margin-bottom:10px;font-size:13px;" onclick="this.select()" />' +
               '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">' +
                 '<button type="button" class="btn btn-outline btn-sm" id="dlCopyBtn">Скопировать</button>' +
-                '<a href="' + webUrl + '" target="_system" rel="noopener noreferrer" class="btn btn-green btn-sm">Открыть в браузере</a>' +
+                '<a href="' + webUrl + '" target="_blank" rel="external noopener noreferrer" class="btn btn-green btn-sm">Открыть в браузере</a>' +
                 '<button type="button" class="btn btn-outline btn-sm" id="dlCloseBtn">Закрыть</button>' +
               '</div>'
             );
@@ -660,12 +659,13 @@
         triggerDeepLink('tg://resolve?domain=' + username, 'https://t.me/' + username, 'Telegram');
       }
 
+      // ВКонтакте использует зону .ru (vk://vk.ru/... и https://vk.ru/...)
       function openVkExternal() {
-        var rawUrl = (state.vkUrl || 'https://vk.com/nashavereja').trim();
-        var normalizedUrl = rawUrl.replace('://vk.ru/', '://vk.com/');
-        var match = normalizedUrl.match(/vk\.com\/([a-zA-Z0-9_.]+)/);
+        var rawUrl = (state.vkUrl || 'https://vk.ru/nashavereja').trim();
+        var normalizedUrl = rawUrl.replace('://vk.com/', '://vk.ru/');
+        var match = normalizedUrl.match(/vk\.ru\/([a-zA-Z0-9_.]+)/);
         var slug = match ? match[1] : 'nashavereja';
-        triggerDeepLink('vk://vk.com/' + slug, 'https://vk.com/' + slug, 'ВКонтакте');
+        triggerDeepLink('vk://vk.ru/' + slug, 'https://vk.ru/' + slug, 'ВКонтакте');
       }
 
       document.getElementById('drawerTgLink').addEventListener('click', function () {
@@ -1078,7 +1078,7 @@
         script.async = true;
         script.onload = buildMap;
         script.onerror = function () {
-          container.innerHTML = '<div style="padding:20px;text-align:center;"><p style="font-weight:700;margin-bottom:6px;">Не удалось загрузить внешнюю карту</p><p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Возможно, включённый VPN блокирует сервер Яндекс.Карт.</p><a href="https://yandex.ru/maps/?ll=36.1845%2C55.3435&z=14" target="_blank" rel="noopener noreferrer" class="btn btn-terra btn-sm">Открыть Верею в Яндекс.Картах</a></div>';
+          container.innerHTML = '<div style="padding:20px;text-align:center;"><p style="font-weight:700;margin-bottom:6px;">Не удалось загрузить внешнюю карту</p><p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Возможно, включённый VPN блокирует сервер Яндекс.Карт.</p><a href="https://yandex.ru/maps/?ll=36.1845%2C55.3435&z=14" target="_blank" rel="external noopener noreferrer" class="btn btn-terra btn-sm">Открыть Верею в Яндекс.Картах</a></div>';
         };
         document.head.appendChild(script);
       }
