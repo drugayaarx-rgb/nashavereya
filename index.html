@@ -138,7 +138,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin: 14px 0 10px;
+      flex-wrap: wrap;
     }
     .section-head h2 { margin: 0; font-size: 18px; }
     .cat-grid {
@@ -184,6 +186,10 @@
       border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow);
+    }
+    .item-card.highlighted {
+      border: 2px solid var(--terra);
+      box-shadow: 0 6px 20px rgba(184, 81, 67, 0.22);
     }
     .item-cover {
       width: 100%;
@@ -267,10 +273,12 @@
       padding: 10px;
       background: #0077FF;
       color: #fff;
+      border: none;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
+      cursor: pointer;
     }
     .tg-btn {
       display: inline-flex;
@@ -281,11 +289,13 @@
       padding: 10px;
       background: #24A1DE;
       color: #fff;
+      border: none;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
       font-size: 14px;
       margin-bottom: 8px;
+      cursor: pointer;
     }
 
     #ymapContainer {
@@ -400,6 +410,7 @@
       </div>
     </div>
 
+    <button type="button" class="btn btn-outline btn-sm" id="topHomeBtn" style="display:none;">🏠 Главная</button>
     <button type="button" class="btn btn-green btn-sm admin-only" id="openAdminPanelBtn">Админка</button>
   </header>
 
@@ -427,12 +438,13 @@
       <div id="drawerCategoriesList"></div>
       <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
 
-      <a href="https://t.me/nashavereja" target="_blank" rel="noopener noreferrer" class="tg-btn" id="drawerTgLink">Telegram «Наша Верея»</a>
-      <a href="https://vk.ru/nashavereja" target="_blank" rel="noopener noreferrer" class="vk-btn" id="drawerVkLink">ВКонтакте «Наша Верея»</a>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px 4px;">Наши социальные сети</div>
+      <button type="button" class="tg-btn" id="drawerTgLink">Telegram «Наша Верея»</button>
+      <button type="button" class="vk-btn" id="drawerVkLink">ВКонтакте «Наша Верея»</button>
 
       <div class="sidebar-promo-box">
         <p>Для размещения вашей информации напишите администратору приложения</p>
-        <a href="https://vk.ru/nashavereja" target="_blank" rel="noopener noreferrer" class="vk-btn" id="sidebarWriteAdminBtn">Написать</a>
+        <button type="button" class="vk-btn" id="sidebarWriteAdminBtn">Написать</button>
       </div>
     </div>
   </aside>
@@ -538,7 +550,7 @@
 
       var state = {
         pin: '1234',
-        vkUrl: 'https://vk.ru/nashavereja',
+        vkUrl: 'https://vk.com/nashavereja',
         tgUrl: 'https://t.me/nashavereja',
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
         items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
@@ -547,6 +559,7 @@
 
       var currentRoute = 'home';
       var currentCatId = null;
+      var focusedItemId = null;
       var isAdmin = false;
       var ymapInstance = null;
 
@@ -567,7 +580,6 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
-        syncSocialLinks();
         if (syncCloud && typeof window.__saveToFirestore === 'function') {
           window.__saveToFirestore(state);
         }
@@ -582,19 +594,58 @@
         if (cloudData.vkUrl) state.vkUrl = cloudData.vkUrl;
         if (cloudData.tgUrl) state.tgUrl = cloudData.tgUrl;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-        syncSocialLinks();
         renderDrawerCategories();
         renderCurrentView();
       };
 
-      function syncSocialLinks() {
-        var vk1 = document.getElementById('drawerVkLink');
-        var vk2 = document.getElementById('sidebarWriteAdminBtn');
-        var tg1 = document.getElementById('drawerTgLink');
-        if (vk1) vk1.href = state.vkUrl || 'https://vk.ru/nashavereja';
-        if (vk2) vk2.href = state.vkUrl || 'https://vk.ru/nashavereja';
-        if (tg1) tg1.href = state.tgUrl || 'https://t.me/nashavereja';
+      // Открытие Telegram во внешнем приложении (без застревания внутри WebView)
+      function openTelegramExternal() {
+        var rawUrl = (state.tgUrl || 'https://t.me/nashavereja').trim();
+        var match = rawUrl.match(/t\.me\/([a-zA-Z0-9_]+)/);
+        var username = match ? match[1] : 'nashavereja';
+        var webUrl = 'https://t.me/' + username;
+        var deepLink = 'tg://resolve?domain=' + username;
+
+        // Пробуем открыть нативное приложение Telegram; если не установлено — откроется браузерная ссылка
+        window.location.href = deepLink;
+        setTimeout(function () {
+          window.open(webUrl, '_blank', 'noopener,noreferrer');
+        }, 700);
       }
+
+      // Открытие ВКонтакте напрямую в приложении (без редиректа в магазин приложений)
+      function openVkExternal() {
+        var rawUrl = (state.vkUrl || 'https://vk.com/nashavereja').trim();
+        // Нормализуем vk.ru -> vk.com, чтобы срабатывал системный App Link Android
+        var normalizedUrl = rawUrl.replace('://vk.ru/', '://vk.com/');
+        var match = normalizedUrl.match(/vk\.com\/([a-zA-Z0-9_.]+)/);
+        var slug = match ? match[1] : 'nashavereja';
+        var deepLink = 'vk://vk.com/' + slug;
+
+        var fallbackTimer = setTimeout(function () {
+          window.open('https://vk.com/' + slug, '_blank', 'noopener,noreferrer');
+        }, 700);
+
+        window.addEventListener('blur', function onBlur() {
+          clearTimeout(fallbackTimer);
+          window.removeEventListener('blur', onBlur);
+        });
+
+        window.location.href = deepLink;
+      }
+
+      document.getElementById('drawerTgLink').addEventListener('click', function () {
+        closeDrawer();
+        openTelegramExternal();
+      });
+      document.getElementById('drawerVkLink').addEventListener('click', function () {
+        closeDrawer();
+        openVkExternal();
+      });
+      document.getElementById('sidebarWriteAdminBtn').addEventListener('click', function () {
+        closeDrawer();
+        openVkExternal();
+      });
 
       // Секретный жест: 5 нажатий по логотипу или подвалу
       var tapCount = 0;
@@ -649,6 +700,9 @@
         if (e.key === 'Enter') verifyPin();
       });
       document.getElementById('openAdminPanelBtn').addEventListener('click', openAdminPanel);
+      document.getElementById('topHomeBtn').addEventListener('click', function () {
+        navigateTo('home', null, null);
+      });
 
       function openDrawer() {
         document.getElementById('sideDrawer').classList.add('open');
@@ -668,7 +722,7 @@
           e.preventDefault();
           var nav = this.getAttribute('data-nav');
           closeDrawer();
-          navigateTo(nav, null);
+          navigateTo(nav, null, null);
         });
       }
 
@@ -684,18 +738,69 @@
             e.preventDefault();
             var cid = this.getAttribute('data-cat');
             closeDrawer();
-            navigateTo('category', cid);
+            navigateTo('category', cid, null);
           });
         }
       }
 
-      function navigateTo(route, catId) {
+      function navigateTo(route, catId, itemIdToFocus) {
         currentRoute = route;
         currentCatId = catId || null;
+        focusedItemId = itemIdToFocus || null;
         document.getElementById('globalSearchInput').value = '';
+        var topHomeBtn = document.getElementById('topHomeBtn');
+        if (topHomeBtn) {
+          topHomeBtn.style.display = (route === 'home') ? 'none' : 'inline-flex';
+        }
         renderDrawerCategories();
         renderCurrentView();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!focusedItemId) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      // Переход с интерактивной карты в полную карточку объекта внутри его раздела
+      window.__openObjectInSection = function (itemId) {
+        var item = state.items.filter(function (x) { return x.id === itemId; })[0];
+        if (!item) return;
+        navigateTo('category', item.catId, item.id);
+        setTimeout(function () {
+          var cardEl = document.getElementById('item_card_' + item.id);
+          if (cardEl) {
+            cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          openItemFullModal(item.id);
+        }, 120);
+      };
+
+      function openItemFullModal(itemId) {
+        var item = state.items.filter(function (x) { return x.id === itemId; })[0];
+        if (!item) return;
+        var cat = state.categories.filter(function (c) { return c.id === item.catId; })[0];
+        var imgSrc = item.photo || makeBannerDataUri(item.title, item.address);
+        openModal(
+          '<img src="' + imgSrc + '" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />' +
+          (cat ? '<div style="display:inline-block;background:#FBF5E6;border:1px solid #EAD7A8;color:#8A641B;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:8px;">Раздел: ' + cat.name + '</div>' : '') +
+          '<h3 style="margin:0 0 8px;font-size:20px;">' + item.title + '</h3>' +
+          (item.address ? '<div class="item-meta">📍 <b>Адрес:</b> ' + item.address + '</div>' : '') +
+          (item.hours ? '<div class="item-meta">🕒 <b>Режим работы:</b> ' + item.hours + '</div>' : '') +
+          (item.phone ? '<div class="item-meta">📞 <b>Телефон:</b> <a href="tel:' + item.phone.replace(/[^+\d]/g, '') + '" style="color:var(--green);font-weight:700;text-decoration:none;">' + item.phone + '</a></div>' : '') +
+          '<p style="margin:12px 0 16px;font-size:14.5px;line-height:1.5;color:#222;">' + (item.desc || 'Подробное описание объекта.') + '</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">' +
+            '<button type="button" class="btn btn-terra btn-sm" id="fullModalMapBtn">📍 На карте</button>' +
+            '<button type="button" class="btn btn-green btn-sm admin-only" id="fullModalEditBtn">Редактировать</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="fullModalCloseBtn">Закрыть</button>' +
+          '</div>'
+        );
+        document.getElementById('fullModalCloseBtn').addEventListener('click', closeModal);
+        document.getElementById('fullModalMapBtn').addEventListener('click', function () {
+          closeModal();
+          navigateTo('map', null, item.id);
+        });
+        var editB = document.getElementById('fullModalEditBtn');
+        if (editB) editB.addEventListener('click', function () {
+          openItemEditor(item.id);
+        });
       }
 
       document.getElementById('globalSearchInput').addEventListener('input', function (e) {
@@ -722,7 +827,8 @@
 
       function renderItemCard(item) {
         var imgSrc = item.photo || makeBannerDataUri(item.title, item.address);
-        return '<article class="item-card">' +
+        var hlClass = (focusedItemId && focusedItemId === item.id) ? 'item-card highlighted' : 'item-card';
+        return '<article class="' + hlClass + '" id="item_card_' + item.id + '">' +
           '<img src="' + imgSrc + '" alt="" class="item-cover" />' +
           '<div class="item-body">' +
             '<h3 class="item-title">' + item.title + '</h3>' +
@@ -731,6 +837,7 @@
             (item.phone ? '<div class="item-meta">📞 ' + item.phone + '</div>' : '') +
             '<p class="item-desc">' + (item.desc || '') + '</p>' +
             '<div class="item-actions">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-full-item="' + item.id + '">Подробнее</button>' +
               '<button type="button" class="btn btn-terra btn-sm" data-map-item="' + item.id + '">Показать на карте</button>' +
               '<button type="button" class="btn btn-green btn-sm admin-only" data-edit-item="' + item.id + '">Редактировать</button>' +
               '<button type="button" class="btn btn-danger btn-sm admin-only" data-del-item="' + item.id + '">Удалить</button>' +
@@ -740,9 +847,17 @@
       }
 
       function bindItemCardEvents() {
+        var fullBtns = document.querySelectorAll('[data-full-item]');
+        for (var f = 0; f < fullBtns.length; f++) {
+          fullBtns[f].addEventListener('click', function () {
+            openItemFullModal(this.getAttribute('data-full-item'));
+          });
+        }
         var mapBtns = document.querySelectorAll('[data-map-item]');
         for (var i = 0; i < mapBtns.length; i++) {
-          mapBtns[i].addEventListener('click', function () { navigateTo('map', null); });
+          mapBtns[i].addEventListener('click', function () {
+            navigateTo('map', null, this.getAttribute('data-map-item'));
+          });
         }
         var editBtns = document.querySelectorAll('[data-edit-item]');
         for (var j = 0; j < editBtns.length; j++) {
@@ -770,7 +885,7 @@
             return '<div class="cat-card" data-open-cat="' + cat.id + '">' +
               '<div class="cat-icon-wrap">' + (ICONS[cat.icon] || ICONS.sights) + '</div>' +
               '<div class="cat-name">' + cat.name + '</div>' +
-              '<div class="cat-count">Объектов: ' + cnt + '</div>' +
+              '<div class="cat-count">Объектов: ${cnt}</div>'.replace('${cnt}', cnt) +
             '</div>';
           }).join('');
 
@@ -784,11 +899,11 @@
             '<div class="section-head"><h2>Разделы справочника (' + state.categories.length + ')</h2></div>' +
             '<div class="cat-grid">' + cardsHtml + '</div>';
 
-          document.getElementById('heroMapBtn').addEventListener('click', function () { navigateTo('map', null); });
+          document.getElementById('heroMapBtn').addEventListener('click', function () { navigateTo('map', null, null); });
           var catCards = main.querySelectorAll('[data-open-cat]');
           for (var c = 0; c < catCards.length; c++) {
             catCards[c].addEventListener('click', function () {
-              navigateTo('category', this.getAttribute('data-open-cat'));
+              navigateTo('category', this.getAttribute('data-open-cat'), null);
             });
           }
           return;
@@ -808,7 +923,7 @@
             '</div>' +
             '<div class="item-list">' + (list.length ? list.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">В этом разделе пока нет добавленных объектов.</p></div>') + '</div>';
 
-          document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null); });
+          document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null, null); });
           var addBtn = document.getElementById('addItemInCatBtn');
           if (addBtn) addBtn.addEventListener('click', function () { openItemEditor(null, cat.id); });
           bindItemCardEvents();
@@ -829,7 +944,7 @@
             '<h2 style="margin:0 0 12px;">Фотогалерея Вереи</h2>' +
             '<div class="gallery-grid">' + galHtml + '</div>';
 
-          document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null); });
+          document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null, null); });
           var addPhotoBtn = document.getElementById('addPhotoBtn');
           if (addPhotoBtn) addPhotoBtn.addEventListener('click', openPhotoAdder);
 
@@ -871,7 +986,7 @@
             '<h2 style="margin:0 0 10px;">Интерактивная карта города</h2>' +
             '<div id="ymapContainer"><div style="padding:20px;text-align:center;color:var(--muted);">Загрузка карты города Верея...</div></div>';
 
-          document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null); });
+          document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null, null); });
           var addMapBtn = document.getElementById('addMapObjBtn');
           if (addMapBtn) addMapBtn.addEventListener('click', function () { openItemEditor(null); });
           initYandexMap();
@@ -886,18 +1001,39 @@
           if (!window.ymaps) return;
           window.ymaps.ready(function () {
             container.innerHTML = '';
+            var targetItem = focusedItemId ? state.items.filter(function (x) { return x.id === focusedItemId; })[0] : null;
+            var centerCoords = (targetItem && targetItem.lat && targetItem.lng)
+              ? [Number(targetItem.lat), Number(targetItem.lng)]
+              : [55.3435, 36.1845];
+
             ymapInstance = new window.ymaps.Map('ymapContainer', {
-              center: [55.3435, 36.1845],
-              zoom: 14,
+              center: centerCoords,
+              zoom: targetItem ? 16 : 14,
               controls: ['zoomControl', 'geolocationControl']
             });
+
             state.items.forEach(function (item) {
               if (!item.lat || !item.lng) return;
+              var cat = state.categories.filter(function (c) { return c.id === item.catId; })[0];
+              var catLabel = cat ? cat.name : 'Раздел справочника';
+              var balloonHtml =
+                '<div style="font-family:Arial,sans-serif;max-width:250px;padding:2px 0;">' +
+                  '<div style="font-size:11px;color:#4B7C4B;font-weight:700;margin-bottom:4px;">' + catLabel + '</div>' +
+                  (item.address ? '<div style="font-size:12.5px;color:#444;margin-bottom:4px;">📍 ' + item.address + '</div>' : '') +
+                  (item.hours ? '<div style="font-size:12px;color:#666;margin-bottom:4px;">🕒 ' + item.hours + '</div>' : '') +
+                  (item.phone ? '<div style="font-size:12px;color:#666;margin-bottom:8px;">📞 ' + item.phone + '</div>' : '') +
+                  '<button type="button" onclick="window.__openObjectInSection(\'' + item.id + '\')" style="display:inline-block;width:100%;padding:8px 12px;background:#B85143;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">Подробнее в разделе →</button>' +
+                '</div>';
+
               var pm = new window.ymaps.Placemark([Number(item.lat), Number(item.lng)], {
-                balloonContentHeader: item.title,
-                balloonContentBody: (item.address || '') + '<br/>' + (item.hours || '') + '<br/>' + (item.phone || '')
+                balloonContentHeader: '<div style="font-size:15px;font-weight:800;color:#1F2421;">' + item.title + '</div>',
+                balloonContentBody: balloonHtml
               }, { preset: 'islands#redDotIcon' });
+
               ymapInstance.geoObjects.add(pm);
+              if (targetItem && targetItem.id === item.id) {
+                pm.balloon.open();
+              }
             });
           });
         }
@@ -1133,7 +1269,6 @@
         });
       }
 
-      syncSocialLinks();
       renderDrawerCategories();
       renderCurrentView();
     })();
