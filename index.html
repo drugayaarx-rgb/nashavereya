@@ -358,7 +358,6 @@
       font-size: 14px;
       font-family: inherit;
     }
-    .hint-text { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
@@ -553,7 +552,7 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
-      function renderCatGraphic(cat, isSmall) {
+      function renderCatGraphic(cat) {
         if (cat && cat.photo) {
           return '<img src="' + cat.photo + '" alt="" />';
         }
@@ -610,32 +609,63 @@
         renderCurrentView();
       };
 
-      // Внешний запуск Telegram без открытия внутри WebView (чтобы не терять кнопку возврата)
+      // Универсальный запуск Telegram и ВКонтакте через deep-link без переброса в магазин приложений и без застревания внутри WebView
+      function triggerDeepLink(deepUrl, webUrl, appName) {
+        var link = document.createElement('a');
+        link.href = deepUrl;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        var stayed = true;
+        function onLeave() {
+          stayed = false;
+          window.removeEventListener('pagehide', onLeave);
+          document.removeEventListener('visibilitychange', onVis);
+        }
+        function onVis() {
+          if (document.hidden) onLeave();
+        }
+        window.addEventListener('pagehide', onLeave);
+        document.addEventListener('visibilitychange', onVis);
+
+        setTimeout(function () {
+          window.removeEventListener('pagehide', onLeave);
+          document.removeEventListener('visibilitychange', onVis);
+          if (stayed && !document.hidden) {
+            openModal(
+              '<h3 style="margin:0 0 8px;">Открыть ' + appName + '</h3>' +
+              '<p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">Если приложение ' + appName + ' не открылось автоматически, вы можете скопировать ссылку или открыть её в браузере:</p>' +
+              '<input type="text" readonly class="form-control" value="' + webUrl + '" style="margin-bottom:10px;font-size:13px;" onclick="this.select()" />' +
+              '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-outline btn-sm" id="dlCopyBtn">Скопировать</button>' +
+                '<a href="' + webUrl + '" target="_system" rel="noopener noreferrer" class="btn btn-green btn-sm">Открыть в браузере</a>' +
+                '<button type="button" class="btn btn-outline btn-sm" id="dlCloseBtn">Закрыть</button>' +
+              '</div>'
+            );
+            document.getElementById('dlCloseBtn').addEventListener('click', closeModal);
+            document.getElementById('dlCopyBtn').addEventListener('click', function () {
+              if (navigator.clipboard) navigator.clipboard.writeText(webUrl);
+              this.textContent = 'Скопировано!';
+            });
+          }
+        }, 1200);
+      }
+
       function openTelegramExternal() {
         var rawUrl = (state.tgUrl || 'https://t.me/nashavereja').trim();
         var match = rawUrl.match(/t\.me\/([a-zA-Z0-9_]+)/);
         var username = match ? match[1] : 'nashavereja';
-        var intentUrl = 'intent://resolve?domain=' + username + '#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=' + encodeURIComponent('https://t.me/' + username) + ';end';
-        try {
-          window.location.href = intentUrl;
-        } catch (e) {
-          window.location.href = 'tg://resolve?domain=' + username;
-        }
+        triggerDeepLink('tg://resolve?domain=' + username, 'https://t.me/' + username, 'Telegram');
       }
 
-      // Внешний запуск приложения ВКонтакте через Android Intent без редиректа в магазин приложений
       function openVkExternal() {
         var rawUrl = (state.vkUrl || 'https://vk.com/nashavereja').trim();
         var normalizedUrl = rawUrl.replace('://vk.ru/', '://vk.com/');
         var match = normalizedUrl.match(/vk\.com\/([a-zA-Z0-9_.]+)/);
         var slug = match ? match[1] : 'nashavereja';
-        // Открываем напрямую в нативном клиенте ВКонтакте (com.vkontakte.android) с fallback на системный браузер
-        var intentUrl = 'intent://vk.com/' + slug + '#Intent;scheme=https;package=com.vkontakte.android;S.browser_fallback_url=' + encodeURIComponent('https://vk.com/' + slug) + ';end';
-        try {
-          window.location.href = intentUrl;
-        } catch (e) {
-          window.location.href = 'vk://vk.com/' + slug;
-        }
+        triggerDeepLink('vk://vk.com/' + slug, 'https://vk.com/' + slug, 'ВКонтакте');
       }
 
       document.getElementById('drawerTgLink').addEventListener('click', function () {
@@ -734,7 +764,7 @@
         var box = document.getElementById('drawerCategoriesList');
         box.innerHTML = state.categories.map(function (cat) {
           var cls = (currentRoute === 'category' && currentCatId === cat.id) ? 'nav-item active' : 'nav-item';
-          return '<div class="' + cls + '" data-cat="' + cat.id + '">' + renderCatGraphic(cat, true) + '<span>' + cat.name + '</span></div>';
+          return '<div class="' + cls + '" data-cat="' + cat.id + '">' + renderCatGraphic(cat) + '<span>' + cat.name + '</span></div>';
         }).join('');
         var catEls = box.querySelectorAll('[data-cat]');
         for (var i = 0; i < catEls.length; i++) {
@@ -886,7 +916,7 @@
           var cardsHtml = state.categories.map(function (cat) {
             var cnt = state.items.filter(function (i) { return i.catId === cat.id; }).length;
             return '<div class="cat-card" data-open-cat="' + cat.id + '">' +
-              '<div class="cat-icon-wrap">' + renderCatGraphic(cat, false) + '</div>' +
+              '<div class="cat-icon-wrap">' + renderCatGraphic(cat) + '</div>' +
               '<div class="cat-name">' + cat.name + '</div>' +
               '<div class="cat-count">Объектов: ' + cnt + '</div>' +
             '</div>';
@@ -921,7 +951,7 @@
               '<button type="button" class="btn btn-green btn-sm admin-only" id="addItemInCatBtn">+ Добавить объект</button>' +
             '</div>' +
             '<div class="hero" style="padding:14px 16px;display:flex;align-items:center;gap:12px;">' +
-              '<div class="cat-icon-wrap">' + renderCatGraphic(cat, false) + '</div>' +
+              '<div class="cat-icon-wrap">' + renderCatGraphic(cat) + '</div>' +
               '<div><h2 style="margin:0;font-size:20px;">' + cat.name + '</h2><div style="font-size:13px;color:var(--muted);">Найдено объектов: ' + list.length + '</div></div>' +
             '</div>' +
             '<div class="item-list">' + (list.length ? list.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">В этом разделе пока нет добавленных объектов.</p></div>') + '</div>';
@@ -1064,7 +1094,6 @@
         if (e.target.id === 'mainModal') closeModal();
       });
 
-      // Редактор объекта (поддержка как URL-ссылки на фото, так и загрузки файла)
       function openItemEditor(itemId, defaultCatId) {
         var existing = itemId ? state.items.filter(function (x) { return x.id === itemId; })[0] : null;
         var catId = existing ? existing.catId : (defaultCatId || state.categories[0].id);
@@ -1151,7 +1180,6 @@
         });
       }
 
-      // Добавление фото в галерею (по ссылке URL или с устройства)
       function openPhotoAdder() {
         openModal(
           '<h3 style="margin:0 0 12px;">Добавить фото в галерею</h3>' +
@@ -1202,7 +1230,6 @@
         });
       }
 
-      // Кабинет администратора: создание разделов, ссылка на фото раздела, сортировка вверх/вниз, удаление, смена PIN
       function openAdminPanel() {
         var iconOpts = Object.keys(ICONS).map(function (k) { return '<option value="' + k + '">' + k + '</option>'; }).join('');
         var catListHtml = state.categories.map(function (c, idx) {
