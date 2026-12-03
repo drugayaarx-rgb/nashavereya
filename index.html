@@ -443,12 +443,12 @@
       <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
 
       <div style="font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px 4px;">Наши социальные сети</div>
-      <button type="button" class="tg-btn" id="drawerTgLink">Telegram «Наша Верея»</button>
-      <button type="button" class="vk-btn" id="drawerVkLink">ВКонтакте «Наша Верея»</button>
+      <a href="tg://resolve?domain=nashavereja" class="tg-btn" id="drawerTgLink">Telegram «Наша Верея»</a>
+      <a href="https://vk.com/nashavereja" target="_blank" rel="external noopener noreferrer" class="vk-btn" id="drawerVkLink">ВКонтакте «Наша Верея»</a>
 
       <div class="sidebar-promo-box">
         <p>Для размещения вашей информации напишите администратору приложения</p>
-        <button type="button" class="vk-btn" id="sidebarWriteAdminBtn">Написать</button>
+        <a href="https://vk.com/nashavereja" target="_blank" rel="external noopener noreferrer" class="vk-btn" id="sidebarWriteAdminBtn">Написать</a>
       </div>
     </div>
   </aside>
@@ -561,7 +561,7 @@
 
       var state = {
         pin: '1234',
-        vkUrl: 'https://vk.ru/nashavereja',
+        vkUrl: 'https://vk.com/nashavereja',
         tgUrl: 'https://t.me/nashavereja',
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
         items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
@@ -587,10 +587,30 @@
         }
       } catch (e) {}
 
+      function syncSocialHrefs() {
+        var rawTg = (state.tgUrl || 'https://t.me/nashavereja').trim();
+        var tgMatch = rawTg.match(/t\.me\/([a-zA-Z0-9_]+)/);
+        var tgSlug = tgMatch ? tgMatch[1] : 'nashavereja';
+
+        var rawVk = (state.vkUrl || 'https://vk.com/nashavereja').trim();
+        var vkNorm = rawVk.replace('://vk.ru/', '://vk.com/');
+        var vkMatch = vkNorm.match(/vk\.com\/([a-zA-Z0-9_.]+)/);
+        var vkSlug = vkMatch ? vkMatch[1] : 'nashavereja';
+        var vkDirectAppLink = 'https://vk.com/' + vkSlug;
+
+        var tgEl = document.getElementById('drawerTgLink');
+        var vkEl = document.getElementById('drawerVkLink');
+        var writeEl = document.getElementById('sidebarWriteAdminBtn');
+        if (tgEl) tgEl.href = 'tg://resolve?domain=' + tgSlug;
+        if (vkEl) vkEl.href = vkDirectAppLink;
+        if (writeEl) writeEl.href = vkDirectAppLink;
+      }
+
       function persistState(syncCloud) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
+        syncSocialHrefs();
         if (syncCloud && typeof window.__saveToFirestore === 'function') {
           window.__saveToFirestore(state);
         }
@@ -605,80 +625,19 @@
         if (cloudData.vkUrl) state.vkUrl = cloudData.vkUrl;
         if (cloudData.tgUrl) state.tgUrl = cloudData.tgUrl;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        syncSocialHrefs();
         renderDrawerCategories();
         renderCurrentView();
       };
 
-      function triggerDeepLink(deepUrl, webUrl, appName) {
-        var link = document.createElement('a');
-        link.href = deepUrl;
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        var stayed = true;
-        function onLeave() {
-          stayed = false;
-          window.removeEventListener('pagehide', onLeave);
-          document.removeEventListener('visibilitychange', onVis);
-        }
-        function onVis() {
-          if (document.hidden) onLeave();
-        }
-        window.addEventListener('pagehide', onLeave);
-        document.addEventListener('visibilitychange', onVis);
-
-        setTimeout(function () {
-          window.removeEventListener('pagehide', onLeave);
-          document.removeEventListener('visibilitychange', onVis);
-          if (stayed && !document.hidden) {
-            openModal(
-              '<h3 style="margin:0 0 8px;">Открыть ' + appName + '</h3>' +
-              '<p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">Если приложение ' + appName + ' не открылось автоматически, вы можете скопировать ссылку или открыть её в браузере:</p>' +
-              '<input type="text" readonly class="form-control" value="' + webUrl + '" style="margin-bottom:10px;font-size:13px;" onclick="this.select()" />' +
-              '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">' +
-                '<button type="button" class="btn btn-outline btn-sm" id="dlCopyBtn">Скопировать</button>' +
-                '<a href="' + webUrl + '" target="_blank" rel="external noopener noreferrer" class="btn btn-green btn-sm">Открыть в браузере</a>' +
-                '<button type="button" class="btn btn-outline btn-sm" id="dlCloseBtn">Закрыть</button>' +
-              '</div>'
-            );
-            document.getElementById('dlCloseBtn').addEventListener('click', closeModal);
-            document.getElementById('dlCopyBtn').addEventListener('click', function () {
-              if (navigator.clipboard) navigator.clipboard.writeText(webUrl);
-              this.textContent = 'Скопировано!';
-            });
-          }
-        }, 1200);
-      }
-
-      function openTelegramExternal() {
-        var rawUrl = (state.tgUrl || 'https://t.me/nashavereja').trim();
-        var match = rawUrl.match(/t\.me\/([a-zA-Z0-9_]+)/);
-        var username = match ? match[1] : 'nashavereja';
-        triggerDeepLink('tg://resolve?domain=' + username, 'https://t.me/' + username, 'Telegram');
-      }
-
-      // ВКонтакте использует зону .ru (vk://vk.ru/... и https://vk.ru/...)
-      function openVkExternal() {
-        var rawUrl = (state.vkUrl || 'https://vk.ru/nashavereja').trim();
-        var normalizedUrl = rawUrl.replace('://vk.com/', '://vk.ru/');
-        var match = normalizedUrl.match(/vk\.ru\/([a-zA-Z0-9_.]+)/);
-        var slug = match ? match[1] : 'nashavereja';
-        triggerDeepLink('vk://vk.ru/' + slug, 'https://vk.ru/' + slug, 'ВКонтакте');
-      }
-
       document.getElementById('drawerTgLink').addEventListener('click', function () {
         closeDrawer();
-        openTelegramExternal();
       });
       document.getElementById('drawerVkLink').addEventListener('click', function () {
         closeDrawer();
-        openVkExternal();
       });
       document.getElementById('sidebarWriteAdminBtn').addEventListener('click', function () {
         closeDrawer();
-        openVkExternal();
       });
 
       // Секретный жест: 5 нажатий по логотипу или подвалу
@@ -1359,6 +1318,7 @@
         });
       }
 
+      syncSocialHrefs();
       renderDrawerCategories();
       renderCurrentView();
     })();
