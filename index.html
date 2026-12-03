@@ -119,7 +119,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       padding: 11px 16px;
       border-radius: 12px;
       border: none;
@@ -132,7 +132,8 @@
     .btn-green { background: var(--green); color: #fff; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: #FCEAEA; color: #B42318; border: 1px solid #F5C2C2; }
-    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 9px; }
+    .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 9px; }
+    .btn-xs { padding: 4px 8px; font-size: 12px; border-radius: 7px; }
 
     .section-head {
       display: flex;
@@ -174,8 +175,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
     .cat-icon-wrap svg { width: 32px; height: 32px; }
+    .cat-icon-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .cat-name { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.25; }
     .cat-count { font-size: 11px; color: var(--muted); }
 
@@ -193,7 +196,7 @@
     }
     .item-cover {
       width: 100%;
-      height: 150px;
+      height: 165px;
       object-fit: cover;
       background: #EFE9DC;
       display: block;
@@ -255,6 +258,7 @@
     }
     .nav-item.active { background: #ECE5D5; }
     .nav-item svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .nav-item img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; flex-shrink: 0; }
     .sidebar-promo-box {
       margin-top: 12px;
       padding: 12px;
@@ -354,6 +358,7 @@
       font-size: 14px;
       font-family: inherit;
     }
+    .hint-text { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
@@ -492,24 +497,24 @@
       };
 
       var DEFAULT_CATEGORIES = [
-        { id: 'sights', name: 'Достопримечательности', icon: 'sights' },
-        { id: 'nature', name: 'Природа', icon: 'nature' },
-        { id: 'museum', name: 'Музей', icon: 'museum' },
-        { id: 'culture', name: 'Дом культуры', icon: 'culture' },
-        { id: 'transport', name: 'Общественный транспорт', icon: 'transport' },
-        { id: 'admin', name: 'Администрация города', icon: 'admin' },
-        { id: 'medicine', name: 'Медицина', icon: 'medicine' },
-        { id: 'budget', name: 'Бюджетные учреждения', icon: 'budget' },
-        { id: 'shops', name: 'Магазины', icon: 'shops' },
-        { id: 'hotels', name: 'Отели', icon: 'hotels' },
-        { id: 'mfc', name: 'МФЦ', icon: 'mfc' },
-        { id: 'social', name: 'Социальные службы', icon: 'social' },
-        { id: 'sport', name: 'Спорт', icon: 'sport' },
-        { id: 'cafe', name: 'Кафе и рестораны', icon: 'cafe' },
-        { id: 'specialists', name: 'Специалисты', icon: 'specialists' },
-        { id: 'fun', name: 'Развлечения', icon: 'fun' },
-        { id: 'auto', name: 'Автосервисы', icon: 'auto' },
-        { id: 'carwash', name: 'Автомойки', icon: 'carwash' }
+        { id: 'sights', name: 'Достопримечательности', icon: 'sights', photo: '' },
+        { id: 'nature', name: 'Природа', icon: 'nature', photo: '' },
+        { id: 'museum', name: 'Музей', icon: 'museum', photo: '' },
+        { id: 'culture', name: 'Дом культуры', icon: 'culture', photo: '' },
+        { id: 'transport', name: 'Общественный транспорт', icon: 'transport', photo: '' },
+        { id: 'admin', name: 'Администрация города', icon: 'admin', photo: '' },
+        { id: 'medicine', name: 'Медицина', icon: 'medicine', photo: '' },
+        { id: 'budget', name: 'Бюджетные учреждения', icon: 'budget', photo: '' },
+        { id: 'shops', name: 'Магазины', icon: 'shops', photo: '' },
+        { id: 'hotels', name: 'Отели', icon: 'hotels', photo: '' },
+        { id: 'mfc', name: 'МФЦ', icon: 'mfc', photo: '' },
+        { id: 'social', name: 'Социальные службы', icon: 'social', photo: '' },
+        { id: 'sport', name: 'Спорт', icon: 'sport', photo: '' },
+        { id: 'cafe', name: 'Кафе и рестораны', icon: 'cafe', photo: '' },
+        { id: 'specialists', name: 'Специалисты', icon: 'specialists', photo: '' },
+        { id: 'fun', name: 'Развлечения', icon: 'fun', photo: '' },
+        { id: 'auto', name: 'Автосервисы', icon: 'auto', photo: '' },
+        { id: 'carwash', name: 'Автомойки', icon: 'carwash', photo: '' }
       ];
 
       var DEFAULT_ITEMS = [
@@ -546,6 +551,13 @@
           '<text x="190" y="178" font-family="Arial, sans-serif" font-weight="600" font-size="17" fill="#5A605C">' + safeSub + '</text>' +
           '</svg>';
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      function renderCatGraphic(cat, isSmall) {
+        if (cat && cat.photo) {
+          return '<img src="' + cat.photo + '" alt="" />';
+        }
+        return ICONS[cat ? cat.icon : 'sights'] || ICONS.sights;
       }
 
       var state = {
@@ -598,40 +610,32 @@
         renderCurrentView();
       };
 
-      // Открытие Telegram во внешнем приложении (без застревания внутри WebView)
+      // Внешний запуск Telegram без открытия внутри WebView (чтобы не терять кнопку возврата)
       function openTelegramExternal() {
         var rawUrl = (state.tgUrl || 'https://t.me/nashavereja').trim();
         var match = rawUrl.match(/t\.me\/([a-zA-Z0-9_]+)/);
         var username = match ? match[1] : 'nashavereja';
-        var webUrl = 'https://t.me/' + username;
-        var deepLink = 'tg://resolve?domain=' + username;
-
-        // Пробуем открыть нативное приложение Telegram; если не установлено — откроется браузерная ссылка
-        window.location.href = deepLink;
-        setTimeout(function () {
-          window.open(webUrl, '_blank', 'noopener,noreferrer');
-        }, 700);
+        var intentUrl = 'intent://resolve?domain=' + username + '#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=' + encodeURIComponent('https://t.me/' + username) + ';end';
+        try {
+          window.location.href = intentUrl;
+        } catch (e) {
+          window.location.href = 'tg://resolve?domain=' + username;
+        }
       }
 
-      // Открытие ВКонтакте напрямую в приложении (без редиректа в магазин приложений)
+      // Внешний запуск приложения ВКонтакте через Android Intent без редиректа в магазин приложений
       function openVkExternal() {
         var rawUrl = (state.vkUrl || 'https://vk.com/nashavereja').trim();
-        // Нормализуем vk.ru -> vk.com, чтобы срабатывал системный App Link Android
         var normalizedUrl = rawUrl.replace('://vk.ru/', '://vk.com/');
         var match = normalizedUrl.match(/vk\.com\/([a-zA-Z0-9_.]+)/);
         var slug = match ? match[1] : 'nashavereja';
-        var deepLink = 'vk://vk.com/' + slug;
-
-        var fallbackTimer = setTimeout(function () {
-          window.open('https://vk.com/' + slug, '_blank', 'noopener,noreferrer');
-        }, 700);
-
-        window.addEventListener('blur', function onBlur() {
-          clearTimeout(fallbackTimer);
-          window.removeEventListener('blur', onBlur);
-        });
-
-        window.location.href = deepLink;
+        // Открываем напрямую в нативном клиенте ВКонтакте (com.vkontakte.android) с fallback на системный браузер
+        var intentUrl = 'intent://vk.com/' + slug + '#Intent;scheme=https;package=com.vkontakte.android;S.browser_fallback_url=' + encodeURIComponent('https://vk.com/' + slug) + ';end';
+        try {
+          window.location.href = intentUrl;
+        } catch (e) {
+          window.location.href = 'vk://vk.com/' + slug;
+        }
       }
 
       document.getElementById('drawerTgLink').addEventListener('click', function () {
@@ -730,7 +734,7 @@
         var box = document.getElementById('drawerCategoriesList');
         box.innerHTML = state.categories.map(function (cat) {
           var cls = (currentRoute === 'category' && currentCatId === cat.id) ? 'nav-item active' : 'nav-item';
-          return '<div class="' + cls + '" data-cat="' + cat.id + '">' + (ICONS[cat.icon] || ICONS.sights) + '<span>' + cat.name + '</span></div>';
+          return '<div class="' + cls + '" data-cat="' + cat.id + '">' + renderCatGraphic(cat, true) + '<span>' + cat.name + '</span></div>';
         }).join('');
         var catEls = box.querySelectorAll('[data-cat]');
         for (var i = 0; i < catEls.length; i++) {
@@ -759,7 +763,6 @@
         }
       }
 
-      // Переход с интерактивной карты в полную карточку объекта внутри его раздела
       window.__openObjectInSection = function (itemId) {
         var item = state.items.filter(function (x) { return x.id === itemId; })[0];
         if (!item) return;
@@ -883,9 +886,9 @@
           var cardsHtml = state.categories.map(function (cat) {
             var cnt = state.items.filter(function (i) { return i.catId === cat.id; }).length;
             return '<div class="cat-card" data-open-cat="' + cat.id + '">' +
-              '<div class="cat-icon-wrap">' + (ICONS[cat.icon] || ICONS.sights) + '</div>' +
+              '<div class="cat-icon-wrap">' + renderCatGraphic(cat, false) + '</div>' +
               '<div class="cat-name">' + cat.name + '</div>' +
-              '<div class="cat-count">Объектов: ${cnt}</div>'.replace('${cnt}', cnt) +
+              '<div class="cat-count">Объектов: ' + cnt + '</div>' +
             '</div>';
           }).join('');
 
@@ -918,7 +921,7 @@
               '<button type="button" class="btn btn-green btn-sm admin-only" id="addItemInCatBtn">+ Добавить объект</button>' +
             '</div>' +
             '<div class="hero" style="padding:14px 16px;display:flex;align-items:center;gap:12px;">' +
-              '<div class="cat-icon-wrap">' + (ICONS[cat.icon] || ICONS.sights) + '</div>' +
+              '<div class="cat-icon-wrap">' + renderCatGraphic(cat, false) + '</div>' +
               '<div><h2 style="margin:0;font-size:20px;">' + cat.name + '</h2><div style="font-size:13px;color:var(--muted);">Найдено объектов: ' + list.length + '</div></div>' +
             '</div>' +
             '<div class="item-list">' + (list.length ? list.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">В этом разделе пока нет добавленных объектов.</p></div>') + '</div>';
@@ -1061,12 +1064,14 @@
         if (e.target.id === 'mainModal') closeModal();
       });
 
+      // Редактор объекта (поддержка как URL-ссылки на фото, так и загрузки файла)
       function openItemEditor(itemId, defaultCatId) {
         var existing = itemId ? state.items.filter(function (x) { return x.id === itemId; })[0] : null;
         var catId = existing ? existing.catId : (defaultCatId || state.categories[0].id);
         var catOpts = state.categories.map(function (c) {
           return '<option value="' + c.id + '" ' + (c.id === catId ? 'selected' : '') + '>' + c.name + '</option>';
         }).join('');
+        var initialPhotoUrl = (existing && existing.photo && existing.photo.indexOf('http') === 0) ? existing.photo : '';
 
         openModal(
           '<h3 style="margin:0 0 12px;">' + (existing ? 'Редактировать объект' : 'Новый объект') + '</h3>' +
@@ -1076,7 +1081,14 @@
           '<div class="form-group"><label>Телефон</label><input type="text" id="edPhone" class="form-control" value="' + (existing ? existing.phone : '') + '" /></div>' +
           '<div class="form-group"><label>Режим работы</label><input type="text" id="edHours" class="form-control" value="' + (existing ? existing.hours : '') + '" /></div>' +
           '<div class="form-group"><label>Описание</label><textarea id="edDesc" rows="3" class="form-control">' + (existing ? existing.desc : '') + '</textarea></div>' +
-          '<div class="form-group"><label>Фотография (выбрать с устройства)</label><input type="file" id="edPhotoFile" accept="image/*" class="form-control" /></div>' +
+          '<div class="form-group">' +
+            '<label>Ссылка на фото (URL — рекомендуется для экономии места в Firebase)</label>' +
+            '<input type="url" id="edPhotoUrl" class="form-control" placeholder="https://example.com/photo.jpg" value="' + initialPhotoUrl + '" />' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label>Или загрузить фото с устройства</label>' +
+            '<input type="file" id="edPhotoFile" accept="image/*" class="form-control" />' +
+          '</div>' +
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
             '<div class="form-group"><label>Широта (lat)</label><input type="text" id="edLat" class="form-control" value="' + (existing ? existing.lat : '55.3435') + '" /></div>' +
             '<div class="form-group"><label>Долгота (lng)</label><input type="text" id="edLng" class="form-control" value="' + (existing ? existing.lng : '36.1845') + '" /></div>' +
@@ -1111,6 +1123,9 @@
         document.getElementById('edSaveBtn').addEventListener('click', function () {
           var title = document.getElementById('edTitle').value.trim();
           if (!title) { alert('Введите название объекта'); return; }
+          var urlVal = document.getElementById('edPhotoUrl').value.trim();
+          var finalPhoto = urlVal ? urlVal : uploadedDataUrl;
+
           var obj = {
             id: existing ? existing.id : 'obj_' + Date.now(),
             catId: document.getElementById('edCat').value,
@@ -1121,7 +1136,7 @@
             desc: document.getElementById('edDesc').value.trim(),
             lat: parseFloat(document.getElementById('edLat').value) || 55.3435,
             lng: parseFloat(document.getElementById('edLng').value) || 36.1845,
-            photo: uploadedDataUrl
+            photo: finalPhoto
           };
           if (existing) {
             for (var i = 0; i < state.items.length; i++) {
@@ -1136,12 +1151,17 @@
         });
       }
 
+      // Добавление фото в галерею (по ссылке URL или с устройства)
       function openPhotoAdder() {
         openModal(
           '<h3 style="margin:0 0 12px;">Добавить фото в галерею</h3>' +
           '<div class="form-group"><label>Подпись к фото</label><input type="text" id="phTitle" class="form-control" placeholder="Например: Закат над Протвой" /></div>' +
           '<div class="form-group"><label>Место съёмки</label><input type="text" id="phPlace" class="form-control" value="г. Верея" /></div>' +
-          '<div class="form-group"><label>Выберите фото с устройства</label><input type="file" id="phFile" accept="image/*" class="form-control" /></div>' +
+          '<div class="form-group">' +
+            '<label>Ссылка на фото (URL — рекомендуется для Firebase)</label>' +
+            '<input type="url" id="phUrlInput" class="form-control" placeholder="https://example.com/vereya.jpg" />' +
+          '</div>' +
+          '<div class="form-group"><label>Или выберите фото с устройства</label><input type="file" id="phFile" accept="image/*" class="form-control" /></div>' +
           '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
             '<button type="button" class="btn btn-outline" id="phCancel">Отмена</button>' +
             '<button type="button" class="btn btn-green" id="phSave">Сохранить</button>' +
@@ -1169,11 +1189,12 @@
         document.getElementById('phCancel').addEventListener('click', closeModal);
         document.getElementById('phSave').addEventListener('click', function () {
           var title = document.getElementById('phTitle').value.trim() || 'Фото Вереи';
+          var urlInput = document.getElementById('phUrlInput').value.trim();
           state.gallery.unshift({
             id: 'gal_' + Date.now(),
             title: title,
             place: document.getElementById('phPlace').value.trim(),
-            url: imgData
+            url: urlInput ? urlInput : imgData
           });
           persistState(true);
           closeModal();
@@ -1181,12 +1202,17 @@
         });
       }
 
+      // Кабинет администратора: создание разделов, ссылка на фото раздела, сортировка вверх/вниз, удаление, смена PIN
       function openAdminPanel() {
         var iconOpts = Object.keys(ICONS).map(function (k) { return '<option value="' + k + '">' + k + '</option>'; }).join('');
-        var catListHtml = state.categories.map(function (c) {
-          return '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:4px;font-size:13px;">' +
-            '<span>' + c.name + '</span>' +
-            '<button type="button" class="btn btn-danger btn-sm" data-del-cat="' + c.id + '">Удалить</button>' +
+        var catListHtml = state.categories.map(function (c, idx) {
+          return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:5px;font-size:13px;">' +
+            '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>' + (idx + 1) + '.</b> ' + c.name + '</span>' +
+            '<div style="display:flex;gap:4px;flex-shrink:0;">' +
+              '<button type="button" class="btn btn-outline btn-xs" data-move-cat-up="' + idx + '" ' + (idx === 0 ? 'disabled' : '') + '>▲</button>' +
+              '<button type="button" class="btn btn-outline btn-xs" data-move-cat-down="' + idx + '" ' + (idx === state.categories.length - 1 ? 'disabled' : '') + '>▼</button>' +
+              '<button type="button" class="btn btn-danger btn-xs" data-del-cat="' + c.id + '">✕</button>' +
+            '</div>' +
           '</div>';
         }).join('');
 
@@ -1196,13 +1222,16 @@
             '<button type="button" class="btn btn-outline btn-sm" id="admCloseBtn">✕</button>' +
           '</div>' +
           '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
-            '<div style="font-weight:700;margin-bottom:8px;">Управление разделами</div>' +
-            '<div style="display:flex;gap:6px;margin-bottom:8px;">' +
+            '<div style="font-weight:700;margin-bottom:8px;">Управление и порядок разделов</div>' +
+            '<div style="display:flex;gap:6px;margin-bottom:6px;">' +
               '<input type="text" id="newCatName" class="form-control" placeholder="Название нового раздела..." />' +
-              '<select id="newCatIcon" class="form-control" style="max-width:120px;">' + iconOpts + '</select>' +
-              '<button type="button" class="btn btn-green btn-sm" id="addCatBtn">+</button>' +
+              '<select id="newCatIcon" class="form-control" style="max-width:115px;">' + iconOpts + '</select>' +
             '</div>' +
-            '<div style="max-height:180px;overflow-y:auto;">' + catListHtml + '</div>' +
+            '<div style="display:flex;gap:6px;margin-bottom:10px;">' +
+              '<input type="url" id="newCatPhotoUrl" class="form-control" placeholder="Ссылка на иконку/фото раздела (необязательно)" />' +
+              '<button type="button" class="btn btn-green btn-sm" id="addCatBtn">Добавить</button>' +
+            '</div>' +
+            '<div style="max-height:220px;overflow-y:auto;">' + catListHtml + '</div>' +
           '</div>' +
           '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
             '<div style="font-weight:700;margin-bottom:8px;">Смена PIN-кода администратора</div>' +
@@ -1218,16 +1247,50 @@
         );
 
         document.getElementById('admCloseBtn').addEventListener('click', closeModal);
+
         document.getElementById('addCatBtn').addEventListener('click', function () {
           var name = document.getElementById('newCatName').value.trim();
           if (!name) return;
           var icon = document.getElementById('newCatIcon').value;
-          state.categories.push({ id: 'cat_' + Date.now(), name: name, icon: icon });
+          var photoUrl = document.getElementById('newCatPhotoUrl').value.trim();
+          state.categories.push({ id: 'cat_' + Date.now(), name: name, icon: icon, photo: photoUrl });
           persistState(true);
           renderDrawerCategories();
           renderCurrentView();
           openAdminPanel();
         });
+
+        var upBtns = document.querySelectorAll('[data-move-cat-up]');
+        for (var u = 0; u < upBtns.length; u++) {
+          upBtns[u].addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-move-cat-up'), 10);
+            if (idx > 0) {
+              var tmp = state.categories[idx - 1];
+              state.categories[idx - 1] = state.categories[idx];
+              state.categories[idx] = tmp;
+              persistState(true);
+              renderDrawerCategories();
+              renderCurrentView();
+              openAdminPanel();
+            }
+          });
+        }
+
+        var downBtns = document.querySelectorAll('[data-move-cat-down]');
+        for (var d = 0; d < downBtns.length; d++) {
+          downBtns[d].addEventListener('click', function () {
+            var idx = parseInt(this.getAttribute('data-move-cat-down'), 10);
+            if (idx < state.categories.length - 1) {
+              var tmp = state.categories[idx + 1];
+              state.categories[idx + 1] = state.categories[idx];
+              state.categories[idx] = tmp;
+              persistState(true);
+              renderDrawerCategories();
+              renderCurrentView();
+              openAdminPanel();
+            }
+          });
+        }
 
         var delCatBtns = document.querySelectorAll('[data-del-cat]');
         for (var i = 0; i < delCatBtns.length; i++) {
