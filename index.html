@@ -381,6 +381,24 @@
       margin-bottom: 8px;
       cursor: pointer;
     }
+    .support-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 12px;
+      margin-top: 8px;
+      background: var(--terra);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(184, 81, 67, 0.22);
+    }
 
     #ymapContainer {
       width: 100%;
@@ -544,6 +562,7 @@
       <div style="font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px 4px;">Наши социальные сети</div>
       <a href="tg://resolve?domain=nashavereja" class="tg-btn" id="drawerTgLink">Telegram «Наша Верея»</a>
       <a href="https://vk.com/nashavereja" target="_blank" rel="external noopener noreferrer" class="vk-btn" id="drawerVkLink">ВКонтакте «Наша Верея»</a>
+      <a href="#support" target="_blank" rel="external noopener noreferrer" class="support-btn" id="drawerSupportBtn">💚 Поддержать проект</a>
 
       <div class="sidebar-promo-box">
         <p>Для размещения вашей информации напишите администратору приложения</p>
@@ -575,7 +594,6 @@
       var ADMIN_SESSION_KEY = 'nasha_vereya_admin_session_v1';
       var VOTER_ID_KEY = 'nasha_vereya_voter_id_v1';
 
-      // 18 иконок базовых разделов + дополнительные тематические иконки (храм, башня, парк, кофе, ключи, звезда, почта, питомец)
       var ICONS = {
         sights: '<svg viewBox="0 0 36 36"><rect x="6" y="16" width="24" height="14" rx="2" fill="#E6B34B"/><polygon points="18,6 10,16 26,16" fill="#B85143"/><rect x="11" y="8" width="5" height="8" fill="#4B7C4B"/><path d="M15 30v-6a3 3 0 0 1 6 0v6z" fill="#fff"/></svg>',
         nature: '<svg viewBox="0 0 36 36"><path d="M4 26c6-6 10 2 16-4s8 2 12-2v10H4z" fill="#4B7C4B"/><circle cx="25" cy="12" r="5" fill="#4B7C4B"/><rect x="24" y="16" width="2" height="7" fill="#B85143"/><path d="M6 14c4-3 8 0 12-3" stroke="#E6B34B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
@@ -716,6 +734,16 @@
         return clean;
       }
 
+      function normalizeExternalUrl(url) {
+        if (!url) return '';
+        var clean = String(url).trim();
+        if (!clean || clean === '#support') return '';
+        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(clean)) {
+          clean = 'https://' + clean;
+        }
+        return clean;
+      }
+
       window.__handleImgError = function (imgEl, title, sub) {
         if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
         imgEl.dataset.fallbackApplied = '1';
@@ -797,6 +825,7 @@
         pin: '1234',
         vkUrl: 'https://vk.com/nashavereja',
         tgUrl: 'https://t.me/nashavereja',
+        supportUrl: '',
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
         items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
         gallery: JSON.parse(JSON.stringify(DEFAULT_GALLERY))
@@ -842,6 +871,7 @@
           if (parsed && parsed.pin) state.pin = String(parsed.pin);
           if (parsed && parsed.vkUrl) state.vkUrl = parsed.vkUrl;
           if (parsed && parsed.tgUrl) state.tgUrl = parsed.tgUrl;
+          if (parsed && typeof parsed.supportUrl === 'string') state.supportUrl = parsed.supportUrl;
         }
       } catch (e) {}
 
@@ -859,9 +889,23 @@
         var tgEl = document.getElementById('drawerTgLink');
         var vkEl = document.getElementById('drawerVkLink');
         var writeEl = document.getElementById('sidebarWriteAdminBtn');
+        var supEl = document.getElementById('drawerSupportBtn');
         if (tgEl) tgEl.href = 'tg://resolve?domain=' + tgSlug;
         if (vkEl) vkEl.href = vkDirectAppLink;
         if (writeEl) writeEl.href = vkDirectAppLink;
+
+        var cleanSupport = normalizeExternalUrl(state.supportUrl);
+        if (supEl) {
+          if (cleanSupport) {
+            supEl.href = cleanSupport;
+            supEl.setAttribute('target', '_blank');
+            supEl.setAttribute('rel', 'external noopener noreferrer');
+          } else {
+            supEl.href = '#support';
+            supEl.removeAttribute('target');
+            supEl.removeAttribute('rel');
+          }
+        }
       }
 
       function persistState(syncCloud) {
@@ -882,6 +926,7 @@
         if (cloudData.pin) state.pin = String(cloudData.pin);
         if (cloudData.vkUrl) state.vkUrl = cloudData.vkUrl;
         if (cloudData.tgUrl) state.tgUrl = cloudData.tgUrl;
+        if (typeof cloudData.supportUrl === 'string') state.supportUrl = cloudData.supportUrl;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         syncSocialHrefs();
         renderDrawerCategories();
@@ -891,6 +936,21 @@
       document.getElementById('drawerTgLink').addEventListener('click', closeDrawer);
       document.getElementById('drawerVkLink').addEventListener('click', closeDrawer);
       document.getElementById('sidebarWriteAdminBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerSupportBtn').addEventListener('click', function (e) {
+        var cleanSupport = normalizeExternalUrl(state.supportUrl);
+        closeDrawer();
+        if (!cleanSupport) {
+          e.preventDefault();
+          openModal(
+            '<h3 style="margin:0 0 8px;">Поддержать проект</h3>' +
+            '<p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Ссылка для поддержки проекта пока не указана. Администратор может добавить её в кабинете администратора.</p>' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+              '<button type="button" class="btn btn-green btn-sm" id="supInfoCloseBtn">Понятно</button>' +
+            '</div>'
+          );
+          document.getElementById('supInfoCloseBtn').addEventListener('click', closeModal);
+        }
+      });
 
       var tapCount = 0;
       var tapTimer = null;
@@ -1505,7 +1565,8 @@
             gallery: state.gallery,
             pin: state.pin,
             vkUrl: state.vkUrl,
-            tgUrl: state.tgUrl
+            tgUrl: state.tgUrl,
+            supportUrl: state.supportUrl
           }
         };
         var jsonStr = JSON.stringify(backupPayload, null, 2);
@@ -1544,6 +1605,7 @@
             if (src.pin) state.pin = String(src.pin);
             if (src.vkUrl) state.vkUrl = String(src.vkUrl);
             if (src.tgUrl) state.tgUrl = String(src.tgUrl);
+            if (typeof src.supportUrl === 'string') state.supportUrl = String(src.supportUrl);
 
             persistState(true);
             renderDrawerCategories();
@@ -1583,6 +1645,8 @@
           '</div>';
         }).join('');
 
+        var safeSupportVal = String(state.supportUrl || '').replace(/"/g, '&quot;');
+
         openModal(
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
             '<h3 style="margin:0;">Кабинет администратора</h3>' +
@@ -1595,6 +1659,14 @@
               '<button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">⬇ Экспорт JSON</button>' +
               '<button type="button" class="btn btn-outline btn-sm" id="importJsonTriggerBtn">⬆ Импорт JSON</button>' +
               '<input type="file" id="importJsonFileInput" accept="application/json,.json" style="display:none;" />' +
+            '</div>' +
+          '</div>' +
+          '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
+            '<div style="font-weight:700;margin-bottom:8px;">Ссылка на кнопку «Поддержать проект»</div>' +
+            '<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Укажите ссылку на страницу поддержки, донат или перевод. Оставьте пустым, чтобы скрыть переход до настройки.</div>' +
+            '<div style="display:flex;gap:8px;">' +
+              '<input type="url" id="supportUrlInput" class="form-control" placeholder="https://..." value="' + safeSupportVal + '" />' +
+              '<button type="button" class="btn btn-green btn-sm" id="saveSupportUrlBtn">Сохранить</button>' +
             '</div>' +
           '</div>' +
           '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
@@ -1628,6 +1700,14 @@
         );
 
         document.getElementById('admCloseBtn').addEventListener('click', closeModal);
+
+        document.getElementById('saveSupportUrlBtn').addEventListener('click', function () {
+          var rawSup = document.getElementById('supportUrlInput').value.trim();
+          state.supportUrl = rawSup ? normalizeExternalUrl(rawSup) : '';
+          document.getElementById('supportUrlInput').value = state.supportUrl;
+          persistState(true);
+          alert(state.supportUrl ? 'Ссылка «Поддержать проект» сохранена!' : 'Ссылка «Поддержать проект» очищена.');
+        });
 
         var pickBtns = document.querySelectorAll('[data-pick-icon]');
         for (var p = 0; p < pickBtns.length; p++) {
