@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="no-referrer" />
   <title>Наша Верея — городской путеводитель</title>
   <style>
     :root {
@@ -17,12 +18,13 @@
       --shadow: 0 4px 14px rgba(31, 36, 33, 0.06);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+    html, body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
+      overscroll-behavior-y: none;
     }
     svg { max-width: 100%; display: block; }
 
@@ -204,8 +206,43 @@
     .item-body { padding: 14px; }
     .item-title { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
     .item-meta { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-    .item-desc { font-size: 14px; margin: 8px 0 12px; color: #333; }
+    .item-desc { font-size: 14px; margin: 8px 0 10px; color: #333; }
     .item-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px;
+      padding: 8px 10px;
+      background: #FAF8F3;
+      border: 1px solid #ECE3D0;
+      border-radius: 11px;
+    }
+    .stars-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      padding: 2px 3px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: #D4CBB8;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+    .star-btn.active { color: #E5A923; }
+    .star-btn:active { transform: scale(1.2); }
+    .rating-summary {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .rating-summary b { color: var(--text); }
 
     .drawer-backdrop {
       position: fixed;
@@ -213,6 +250,7 @@
       background: rgba(0, 0, 0, 0.45);
       z-index: 200;
       display: none;
+      overscroll-behavior: contain;
     }
     .drawer-backdrop.open { display: block; }
     .drawer {
@@ -229,6 +267,7 @@
       transition: transform 0.22s ease;
       display: flex;
       flex-direction: column;
+      overscroll-behavior: contain;
     }
     .drawer.open { transform: translateX(0); }
     .drawer-header {
@@ -243,6 +282,7 @@
       flex: 1;
       overflow-y: auto;
       padding: 10px;
+      overscroll-behavior: contain;
     }
     .nav-item {
       display: flex;
@@ -336,6 +376,7 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
+      overscroll-behavior: contain;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
@@ -347,6 +388,8 @@
       overflow-y: auto;
       padding: 18px;
       border: 1px solid var(--border);
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
     }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
@@ -357,6 +400,22 @@
       border: 1px solid var(--border);
       font-size: 14px;
       font-family: inherit;
+    }
+    .preview-box {
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: #FAF8F3;
+      padding: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .preview-box img {
+      max-height: 120px;
+      margin: 0 auto;
+      border-radius: 8px;
+      object-fit: cover;
     }
 
     .admin-only { display: none !important; }
@@ -473,6 +532,8 @@
   <script>
     (function () {
       var STORAGE_KEY = 'nasha_vereya_state_v4';
+      var ADMIN_SESSION_KEY = 'nasha_vereya_admin_session_v1';
+      var VOTER_ID_KEY = 'nasha_vereya_voter_id_v1';
 
       var ICONS = {
         sights: '<svg viewBox="0 0 36 36"><rect x="6" y="16" width="24" height="14" rx="2" fill="#E6B34B"/><polygon points="18,6 10,16 26,16" fill="#B85143"/><rect x="11" y="8" width="5" height="8" fill="#4B7C4B"/><path d="M15 30v-6a3 3 0 0 1 6 0v6z" fill="#fff"/></svg>',
@@ -537,6 +598,21 @@
         { id: 'g4', title: 'Панорама старинных улочек Вереи', place: 'ул. Ленинская' }
       ];
 
+      function getVoterId() {
+        try {
+          var vid = localStorage.getItem(VOTER_ID_KEY);
+          if (!vid) {
+            vid = 'v_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+            localStorage.setItem(VOTER_ID_KEY, vid);
+          }
+          return vid;
+        } catch (e) {
+          return 'v_anon';
+        }
+      }
+
+      var voterId = getVoterId();
+
       function makeBannerDataUri(title, subtitle) {
         var safeTitle = String(title || 'Наша Верея').slice(0, 34).replace(/[<>&"']/g, '');
         var safeSub = String(subtitle || 'г. Верея').slice(0, 40).replace(/[<>&"']/g, '');
@@ -552,11 +628,90 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
+      function normalizePhotoUrl(url) {
+        if (!url) return '';
+        var clean = String(url).trim();
+        var gdMatch = clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (gdMatch) {
+          return 'https://lh3.googleusercontent.com/d/' + gdMatch[1];
+        }
+        return clean;
+      }
+
+      window.__handleImgError = function (imgEl, title, sub) {
+        if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+        imgEl.dataset.fallbackApplied = '1';
+        imgEl.src = makeBannerDataUri(title, sub);
+      };
+
       function renderCatGraphic(cat) {
         if (cat && cat.photo) {
-          return '<img src="' + cat.photo + '" alt="" />';
+          var src = normalizePhotoUrl(cat.photo);
+          return '<img src="' + src + '" referrerpolicy="no-referrer" alt="" onerror="this.style.display=\'none\'" />';
         }
         return ICONS[cat ? cat.icon : 'sights'] || ICONS.sights;
+      }
+
+      function getItemRatingStats(item) {
+        var votes = (item && item.votes && typeof item.votes === 'object') ? item.votes : null;
+        var sum = 0;
+        var count = 0;
+        var myScore = 0;
+
+        if (votes) {
+          Object.keys(votes).forEach(function (k) {
+            var val = Number(votes[k]);
+            if (val >= 1 && val <= 5) {
+              sum += val;
+              count += 1;
+              if (k === voterId) myScore = val;
+            }
+          });
+        } else if (item && Number(item.ratingCount) > 0) {
+          count = Number(item.ratingCount);
+          sum = Number(item.ratingSum) || (Number(item.ratingAvg || 0) * count);
+        }
+
+        var avg = count > 0 ? (sum / count) : 0;
+        return { avg: avg, count: count, myScore: myScore };
+      }
+
+      function renderStarRatingWidget(item) {
+        var stats = getItemRatingStats(item);
+        var highlightLevel = stats.myScore > 0 ? stats.myScore : Math.round(stats.avg);
+        var starsHtml = '';
+        for (var s = 1; s <= 5; s++) {
+          var cls = s <= highlightLevel ? 'star-btn active' : 'star-btn';
+          starsHtml += '<button type="button" class="' + cls + '" data-rate-item="' + item.id + '" data-rate-score="' + s + '" aria-label="Оценка ' + s + ' из 5">★</button>';
+        }
+        var summaryText = stats.count > 0
+          ? '<b>' + stats.avg.toFixed(1) + '</b> (' + stats.count + ')' + (stats.myScore > 0 ? ' • ваша: ' + stats.myScore + '★' : '')
+          : 'Пока нет оценок • нажмите звезду';
+
+        return '<div class="rating-row">' +
+          '<div class="stars-group">' + starsHtml + '</div>' +
+          '<span class="rating-summary">' + summaryText + '</span>' +
+        '</div>';
+      }
+
+      function setItemRating(itemId, score) {
+        var num = parseInt(score, 10);
+        if (num < 1 || num > 5) return;
+        for (var i = 0; i < state.items.length; i++) {
+          if (state.items[i].id === itemId) {
+            if (!state.items[i].votes || typeof state.items[i].votes !== 'object') {
+              state.items[i].votes = {};
+            }
+            state.items[i].votes[voterId] = num;
+            break;
+          }
+        }
+        persistState(true);
+        renderCurrentView();
+        var modalOpen = document.getElementById('mainModal').classList.contains('open');
+        if (modalOpen && document.getElementById('fullModalRateStars')) {
+          openItemFullModal(itemId);
+        }
       }
 
       var state = {
@@ -573,6 +728,29 @@
       var focusedItemId = null;
       var isAdmin = false;
       var ymapInstance = null;
+
+      try {
+        if (localStorage.getItem(ADMIN_SESSION_KEY) === '1') {
+          isAdmin = true;
+          document.body.classList.add('is-admin');
+        }
+      } catch (e) {}
+
+      function setAdminSession(active) {
+        isAdmin = Boolean(active);
+        if (isAdmin) {
+          document.body.classList.add('is-admin');
+        } else {
+          document.body.classList.remove('is-admin');
+        }
+        try {
+          if (isAdmin) {
+            localStorage.setItem(ADMIN_SESSION_KEY, '1');
+          } else {
+            localStorage.removeItem(ADMIN_SESSION_KEY);
+          }
+        } catch (e) {}
+      }
 
       try {
         var raw = localStorage.getItem(STORAGE_KEY);
@@ -630,17 +808,10 @@
         renderCurrentView();
       };
 
-      document.getElementById('drawerTgLink').addEventListener('click', function () {
-        closeDrawer();
-      });
-      document.getElementById('drawerVkLink').addEventListener('click', function () {
-        closeDrawer();
-      });
-      document.getElementById('sidebarWriteAdminBtn').addEventListener('click', function () {
-        closeDrawer();
-      });
+      document.getElementById('drawerTgLink').addEventListener('click', closeDrawer);
+      document.getElementById('drawerVkLink').addEventListener('click', closeDrawer);
+      document.getElementById('sidebarWriteAdminBtn').addEventListener('click', closeDrawer);
 
-      // Секретный жест: 5 нажатий по логотипу или подвалу
       var tapCount = 0;
       var tapTimer = null;
       function handleSecretTap() {
@@ -679,8 +850,7 @@
       function verifyPin() {
         var val = document.getElementById('pinInput').value.trim();
         if (val === state.pin) {
-          isAdmin = true;
-          document.body.classList.add('is-admin');
+          setAdminSession(true);
           document.getElementById('pinModal').classList.remove('open');
           renderCurrentView();
           openAdminPanel();
@@ -765,15 +935,21 @@
         }, 120);
       };
 
+      function safeAttr(str) {
+        return String(str || '').replace(/'/g, '').replace(/"/g, '');
+      }
+
       function openItemFullModal(itemId) {
         var item = state.items.filter(function (x) { return x.id === itemId; })[0];
         if (!item) return;
         var cat = state.categories.filter(function (c) { return c.id === item.catId; })[0];
-        var imgSrc = item.photo || makeBannerDataUri(item.title, item.address);
+        var rawPhoto = normalizePhotoUrl(item.photo);
+        var imgSrc = rawPhoto || makeBannerDataUri(item.title, item.address);
         openModal(
-          '<img src="' + imgSrc + '" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />' +
+          '<img src="' + imgSrc + '" referrerpolicy="no-referrer" onerror="window.__handleImgError(this, \'' + safeAttr(item.title) + '\', \'' + safeAttr(item.address) + '\')" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />' +
           (cat ? '<div style="display:inline-block;background:#FBF5E6;border:1px solid #EAD7A8;color:#8A641B;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:8px;">Раздел: ' + cat.name + '</div>' : '') +
           '<h3 style="margin:0 0 8px;font-size:20px;">' + item.title + '</h3>' +
+          '<div id="fullModalRateStars">' + renderStarRatingWidget(item) + '</div>' +
           (item.address ? '<div class="item-meta">📍 <b>Адрес:</b> ' + item.address + '</div>' : '') +
           (item.hours ? '<div class="item-meta">🕒 <b>Режим работы:</b> ' + item.hours + '</div>' : '') +
           (item.phone ? '<div class="item-meta">📞 <b>Телефон:</b> <a href="tel:' + item.phone.replace(/[^+\d]/g, '') + '" style="color:var(--green);font-weight:700;text-decoration:none;">' + item.phone + '</a></div>' : '') +
@@ -784,6 +960,7 @@
             '<button type="button" class="btn btn-outline btn-sm" id="fullModalCloseBtn">Закрыть</button>' +
           '</div>'
         );
+        bindRatingButtons(document.getElementById('mainModalContent'));
         document.getElementById('fullModalCloseBtn').addEventListener('click', closeModal);
         document.getElementById('fullModalMapBtn').addEventListener('click', function () {
           closeModal();
@@ -793,6 +970,19 @@
         if (editB) editB.addEventListener('click', function () {
           openItemEditor(item.id);
         });
+      }
+
+      function bindRatingButtons(rootEl) {
+        var scope = rootEl || document;
+        var starBtns = scope.querySelectorAll('[data-rate-item]');
+        for (var i = 0; i < starBtns.length; i++) {
+          starBtns[i].addEventListener('click', function (e) {
+            e.stopPropagation();
+            var targetId = this.getAttribute('data-rate-item');
+            var targetScore = this.getAttribute('data-rate-score');
+            setItemRating(targetId, targetScore);
+          });
+        }
       }
 
       document.getElementById('globalSearchInput').addEventListener('input', function (e) {
@@ -818,12 +1008,14 @@
       });
 
       function renderItemCard(item) {
-        var imgSrc = item.photo || makeBannerDataUri(item.title, item.address);
+        var rawPhoto = normalizePhotoUrl(item.photo);
+        var imgSrc = rawPhoto || makeBannerDataUri(item.title, item.address);
         var hlClass = (focusedItemId && focusedItemId === item.id) ? 'item-card highlighted' : 'item-card';
         return '<article class="' + hlClass + '" id="item_card_' + item.id + '">' +
-          '<img src="' + imgSrc + '" alt="" class="item-cover" />' +
+          '<img src="' + imgSrc + '" referrerpolicy="no-referrer" onerror="window.__handleImgError(this, \'' + safeAttr(item.title) + '\', \'' + safeAttr(item.address) + '\')" alt="" class="item-cover" />' +
           '<div class="item-body">' +
             '<h3 class="item-title">' + item.title + '</h3>' +
+            renderStarRatingWidget(item) +
             (item.address ? '<div class="item-meta">📍 ' + item.address + '</div>' : '') +
             (item.hours ? '<div class="item-meta">🕒 ' + item.hours + '</div>' : '') +
             (item.phone ? '<div class="item-meta">📞 ' + item.phone + '</div>' : '') +
@@ -839,6 +1031,7 @@
       }
 
       function bindItemCardEvents() {
+        bindRatingButtons(document.getElementById('appMain'));
         var fullBtns = document.querySelectorAll('[data-full-item]');
         for (var f = 0; f < fullBtns.length; f++) {
           fullBtns[f].addEventListener('click', function () {
@@ -924,8 +1117,9 @@
 
         if (currentRoute === 'gallery') {
           var galHtml = state.gallery.map(function (g) {
-            var src = g.url || makeBannerDataUri(g.title, g.place);
-            return '<div class="gallery-card" data-view-photo="' + g.id + '"><img src="' + src + '" alt="" /><div class="gallery-card-cap">' + g.title + '</div></div>';
+            var rawUrl = normalizePhotoUrl(g.url);
+            var src = rawUrl || makeBannerDataUri(g.title, g.place);
+            return '<div class="gallery-card" data-view-photo="' + g.id + '"><img src="' + src + '" referrerpolicy="no-referrer" onerror="window.__handleImgError(this, \'' + safeAttr(g.title) + '\', \'' + safeAttr(g.place) + '\')" alt="" /><div class="gallery-card-cap">' + g.title + '</div></div>';
           }).join('');
 
           main.innerHTML =
@@ -946,9 +1140,10 @@
               var pid = this.getAttribute('data-view-photo');
               var g = state.gallery.filter(function (x) { return x.id === pid; })[0];
               if (!g) return;
-              var src = g.url || makeBannerDataUri(g.title, g.place);
+              var rawUrl = normalizePhotoUrl(g.url);
+              var src = rawUrl || makeBannerDataUri(g.title, g.place);
               openModal(
-                '<img src="' + src + '" style="width:100%;border-radius:12px;margin-bottom:10px;" />' +
+                '<img src="' + src + '" referrerpolicy="no-referrer" onerror="window.__handleImgError(this, \'' + safeAttr(g.title) + '\', \'' + safeAttr(g.place) + '\')" style="width:100%;border-radius:12px;margin-bottom:10px;" />' +
                 '<h3 style="margin:0 0 4px;">' + g.title + '</h3>' +
                 '<p style="margin:0 0 12px;color:var(--muted);font-size:13px;">📍 ' + (g.place || 'г. Верея') + '</p>' +
                 '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
@@ -1008,9 +1203,12 @@
               if (!item.lat || !item.lng) return;
               var cat = state.categories.filter(function (c) { return c.id === item.catId; })[0];
               var catLabel = cat ? cat.name : 'Раздел справочника';
+              var rStats = getItemRatingStats(item);
+              var ratingBadge = rStats.count > 0 ? '<div style="font-size:12px;color:#B57C00;font-weight:700;margin-bottom:4px;">★ ' + rStats.avg.toFixed(1) + ' (' + rStats.count + ')</div>' : '';
               var balloonHtml =
                 '<div style="font-family:Arial,sans-serif;max-width:250px;padding:2px 0;">' +
                   '<div style="font-size:11px;color:#4B7C4B;font-weight:700;margin-bottom:4px;">' + catLabel + '</div>' +
+                  ratingBadge +
                   (item.address ? '<div style="font-size:12.5px;color:#444;margin-bottom:4px;">📍 ' + item.address + '</div>' : '') +
                   (item.hours ? '<div style="font-size:12px;color:#666;margin-bottom:4px;">🕒 ' + item.hours + '</div>' : '') +
                   (item.phone ? '<div style="font-size:12px;color:#666;margin-bottom:8px;">📞 ' + item.phone + '</div>' : '') +
@@ -1053,6 +1251,22 @@
         if (e.target.id === 'mainModal') closeModal();
       });
 
+      function setupLivePreview(inputId, previewBoxId) {
+        var inp = document.getElementById(inputId);
+        var box = document.getElementById(previewBoxId);
+        if (!inp || !box) return;
+        function update() {
+          var url = normalizePhotoUrl(inp.value);
+          if (!url) {
+            box.innerHTML = 'Предпросмотр появится после вставки прямой ссылки на фото';
+            return;
+          }
+          box.innerHTML = '<img src="' + url + '" referrerpolicy="no-referrer" alt="Предпросмотр" onerror="this.parentNode.innerHTML=\'<span style=color:#B42318>Ссылка не загружается (возможно, это адрес страницы, а не файла картинки, или мешает VPN)</span>\'" />';
+        }
+        inp.addEventListener('input', update);
+        update();
+      }
+
       function openItemEditor(itemId, defaultCatId) {
         var existing = itemId ? state.items.filter(function (x) { return x.id === itemId; })[0] : null;
         var catId = existing ? existing.catId : (defaultCatId || state.categories[0].id);
@@ -1070,8 +1284,9 @@
           '<div class="form-group"><label>Режим работы</label><input type="text" id="edHours" class="form-control" value="' + (existing ? existing.hours : '') + '" /></div>' +
           '<div class="form-group"><label>Описание</label><textarea id="edDesc" rows="3" class="form-control">' + (existing ? existing.desc : '') + '</textarea></div>' +
           '<div class="form-group">' +
-            '<label>Ссылка на фото (URL — рекомендуется для экономии места в Firebase)</label>' +
+            '<label>Прямая ссылка на фото (URL, .jpg / .png / .webp)</label>' +
             '<input type="url" id="edPhotoUrl" class="form-control" placeholder="https://example.com/photo.jpg" value="' + initialPhotoUrl + '" />' +
+            '<div class="preview-box" id="edPhotoPreview"></div>' +
           '</div>' +
           '<div class="form-group">' +
             '<label>Или загрузить фото с устройства</label>' +
@@ -1087,6 +1302,8 @@
           '</div>'
         );
 
+        setupLivePreview('edPhotoUrl', 'edPhotoPreview');
+
         var uploadedDataUrl = existing ? existing.photo : '';
         document.getElementById('edPhotoFile').addEventListener('change', function (e) {
           var file = e.target.files[0];
@@ -1101,6 +1318,7 @@
               canvas.height = img.height * scale;
               canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
               uploadedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+              document.getElementById('edPhotoPreview').innerHTML = '<img src="' + uploadedDataUrl + '" alt="Предпросмотр" />';
             };
             img.src = ev.target.result;
           };
@@ -1111,7 +1329,7 @@
         document.getElementById('edSaveBtn').addEventListener('click', function () {
           var title = document.getElementById('edTitle').value.trim();
           if (!title) { alert('Введите название объекта'); return; }
-          var urlVal = document.getElementById('edPhotoUrl').value.trim();
+          var urlVal = normalizePhotoUrl(document.getElementById('edPhotoUrl').value);
           var finalPhoto = urlVal ? urlVal : uploadedDataUrl;
 
           var obj = {
@@ -1124,7 +1342,8 @@
             desc: document.getElementById('edDesc').value.trim(),
             lat: parseFloat(document.getElementById('edLat').value) || 55.3435,
             lng: parseFloat(document.getElementById('edLng').value) || 36.1845,
-            photo: finalPhoto
+            photo: finalPhoto,
+            votes: existing && existing.votes ? existing.votes : {}
           };
           if (existing) {
             for (var i = 0; i < state.items.length; i++) {
@@ -1145,8 +1364,9 @@
           '<div class="form-group"><label>Подпись к фото</label><input type="text" id="phTitle" class="form-control" placeholder="Например: Закат над Протвой" /></div>' +
           '<div class="form-group"><label>Место съёмки</label><input type="text" id="phPlace" class="form-control" value="г. Верея" /></div>' +
           '<div class="form-group">' +
-            '<label>Ссылка на фото (URL — рекомендуется для Firebase)</label>' +
+            '<label>Прямая ссылка на фото (URL, .jpg / .png / .webp)</label>' +
             '<input type="url" id="phUrlInput" class="form-control" placeholder="https://example.com/vereya.jpg" />' +
+            '<div class="preview-box" id="phPhotoPreview"></div>' +
           '</div>' +
           '<div class="form-group"><label>Или выберите фото с устройства</label><input type="file" id="phFile" accept="image/*" class="form-control" /></div>' +
           '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
@@ -1154,6 +1374,9 @@
             '<button type="button" class="btn btn-green" id="phSave">Сохранить</button>' +
           '</div>'
         );
+
+        setupLivePreview('phUrlInput', 'phPhotoPreview');
+
         var imgData = '';
         document.getElementById('phFile').addEventListener('change', function (e) {
           var f = e.target.files[0];
@@ -1168,6 +1391,7 @@
               c.height = im.height * sc;
               c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
               imgData = c.toDataURL('image/jpeg', 0.72);
+              document.getElementById('phPhotoPreview').innerHTML = '<img src="' + imgData + '" alt="Предпросмотр" />';
             };
             im.src = ev.target.result;
           };
@@ -1176,7 +1400,7 @@
         document.getElementById('phCancel').addEventListener('click', closeModal);
         document.getElementById('phSave').addEventListener('click', function () {
           var title = document.getElementById('phTitle').value.trim() || 'Фото Вереи';
-          var urlInput = document.getElementById('phUrlInput').value.trim();
+          var urlInput = normalizePhotoUrl(document.getElementById('phUrlInput').value);
           state.gallery.unshift({
             id: 'gal_' + Date.now(),
             title: title,
@@ -1187,6 +1411,69 @@
           closeModal();
           renderCurrentView();
         });
+      }
+
+      function exportJsonBackup() {
+        var backupPayload = {
+          app: 'nasha_vereya',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          data: {
+            categories: state.categories,
+            items: state.items,
+            gallery: state.gallery,
+            pin: state.pin,
+            vkUrl: state.vkUrl,
+            tgUrl: state.tgUrl
+          }
+        };
+        var jsonStr = JSON.stringify(backupPayload, null, 2);
+        var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        var d = new Date();
+        var stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        a.href = url;
+        a.download = 'nasha-vereya-backup-' + stamp + '.json';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 500);
+      }
+
+      function importJsonBackupFromFile(file) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var parsed = JSON.parse(ev.target.result);
+            var src = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+            if (!src || !Array.isArray(src.categories) || !Array.isArray(src.items)) {
+              alert('Некорректный формат файла резервной копии JSON');
+              return;
+            }
+            if (!confirm('Восстановить справочник из файла (' + src.categories.length + ' разделов, ' + src.items.length + ' объектов)? Текущие данные будут перезаписаны.')) {
+              return;
+            }
+            state.categories = src.categories;
+            state.items = src.items;
+            state.gallery = Array.isArray(src.gallery) ? src.gallery : [];
+            if (src.pin) state.pin = String(src.pin);
+            if (src.vkUrl) state.vkUrl = String(src.vkUrl);
+            if (src.tgUrl) state.tgUrl = String(src.tgUrl);
+
+            persistState(true);
+            renderDrawerCategories();
+            renderCurrentView();
+            alert('Резервная копия успешно загружена и сохранена!');
+            openAdminPanel();
+          } catch (err) {
+            alert('Ошибка чтения JSON: ' + err.message);
+          }
+        };
+        reader.readAsText(file, 'utf-8');
       }
 
       function openAdminPanel() {
@@ -1208,6 +1495,15 @@
             '<button type="button" class="btn btn-outline btn-sm" id="admCloseBtn">✕</button>' +
           '</div>' +
           '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
+            '<div style="font-weight:700;margin-bottom:6px;">Резервная копия справочника (JSON)</div>' +
+            '<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Сохраните копию всех разделов, объектов, рейтингов и галереи или восстановите из файла.</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">⬇ Экспорт JSON</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" id="importJsonTriggerBtn">⬆ Импорт JSON</button>' +
+              '<input type="file" id="importJsonFileInput" accept="application/json,.json" style="display:none;" />' +
+            '</div>' +
+          '</div>' +
+          '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
             '<div style="font-weight:700;margin-bottom:8px;">Управление и порядок разделов</div>' +
             '<div style="display:flex;gap:6px;margin-bottom:6px;">' +
               '<input type="text" id="newCatName" class="form-control" placeholder="Название нового раздела..." />' +
@@ -1227,18 +1523,27 @@
             '</div>' +
           '</div>' +
           '<div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">' +
-            '<button type="button" class="btn btn-outline btn-sm" id="logoutAdminBtn">Выйти из режима админа</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="logoutAdminBtn">Выйти из режима админа</button>' +
             '<button type="button" class="btn btn-green" id="syncCloudNowBtn">Сохранить в облако</button>' +
           '</div>'
         );
 
         document.getElementById('admCloseBtn').addEventListener('click', closeModal);
 
+        document.getElementById('exportJsonBtn').addEventListener('click', exportJsonBackup);
+        document.getElementById('importJsonTriggerBtn').addEventListener('click', function () {
+          document.getElementById('importJsonFileInput').click();
+        });
+        document.getElementById('importJsonFileInput').addEventListener('change', function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (f) importJsonBackupFromFile(f);
+        });
+
         document.getElementById('addCatBtn').addEventListener('click', function () {
           var name = document.getElementById('newCatName').value.trim();
           if (!name) return;
           var icon = document.getElementById('newCatIcon').value;
-          var photoUrl = document.getElementById('newCatPhotoUrl').value.trim();
+          var photoUrl = normalizePhotoUrl(document.getElementById('newCatPhotoUrl').value);
           state.categories.push({ id: 'cat_' + Date.now(), name: name, icon: icon, photo: photoUrl });
           persistState(true);
           renderDrawerCategories();
@@ -1306,8 +1611,7 @@
         });
 
         document.getElementById('logoutAdminBtn').addEventListener('click', function () {
-          isAdmin = false;
-          document.body.classList.remove('is-admin');
+          setAdminSession(false);
           closeModal();
           renderCurrentView();
         });
