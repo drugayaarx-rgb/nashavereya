@@ -223,26 +223,66 @@
     .stars-group {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
     }
     .star-btn {
-      background: none;
-      border: none;
-      padding: 2px 3px;
-      font-size: 20px;
+      background: #FFFFFF;
+      border: 1px solid #E5DEC9;
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 18px;
       line-height: 1;
       cursor: pointer;
-      color: #D4CBB8;
-      transition: transform 0.12s ease, color 0.12s ease;
+      color: #C9BFA8;
+      transition: transform 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
-    .star-btn.active { color: #E5A923; }
-    .star-btn:active { transform: scale(1.2); }
+    .star-btn.active {
+      color: #E5A923;
+      border-color: #E5A923;
+      background: #FFFDF7;
+    }
+    .star-btn:active { transform: scale(1.15); }
     .rating-summary {
       font-size: 12.5px;
       color: var(--muted);
       font-weight: 600;
     }
     .rating-summary b { color: var(--text); }
+
+    .icon-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .icon-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      background: #FAF8F3;
+      cursor: pointer;
+      font-size: 10px;
+      line-height: 1.15;
+      text-align: center;
+      color: var(--text);
+    }
+    .icon-choice svg { width: 26px; height: 26px; }
+    .icon-choice.selected {
+      border-color: var(--green);
+      background: #EEF6EE;
+      font-weight: 700;
+    }
 
     .drawer-backdrop {
       position: fixed;
@@ -531,10 +571,11 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = 'nasha_vereya_state_v4';
+      var STORAGE_KEY = 'nasha_vereya_state_v6';
       var ADMIN_SESSION_KEY = 'nasha_vereya_admin_session_v1';
       var VOTER_ID_KEY = 'nasha_vereya_voter_id_v1';
 
+      // 18 иконок базовых разделов + дополнительные тематические иконки (храм, башня, парк, кофе, ключи, звезда, почта, питомец)
       var ICONS = {
         sights: '<svg viewBox="0 0 36 36"><rect x="6" y="16" width="24" height="14" rx="2" fill="#E6B34B"/><polygon points="18,6 10,16 26,16" fill="#B85143"/><rect x="11" y="8" width="5" height="8" fill="#4B7C4B"/><path d="M15 30v-6a3 3 0 0 1 6 0v6z" fill="#fff"/></svg>',
         nature: '<svg viewBox="0 0 36 36"><path d="M4 26c6-6 10 2 16-4s8 2 12-2v10H4z" fill="#4B7C4B"/><circle cx="25" cy="12" r="5" fill="#4B7C4B"/><rect x="24" y="16" width="2" height="7" fill="#B85143"/><path d="M6 14c4-3 8 0 12-3" stroke="#E6B34B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
@@ -553,7 +594,44 @@
         specialists: '<svg viewBox="0 0 36 36"><circle cx="14" cy="12" r="4.5" fill="#1F2421"/><path d="M7 28c0-5 3-8 7-8s7 3 7 8" fill="#1F2421"/><circle cx="26" cy="15" r="3.5" fill="#4B7C4B"/><circle cx="26" cy="24" r="3.5" fill="#E6B34B"/></svg>',
         fun: '<svg viewBox="0 0 36 36"><circle cx="16" cy="17" r="9" stroke="#E6B34B" stroke-width="2.6" fill="none"/><path d="M16 8v18M7 17h18M11 28l5-11 5 11" stroke="#B85143" stroke-width="2"/></svg>',
         auto: '<svg viewBox="0 0 36 36"><rect x="6" y="17" width="18" height="8" rx="2" fill="#1F2421"/><polygon points="9,17 11,12 19,12 21,17" fill="#1F2421"/><path d="M28 9v19" stroke="#B85143" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="9" r="3" fill="#B85143"/></svg>',
-        carwash: '<svg viewBox="0 0 36 36"><rect x="8" y="19" width="20" height="8" rx="2" fill="#4B7C4B"/><polygon points="11,19 13,14 23,14 25,19" fill="#4B7C4B"/><path d="M10 8h16" stroke="#E6B34B" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="11" r="1.3" fill="#4B7C4B"/><circle cx="18" cy="11" r="1.3" fill="#4B7C4B"/><circle cx="22" cy="11" r="1.3" fill="#4B7C4B"/></svg>'
+        carwash: '<svg viewBox="0 0 36 36"><rect x="8" y="19" width="20" height="8" rx="2" fill="#4B7C4B"/><polygon points="11,19 13,14 23,14 25,19" fill="#4B7C4B"/><path d="M10 8h16" stroke="#E6B34B" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="11" r="1.3" fill="#4B7C4B"/><circle cx="18" cy="11" r="1.3" fill="#4B7C4B"/><circle cx="22" cy="11" r="1.3" fill="#4B7C4B"/></svg>',
+        temple: '<svg viewBox="0 0 36 36"><rect x="9" y="17" width="18" height="13" rx="1.5" fill="#E6B34B"/><path d="M12 17c0-5 3-8 6-9 3 1 6 4 6 9z" fill="#4B7C4B"/><path d="M18 3v5M15.5 5.5h5" stroke="#B85143" stroke-width="2" stroke-linecap="round"/><path d="M16 30v-5a2 2 0 0 1 4 0v5z" fill="#fff"/></svg>',
+        tower: '<svg viewBox="0 0 36 36"><rect x="12" y="12" width="12" height="18" fill="#B85143"/><polygon points="18,4 10,12 26,12" fill="#4B7C4B"/><rect x="11" y="11" width="3" height="3" fill="#E6B34B"/><rect x="16.5" y="11" width="3" height="3" fill="#E6B34B"/><rect x="22" y="11" width="3" height="3" fill="#E6B34B"/><path d="M16 30v-5a2 2 0 0 1 4 0v5z" fill="#fff"/></svg>',
+        park: '<svg viewBox="0 0 36 36"><polygon points="18,5 9,18 27,18" fill="#4B7C4B"/><polygon points="18,12 8,25 28,25" fill="#4B7C4B"/><rect x="16.5" y="25" width="3" height="5" fill="#B85143"/><circle cx="8" cy="21" r="3" fill="#E6B34B"/><circle cx="28" cy="21" r="3" fill="#E6B34B"/></svg>',
+        coffee: '<svg viewBox="0 0 36 36"><path d="M8 14h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="#B85143"/><path d="M24 16h3a3 3 0 0 1 0 6h-3" stroke="#E6B34B" stroke-width="2.5" fill="none"/><path d="M12 6c0 2 2 2 2 4M18 6c0 2 2 2 2 4" stroke="#4B7C4B" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+        keys: '<svg viewBox="0 0 36 36"><circle cx="12" cy="18" r="6" stroke="#E6B34B" stroke-width="3" fill="none"/><path d="M18 18h12M25 18v5M29 18v4" stroke="#4B7C4B" stroke-width="2.8" stroke-linecap="round"/></svg>',
+        star: '<svg viewBox="0 0 36 36"><polygon points="18,5 21.8,13 30.5,14.2 24.2,20.3 25.7,29 18,24.9 10.3,29 11.8,20.3 5.5,14.2 14.2,13" fill="#E6B34B" stroke="#B85143" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+        mail: '<svg viewBox="0 0 36 36"><rect x="5" y="9" width="26" height="18" rx="3" fill="#4B7C4B"/><polyline points="6,11 18,20 30,11" fill="none" stroke="#E6B34B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        pet: '<svg viewBox="0 0 36 36"><circle cx="18" cy="21" r="6.5" fill="#B85143"/><circle cx="10" cy="13" r="2.8" fill="#4B7C4B"/><circle cx="15.5" cy="10.5" r="2.8" fill="#4B7C4B"/><circle cx="20.5" cy="10.5" r="2.8" fill="#4B7C4B"/><circle cx="26" cy="13" r="2.8" fill="#4B7C4B"/></svg>'
+      };
+
+      var ICON_LABELS = {
+        sights: 'Достопримечательности',
+        nature: 'Природа',
+        museum: 'Музей',
+        culture: 'Дом культуры',
+        transport: 'Транспорт',
+        admin: 'Администрация',
+        medicine: 'Медицина',
+        budget: 'Учреждения',
+        shops: 'Магазины',
+        hotels: 'Отели',
+        mfc: 'МФЦ',
+        social: 'Соцслужбы',
+        sport: 'Спорт',
+        cafe: 'Кафе',
+        specialists: 'Специалисты',
+        fun: 'Развлечения',
+        auto: 'Автосервисы',
+        carwash: 'Автомойки',
+        temple: 'Храм / Церковь',
+        tower: 'Башня / Кремль',
+        park: 'Парк / Лес',
+        coffee: 'Кофейня',
+        keys: 'Услуги / Ключи',
+        star: 'Важное',
+        mail: 'Почта / Связь',
+        pet: 'Питомцы'
       };
 
       var DEFAULT_CATEGORIES = [
@@ -677,18 +755,19 @@
       }
 
       function renderStarRatingWidget(item) {
+        var itemId = item ? item.id : '0';
         var stats = getItemRatingStats(item);
         var highlightLevel = stats.myScore > 0 ? stats.myScore : Math.round(stats.avg);
         var starsHtml = '';
         for (var s = 1; s <= 5; s++) {
           var cls = s <= highlightLevel ? 'star-btn active' : 'star-btn';
-          starsHtml += '<button type="button" class="' + cls + '" data-rate-item="' + item.id + '" data-rate-score="' + s + '" aria-label="Оценка ' + s + ' из 5">★</button>';
+          starsHtml += '<button type="button" class="' + cls + '" data-rate-item="' + itemId + '" data-rate-score="' + s + '" aria-label="Оценка ' + s + ' из 5">★</button>';
         }
         var summaryText = stats.count > 0
           ? '<b>' + stats.avg.toFixed(1) + '</b> (' + stats.count + ')' + (stats.myScore > 0 ? ' • ваша: ' + stats.myScore + '★' : '')
-          : 'Пока нет оценок • нажмите звезду';
+          : 'Рейтинг: нет оценок • нажмите ★';
 
-        return '<div class="rating-row">' +
+        return '<div class="rating-row" data-rating-box="' + itemId + '">' +
           '<div class="stars-group">' + starsHtml + '</div>' +
           '<span class="rating-summary">' + summaryText + '</span>' +
         '</div>';
@@ -698,7 +777,7 @@
         var num = parseInt(score, 10);
         if (num < 1 || num > 5) return;
         for (var i = 0; i < state.items.length; i++) {
-          if (state.items[i].id === itemId) {
+          if (String(state.items[i].id) === String(itemId)) {
             if (!state.items[i].votes || typeof state.items[i].votes !== 'object') {
               state.items[i].votes = {};
             }
@@ -728,6 +807,7 @@
       var focusedItemId = null;
       var isAdmin = false;
       var ymapInstance = null;
+      var selectedNewCatIcon = 'sights';
 
       try {
         if (localStorage.getItem(ADMIN_SESSION_KEY) === '1') {
@@ -923,7 +1003,7 @@
       }
 
       window.__openObjectInSection = function (itemId) {
-        var item = state.items.filter(function (x) { return x.id === itemId; })[0];
+        var item = state.items.filter(function (x) { return String(x.id) === String(itemId); })[0];
         if (!item) return;
         navigateTo('category', item.catId, item.id);
         setTimeout(function () {
@@ -940,7 +1020,7 @@
       }
 
       function openItemFullModal(itemId) {
-        var item = state.items.filter(function (x) { return x.id === itemId; })[0];
+        var item = state.items.filter(function (x) { return String(x.id) === String(itemId); })[0];
         if (!item) return;
         var cat = state.categories.filter(function (c) { return c.id === item.catId; })[0];
         var rawPhoto = normalizePhotoUrl(item.photo);
@@ -977,6 +1057,7 @@
         var starBtns = scope.querySelectorAll('[data-rate-item]');
         for (var i = 0; i < starBtns.length; i++) {
           starBtns[i].addEventListener('click', function (e) {
+            e.preventDefault();
             e.stopPropagation();
             var targetId = this.getAttribute('data-rate-item');
             var targetScore = this.getAttribute('data-rate-score');
@@ -1010,7 +1091,7 @@
       function renderItemCard(item) {
         var rawPhoto = normalizePhotoUrl(item.photo);
         var imgSrc = rawPhoto || makeBannerDataUri(item.title, item.address);
-        var hlClass = (focusedItemId && focusedItemId === item.id) ? 'item-card highlighted' : 'item-card';
+        var hlClass = (focusedItemId && String(focusedItemId) === String(item.id)) ? 'item-card highlighted' : 'item-card';
         return '<article class="' + hlClass + '" id="item_card_' + item.id + '">' +
           '<img src="' + imgSrc + '" referrerpolicy="no-referrer" onerror="window.__handleImgError(this, \'' + safeAttr(item.title) + '\', \'' + safeAttr(item.address) + '\')" alt="" class="item-cover" />' +
           '<div class="item-body">' +
@@ -1053,7 +1134,7 @@
           delBtns[k].addEventListener('click', function () {
             var id = this.getAttribute('data-del-item');
             if (confirm('Удалить этот объект?')) {
-              state.items = state.items.filter(function (x) { return x.id !== id; });
+              state.items = state.items.filter(function (x) { return String(x.id) !== String(id); });
               persistState(true);
               renderCurrentView();
             }
@@ -1188,7 +1269,7 @@
           if (!window.ymaps) return;
           window.ymaps.ready(function () {
             container.innerHTML = '';
-            var targetItem = focusedItemId ? state.items.filter(function (x) { return x.id === focusedItemId; })[0] : null;
+            var targetItem = focusedItemId ? state.items.filter(function (x) { return String(x.id) === String(focusedItemId); })[0] : null;
             var centerCoords = (targetItem && targetItem.lat && targetItem.lng)
               ? [Number(targetItem.lat), Number(targetItem.lng)]
               : [55.3435, 36.1845];
@@ -1221,7 +1302,7 @@
               }, { preset: 'islands#redDotIcon' });
 
               ymapInstance.geoObjects.add(pm);
-              if (targetItem && targetItem.id === item.id) {
+              if (targetItem && String(targetItem.id) === String(item.id)) {
                 pm.balloon.open();
               }
             });
@@ -1268,7 +1349,7 @@
       }
 
       function openItemEditor(itemId, defaultCatId) {
-        var existing = itemId ? state.items.filter(function (x) { return x.id === itemId; })[0] : null;
+        var existing = itemId ? state.items.filter(function (x) { return String(x.id) === String(itemId); })[0] : null;
         var catId = existing ? existing.catId : (defaultCatId || state.categories[0].id);
         var catOpts = state.categories.map(function (c) {
           return '<option value="' + c.id + '" ' + (c.id === catId ? 'selected' : '') + '>' + c.name + '</option>';
@@ -1347,7 +1428,7 @@
           };
           if (existing) {
             for (var i = 0; i < state.items.length; i++) {
-              if (state.items[i].id === existing.id) { state.items[i] = obj; break; }
+              if (String(state.items[i].id) === String(existing.id)) { state.items[i] = obj; break; }
             }
           } else {
             state.items.unshift(obj);
@@ -1477,10 +1558,23 @@
       }
 
       function openAdminPanel() {
-        var iconOpts = Object.keys(ICONS).map(function (k) { return '<option value="' + k + '">' + k + '</option>'; }).join('');
+        if (!ICONS[selectedNewCatIcon]) selectedNewCatIcon = 'sights';
+
+        var pickerHtml = Object.keys(ICONS).map(function (k) {
+          var sel = (k === selectedNewCatIcon) ? 'icon-choice selected' : 'icon-choice';
+          var label = ICON_LABELS[k] || k;
+          return '<button type="button" class="' + sel + '" data-pick-icon="' + k + '" title="' + label + '">' +
+            ICONS[k] +
+            '<span>' + label + '</span>' +
+          '</button>';
+        }).join('');
+
         var catListHtml = state.categories.map(function (c, idx) {
           return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:5px;font-size:13px;">' +
-            '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>' + (idx + 1) + '.</b> ' + c.name + '</span>' +
+            '<span style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
+              '<span style="width:22px;height:22px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;">' + renderCatGraphic(c) + '</span>' +
+              '<b>' + (idx + 1) + '.</b> ' + c.name +
+            '</span>' +
             '<div style="display:flex;gap:4px;flex-shrink:0;">' +
               '<button type="button" class="btn btn-outline btn-xs" data-move-cat-up="' + idx + '" ' + (idx === 0 ? 'disabled' : '') + '>▲</button>' +
               '<button type="button" class="btn btn-outline btn-xs" data-move-cat-down="' + idx + '" ' + (idx === state.categories.length - 1 ? 'disabled' : '') + '>▼</button>' +
@@ -1504,16 +1598,21 @@
             '</div>' +
           '</div>' +
           '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
-            '<div style="font-weight:700;margin-bottom:8px;">Управление и порядок разделов</div>' +
-            '<div style="display:flex;gap:6px;margin-bottom:6px;">' +
+            '<div style="font-weight:700;margin-bottom:8px;">Новый раздел и выбор готовой иконки</div>' +
+            '<div style="margin-bottom:8px;">' +
               '<input type="text" id="newCatName" class="form-control" placeholder="Название нового раздела..." />' +
-              '<select id="newCatIcon" class="form-control" style="max-width:115px;">' + iconOpts + '</select>' +
             '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:12.5px;font-weight:600;color:var(--muted);">' +
+              '<span>Выберите иконку из набора (' + Object.keys(ICONS).length + '):</span>' +
+              '<span id="selectedIconCaption" style="color:var(--green);">' + (ICON_LABELS[selectedNewCatIcon] || selectedNewCatIcon) + '</span>' +
+            '</div>' +
+            '<div class="icon-picker-grid" id="newCatIconPicker">' + pickerHtml + '</div>' +
             '<div style="display:flex;gap:6px;margin-bottom:10px;">' +
-              '<input type="url" id="newCatPhotoUrl" class="form-control" placeholder="Ссылка на иконку/фото раздела (необязательно)" />' +
+              '<input type="url" id="newCatPhotoUrl" class="form-control" placeholder="Своя ссылка на картинку (необязательно)" />' +
               '<button type="button" class="btn btn-green btn-sm" id="addCatBtn">Добавить</button>' +
             '</div>' +
-            '<div style="max-height:220px;overflow-y:auto;">' + catListHtml + '</div>' +
+            '<div style="font-weight:700;margin:10px 0 6px;">Текущие разделы и порядок</div>' +
+            '<div style="max-height:200px;overflow-y:auto;">' + catListHtml + '</div>' +
           '</div>' +
           '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
             '<div style="font-weight:700;margin-bottom:8px;">Смена PIN-кода администратора</div>' +
@@ -1530,6 +1629,22 @@
 
         document.getElementById('admCloseBtn').addEventListener('click', closeModal);
 
+        var pickBtns = document.querySelectorAll('[data-pick-icon]');
+        for (var p = 0; p < pickBtns.length; p++) {
+          pickBtns[p].addEventListener('click', function () {
+            var picked = this.getAttribute('data-pick-icon');
+            if (!ICONS[picked]) return;
+            selectedNewCatIcon = picked;
+            var allPicks = document.querySelectorAll('[data-pick-icon]');
+            for (var a = 0; a < allPicks.length; a++) {
+              allPicks[a].classList.remove('selected');
+            }
+            this.classList.add('selected');
+            var capEl = document.getElementById('selectedIconCaption');
+            if (capEl) capEl.textContent = ICON_LABELS[picked] || picked;
+          });
+        }
+
         document.getElementById('exportJsonBtn').addEventListener('click', exportJsonBackup);
         document.getElementById('importJsonTriggerBtn').addEventListener('click', function () {
           document.getElementById('importJsonFileInput').click();
@@ -1541,10 +1656,9 @@
 
         document.getElementById('addCatBtn').addEventListener('click', function () {
           var name = document.getElementById('newCatName').value.trim();
-          if (!name) return;
-          var icon = document.getElementById('newCatIcon').value;
+          if (!name) { alert('Введите название раздела'); return; }
           var photoUrl = normalizePhotoUrl(document.getElementById('newCatPhotoUrl').value);
-          state.categories.push({ id: 'cat_' + Date.now(), name: name, icon: icon, photo: photoUrl });
+          state.categories.push({ id: 'cat_' + Date.now(), name: name, icon: selectedNewCatIcon, photo: photoUrl });
           persistState(true);
           renderDrawerCategories();
           renderCurrentView();
