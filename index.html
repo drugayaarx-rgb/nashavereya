@@ -720,9 +720,205 @@
       text-decoration: underline;
       cursor: pointer;
     }
+
+    /* --- Animated Splash Screen ("Наша Верея" logo assembly) --- */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F7F4ED 68%, #EDE5D4 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    .splash-screen.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .splash-logo-stage {
+      width: 172px;
+      height: 172px;
+      position: relative;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 14px 28px rgba(31, 36, 33, 0.14));
+      animation: splashStagePulse 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
+    }
+    .splash-logo-stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    @keyframes splashStagePulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    /* Flying parts from screen edges */
+    .sp-part-card {
+      animation: spCardIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+    }
+    .sp-part-hill {
+      animation: spFromLeft 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+    }
+    .sp-part-tower {
+      animation: spFromTop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+    }
+    .sp-part-hall {
+      animation: spFromRight 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+    }
+    .sp-part-chapel {
+      animation: spFromRightFar 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both;
+    }
+    .sp-part-river {
+      animation: spFromBottomLeft 0.88s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+    }
+    .sp-part-pin {
+      transform-origin: 76px 50px;
+      animation: spPinDrop 0.82s cubic-bezier(0.34, 1.56, 0.64, 1) 0.48s both;
+    }
+    .sp-part-title {
+      animation: spFromBottomRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.56s both;
+    }
+    @keyframes spCardIn {
+      0% { opacity: 0; transform: scale(0.72); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes spFromLeft {
+      0% { opacity: 0; transform: translate(-240px, -40px) rotate(-18deg) scale(0.7); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes spFromTop {
+      0% { opacity: 0; transform: translate(0, -250px) scale(0.75); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes spFromRight {
+      0% { opacity: 0; transform: translate(240px, -50px) rotate(14deg) scale(0.75); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes spFromRightFar {
+      0% { opacity: 0; transform: translate(260px, 60px) rotate(22deg) scale(0.7); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes spFromBottomLeft {
+      0% { opacity: 0; transform: translate(-220px, 230px) scale(0.75); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes spFromBottomRight {
+      0% { opacity: 0; transform: translate(200px, 190px) scale(0.8); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes spPinDrop {
+      0% { opacity: 0; transform: translate(160px, -220px) scale(1.4) rotate(25deg); }
+      70% { opacity: 1; transform: translate(0, 4px) scale(0.95) rotate(-4deg); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+    }
+
+    .splash-caption {
+      text-align: center;
+      animation: splashTextRise 0.65s ease 0.68s both;
+    }
+    .splash-caption-title {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      color: #1F2421;
+      margin: 0 0 4px;
+    }
+    .splash-caption-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #666B68;
+      margin: 0 0 16px;
+    }
+    .splash-progress-track {
+      width: 190px;
+      height: 5px;
+      background: #E5DEC9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    .splash-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4B7C4B 0%, #E6B34B 52%, #B85143 100%);
+      animation: splashBarFill 1.55s cubic-bezier(0.25, 0.8, 0.25, 1) 0.15s forwards;
+    }
+    @keyframes splashBarFill {
+      0% { width: 0%; }
+      60% { width: 78%; }
+      100% { width: 100%; }
+    }
+    @keyframes splashTextRise {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
   </style>
 </head>
 <body>
+
+  <div class="splash-screen" id="appSplashScreen" aria-hidden="true">
+    <div class="splash-logo-stage">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g class="sp-part-card">
+          <rect width="100" height="100" rx="20" fill="#FFFFFF" stroke="#DFD4BE" stroke-width="1.5"/>
+        </g>
+        <!-- Зелёный вал слева -->
+        <g class="sp-part-hill">
+          <path d="M16 48 C16 32 24 22 30 18 L30 48 Z" fill="#4B7C4B"/>
+        </g>
+        <!-- Колокольня / башня сверху -->
+        <g class="sp-part-tower">
+          <rect x="33" y="18" width="12" height="30" fill="#4B7C4B"/>
+          <polygon points="39,7 31,18 47,18" fill="#4B7C4B"/>
+          <rect x="38" y="3" width="2" height="6" fill="#4B7C4B"/>
+          <rect x="36" y="5" width="6" height="2" fill="#4B7C4B"/>
+        </g>
+        <!-- Историческое здание и терракотовая крыша с флажком справа -->
+        <g class="sp-part-hall">
+          <rect x="26" y="34" width="44" height="14" fill="#E6B34B"/>
+          <polygon points="54,18 42,34 66,34" fill="#B85143"/>
+          <rect x="53" y="12" width="2" height="7" fill="#B85143"/>
+          <polygon points="55,12 61,14 55,16" fill="#B85143"/>
+          <path d="M51 48 A5 5 0 0 1 61 48 Z" fill="#FFFFFF"/>
+        </g>
+        <!-- Правая башенка -->
+        <g class="sp-part-chapel">
+          <rect x="70" y="32" width="14" height="16" fill="#E6B34B"/>
+          <polygon points="77,22 68,32 86,32" fill="#B85143"/>
+        </g>
+        <!-- Излучина реки Протвы снизу слева -->
+        <g class="sp-part-river">
+          <path d="M16 51 C20 75 38 88 56 88 L56 76 C44 76 38 68 44 63 C50 58 68 62 68 53 C68 49 60 48 52 48 L16 48 Z" fill="#4B7C4B"/>
+        </g>
+        <!-- Геометка сверху справа с пружинящей посадкой -->
+        <g class="sp-part-pin">
+          <path d="M76 36 C70 36 66 40 66 46 C66 53 76 63 76 63 C76 63 86 53 86 46 C86 40 82 36 76 36 Z" fill="#B85143"/>
+          <circle cx="76" cy="46" r="3.5" fill="#FFFFFF"/>
+        </g>
+        <!-- Надпись НАША ВЕРЕЯ снизу справа -->
+        <g class="sp-part-title">
+          <text x="58" y="74" font-family="Arial, sans-serif" font-weight="900" font-size="11" fill="#1F2421">НАША</text>
+          <text x="58" y="86" font-family="Arial, sans-serif" font-weight="900" font-size="11" fill="#1F2421">ВЕРЕЯ</text>
+        </g>
+      </svg>
+    </div>
+    <div class="splash-caption">
+      <div class="splash-caption-title">НАША ВЕРЕЯ</div>
+      <div class="splash-caption-sub">Основан в 1371 году • Путеводитель</div>
+      <div class="splash-progress-track">
+        <div class="splash-progress-fill"></div>
+      </div>
+    </div>
+  </div>
 
   <header class="topbar">
     <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="Меню">
@@ -3286,6 +3482,37 @@
       renderDrawerPhones();
       scanEntitiesForNotifications(true);
       renderCurrentView();
+
+      (function () {
+        var splashEl = document.getElementById('appSplashScreen');
+        if (!splashEl) return;
+        var minDelayDone = false;
+        var pageReady = false;
+        function tryDismissSplash() {
+          if (!minDelayDone || !pageReady) return;
+          splashEl.classList.add('splash-hide');
+          setTimeout(function () {
+            if (splashEl && splashEl.parentNode) splashEl.parentNode.removeChild(splashEl);
+          }, 650);
+        }
+        setTimeout(function () {
+          minDelayDone = true;
+          tryDismissSplash();
+        }, 1750);
+        if (document.readyState === 'complete') {
+          pageReady = true;
+        } else {
+          window.addEventListener('load', function () {
+            pageReady = true;
+            tryDismissSplash();
+          });
+          setTimeout(function () {
+            pageReady = true;
+            tryDismissSplash();
+          }, 2600);
+        }
+      })();
+
     })();
   </script>
 
