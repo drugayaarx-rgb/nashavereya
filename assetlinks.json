@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.drugayaarx_rgb.twa",
+        "sha256_cert_fingerprints": ["EE:13:FF:62:60:E0:98:0D:AD:4A:4A:99:C2:17:23:C9:0B:E0:F9:5B:90:72:B1:DB:BE:8E:14:B1:5A:B7:E2:8B"]
+      }
+    }]
