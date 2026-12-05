@@ -2775,15 +2775,21 @@
 
           var notesListHtml = (state.mapNotes || []).map(function (mn) {
             var kindLabel = mn.kind === 'notice' ? '📢 Объявление' : '📌 Ориентир';
+            var rawNotePhoto = normalizePhotoUrl(mn.photo);
+            var noteThumbHtml = rawNotePhoto
+              ? '<img src="' + escapeHtml(rawNotePhoto) + '" referrerpolicy="no-referrer" alt="" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px;display:block;" onerror="this.style.display='none'" />'
+              : '';
             return '<div class="note-card" style="margin-bottom:8px;padding:10px 12px;">' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-                '<div><span class="status-badge status-unknown" style="margin-right:6px;">' + kindLabel + '</span><b>' + mn.title + '</b></div>' +
-                '<div style="display:flex;gap:6px;">' +
+              '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+                '<div style="min-width:0;flex:1;"><span class="status-badge status-unknown" style="margin-right:6px;">' + kindLabel + '</span><b>' + escapeHtml(mn.title) + '</b></div>' +
+                '<div style="display:flex;gap:6px;flex-shrink:0;">' +
                   '<a href="' + getRouteUrl(mn) + '" target="_blank" rel="external noopener noreferrer" class="btn btn-outline btn-xs">🧭 Маршрут</a>' +
-                  '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-note="' + mn.id + '">✕</button>' +
+                  '<button type="button" class="btn btn-green btn-xs admin-only" data-edit-note="' + escapeHtml(mn.id) + '">✎</button>' +
+                  '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-note="' + escapeHtml(mn.id) + '">✕</button>' +
                 '</div>' +
               '</div>' +
-              (mn.text ? '<div style="font-size:13px;color:#333;margin-top:6px;">' + mn.text + '</div>' : '') +
+              (mn.text ? '<div style="font-size:13px;color:#333;margin-top:6px;">' + escapeHtml(mn.text) + '</div>' : '') +
+              noteThumbHtml +
             '</div>';
           }).join('');
 
@@ -2813,6 +2819,12 @@
             renderCurrentView();
           });
 
+          var editNoteBtns = main.querySelectorAll('[data-edit-note]');
+          for (var en = 0; en < editNoteBtns.length; en++) {
+            editNoteBtns[en].addEventListener('click', function () {
+              openMapNoteEditor(this.getAttribute('data-edit-note'));
+            });
+          }
           var delNoteBtns = main.querySelectorAll('[data-del-note]');
           for (var dn = 0; dn < delNoteBtns.length; dn++) {
             delNoteBtns[dn].addEventListener('click', function () {
@@ -2872,13 +2884,27 @@
                     '</div>' +
                   '</div>';
 
+                var isSelectedTarget = Boolean(targetItem && String(targetItem.id) === String(item.id));
                 var pm = new window.ymaps.Placemark([Number(item.lat), Number(item.lng)], {
-                  balloonContentHeader: '<div style="font-size:15px;font-weight:800;color:#1F2421;">' + item.title + '</div>',
+                  iconContent: isSelectedTarget ? '★ ' + item.title : '',
+                  balloonContentHeader: '<div style="font-size:15px;font-weight:800;color:#1F2421;">' + (isSelectedTarget ? '📍 ' : '') + escapeHtml(item.title) + '</div>',
                   balloonContentBody: balloonHtml
-                }, { preset: isFavorite(item.id) ? 'islands#redHeartIcon' : 'islands#redDotIcon' });
+                }, isSelectedTarget
+                  ? { preset: 'islands#darkOrangeStretchyIcon', zIndex: 999, zIndexActive: 1000 }
+                  : { preset: isFavorite(item.id) ? 'islands#redHeartIcon' : 'islands#redDotIcon' }
+                );
 
                 ymapInstance.geoObjects.add(pm);
-                if (targetItem && String(targetItem.id) === String(item.id)) pm.balloon.open();
+                if (isSelectedTarget) {
+                  var focusRing = new window.ymaps.Circle([[Number(item.lat), Number(item.lng)], 75], {}, {
+                    fillColor: '#B8514326',
+                    strokeColor: '#B85143',
+                    strokeWidth: 3,
+                    strokeStyle: 'dash'
+                  });
+                  ymapInstance.geoObjects.add(focusRing);
+                  pm.balloon.open();
+                }
               });
             }
 
@@ -2886,10 +2912,15 @@
               (state.mapNotes || []).forEach(function (mn) {
                 if (!mn.lat || !mn.lng) return;
                 var kindLabel = mn.kind === 'notice' ? '📢 Объявление' : '📌 Ориентир';
+                var rawMnPhoto = normalizePhotoUrl(mn.photo);
+                var mnPhotoHtml = rawMnPhoto
+                  ? '<img src="' + escapeHtml(rawMnPhoto) + '" referrerpolicy="no-referrer" alt="" style="width:100%;max-height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;" onerror="this.style.display='none'" />'
+                  : '';
                 var noteBalloon =
                   '<div style="font-family:Arial,sans-serif;max-width:250px;">' +
                     '<div style="font-size:11px;color:#B85143;font-weight:700;margin-bottom:4px;">' + kindLabel + '</div>' +
-                    '<div style="font-size:13px;color:#222;margin-bottom:8px;">' + (mn.text || '') + '</div>' +
+                    mnPhotoHtml +
+                    '<div style="font-size:13px;color:#222;margin-bottom:8px;">' + escapeHtml(mn.text || '') + '</div>' +
                     '<a href="' + getRouteUrl(mn) + '" target="_blank" rel="external noopener noreferrer" style="display:block;text-align:center;padding:7px 10px;background:#4B7C4B;color:#fff;border-radius:8px;font-size:12.5px;font-weight:700;text-decoration:none;">🧭 Построить маршрут</a>' +
                   '</div>';
                 var npm = new window.ymaps.Placemark([Number(mn.lat), Number(mn.lng)], {
@@ -2937,6 +2968,164 @@
         update();
       }
 
+      function parseCoordsPair(rawText, fallbackLat, fallbackLng) {
+        var fLat = (fallbackLat !== undefined && fallbackLat !== null && !isNaN(Number(fallbackLat))) ? Number(fallbackLat) : 55.3435;
+        var fLng = (fallbackLng !== undefined && fallbackLng !== null && !isNaN(Number(fallbackLng))) ? Number(fallbackLng) : 36.1845;
+        if (!rawText) return { lat: fLat, lng: fLng, valid: false };
+        var clean = String(rawText).trim().replace(/,/g, '.');
+        var matches = clean.match(/-?\d+(?:\.\d+)?/g);
+        if (!matches || matches.length < 2) return { lat: fLat, lng: fLng, valid: false };
+        var a = parseFloat(matches[0]);
+        var b = parseFloat(matches[1]);
+        if (isNaN(a) || isNaN(b)) return { lat: fLat, lng: fLng, valid: false };
+        return { lat: a, lng: b, valid: true };
+      }
+
+      function formatCoordsPair(lat, lng) {
+        var a = (lat !== undefined && lat !== null && !isNaN(Number(lat))) ? Number(lat) : 55.3435;
+        var b = (lng !== undefined && lng !== null && !isNaN(Number(lng))) ? Number(lng) : 36.1845;
+        return a.toFixed(6) + ', ' + b.toFixed(6);
+      }
+
+      function compressImageFile(file, maxWidth, quality, onDone) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var canvas = document.createElement('canvas');
+            var scale = Math.min(1, (maxWidth || 640) / img.width);
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            var dataUrl = canvas.toDataURL('image/jpeg', quality || 0.72);
+            if (typeof onDone === 'function') onDone(dataUrl);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function openInteractiveCoordPickerModal(initialLat, initialLng, onConfirmCoords) {
+        var startLat = (initialLat !== undefined && !isNaN(Number(initialLat))) ? Number(initialLat) : 55.3435;
+        var startLng = (initialLng !== undefined && !isNaN(Number(initialLng))) ? Number(initialLng) : 36.1845;
+        var picked = { lat: startLat, lng: startLng };
+
+        var pickerOverlay = document.createElement('div');
+        pickerOverlay.id = 'coordPickerOverlay';
+        pickerOverlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.68);z-index:450;display:flex;align-items:center;justify-content:center;padding:12px;';
+        pickerOverlay.innerHTML =
+          '<div style="background:#fff;border-radius:18px;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;padding:16px;border:1px solid var(--border);box-shadow:0 12px 32px rgba(0,0,0,0.25);">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
+              '<h3 style="margin:0;font-size:17px;">📍 Отметить точку на Яндекс.Картах</h3>' +
+              '<button type="button" class="btn btn-outline btn-sm" id="closeCoordPickerBtn">✕</button>' +
+            '</div>' +
+            '<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Нажмите в нужное место на карте или перетащите метку.</div>' +
+            '<div id="coordPickerMapBox" style="width:100%;height:310px;border-radius:14px;border:1px solid var(--border);overflow:hidden;background:#EDE7DA;margin-bottom:10px;"><div style="padding:20px;text-align:center;color:var(--muted);">Загрузка Яндекс.Карты...</div></div>' +
+            '<div style="background:#FAF8F3;border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+              '<span style="font-size:12px;color:var(--muted);">Выбранные координаты:</span>' +
+              '<strong id="coordPickerReadout" style="font-size:13.5px;color:var(--text);">' + formatCoordsPair(picked.lat, picked.lng) + '</strong>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+              '<button type="button" class="btn btn-outline btn-sm" id="cancelCoordPickerBtn">Отмена</button>' +
+              '<button type="button" class="btn btn-green btn-sm" id="applyCoordPickerBtn">Подставить координаты</button>' +
+            '</div>' +
+          '</div>';
+
+        document.body.appendChild(pickerOverlay);
+
+        function removePicker() {
+          if (pickerOverlay && pickerOverlay.parentNode) {
+            pickerOverlay.parentNode.removeChild(pickerOverlay);
+          }
+        }
+
+        document.getElementById('closeCoordPickerBtn').addEventListener('click', removePicker);
+        document.getElementById('cancelCoordPickerBtn').addEventListener('click', removePicker);
+        document.getElementById('applyCoordPickerBtn').addEventListener('click', function () {
+          if (typeof onConfirmCoords === 'function') onConfirmCoords(picked.lat, picked.lng);
+          removePicker();
+        });
+
+        function updateReadout(lat, lng) {
+          picked.lat = Number(lat);
+          picked.lng = Number(lng);
+          var el = document.getElementById('coordPickerReadout');
+          if (el) el.textContent = formatCoordsPair(picked.lat, picked.lng);
+        }
+
+        function mountPickerMap() {
+          if (!window.ymaps || !document.getElementById('coordPickerMapBox')) return;
+          window.ymaps.ready(function () {
+            var box = document.getElementById('coordPickerMapBox');
+            if (!box) return;
+            box.innerHTML = '';
+            var pMap = new window.ymaps.Map('coordPickerMapBox', {
+              center: [picked.lat, picked.lng],
+              zoom: 15,
+              controls: ['zoomControl', 'geolocationControl']
+            });
+            var marker = new window.ymaps.Placemark([picked.lat, picked.lng], {
+              balloonContent: 'Перетащите метку или кликните по карте'
+            }, {
+              preset: 'islands#redDotIcon',
+              draggable: true
+            });
+            pMap.geoObjects.add(marker);
+
+            marker.events.add('dragend', function () {
+              var c = marker.geometry.getCoordinates();
+              if (c && c.length >= 2) updateReadout(c[0], c[1]);
+            });
+
+            pMap.events.add('click', function (e) {
+              var coords = e.get('coords');
+              if (coords && coords.length >= 2) {
+                marker.geometry.setCoordinates(coords);
+                updateReadout(coords[0], coords[1]);
+              }
+            });
+          });
+        }
+
+        if (window.ymaps) {
+          mountPickerMap();
+        } else {
+          var s = document.createElement('script');
+          s.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
+          s.async = true;
+          s.onload = mountPickerMap;
+          s.onerror = function () {
+            var box = document.getElementById('coordPickerMapBox');
+            if (box) box.innerHTML = '<div style="padding:18px;text-align:center;font-size:13px;color:var(--muted);">Не удалось загрузить Яндекс.Карты. Скопируйте координаты вручную в поле ввода.</div>';
+          };
+          document.head.appendChild(s);
+        }
+      }
+
+      function renderCoordFieldHtml(inputId, initialLat, initialLng, pickBtnId) {
+        return '<div class="form-group">' +
+          '<label>Координаты на Яндекс.Картах (широта, долгота)</label>' +
+          '<div style="display:flex;gap:6px;align-items:stretch;">' +
+            '<input type="text" id="' + inputId + '" class="form-control" placeholder="Например: 55.3435, 36.1845" value="' + escapeHtml(formatCoordsPair(initialLat, initialLng)) + '" />' +
+            '<button type="button" class="btn btn-terra btn-sm" id="' + pickBtnId + '" style="white-space:nowrap;flex-shrink:0;">📍 На карте</button>' +
+          '</div>' +
+          '<div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Вставьте скопированную пару через запятую или пробел либо отметьте точку на карте.</div>' +
+        '</div>';
+      }
+
+      function bindCoordFieldPicker(inputId, pickBtnId, fallbackLat, fallbackLng) {
+        var btn = document.getElementById(pickBtnId);
+        var inp = document.getElementById(inputId);
+        if (!btn || !inp) return;
+        btn.addEventListener('click', function () {
+          var current = parseCoordsPair(inp.value, fallbackLat, fallbackLng);
+          openInteractiveCoordPickerModal(current.lat, current.lng, function (newLat, newLng) {
+            inp.value = formatCoordsPair(newLat, newLng);
+          });
+        });
+      }
+
       function openItemEditor(itemId, defaultCatId) {
         var existing = itemId ? state.items.filter(function (x) { return String(x.id) === String(itemId); })[0] : null;
         var catId = existing ? existing.catId : (defaultCatId || state.categories[0].id);
@@ -2966,10 +3155,7 @@
             '<div class="preview-box" id="edPhotoPreview"></div>' +
           '</div>' +
           '<div class="form-group"><label>Или загрузить фото с устройства</label><input type="file" id="edPhotoFile" accept="image/*" class="form-control" /></div>' +
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
-            '<div class="form-group"><label>Широта (lat)</label><input type="text" id="edLat" class="form-control" value="' + (existing ? existing.lat : '55.3435') + '" /></div>' +
-            '<div class="form-group"><label>Долгота (lng)</label><input type="text" id="edLng" class="form-control" value="' + (existing ? existing.lng : '36.1845') + '" /></div>' +
-          '</div>' +
+          renderCoordFieldHtml('edCoords', existing ? existing.lat : 55.3435, existing ? existing.lng : 36.1845, 'edPickOnMapBtn') +
           '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">' +
             '<button type="button" class="btn btn-outline" id="edCancelBtn">Отмена</button>' +
             '<button type="button" class="btn btn-green" id="edSaveBtn">Сохранить</button>' +
@@ -2997,11 +3183,13 @@
           reader.readAsDataURL(file);
         });
 
+        bindCoordFieldPicker('edCoords', 'edPickOnMapBtn', existing ? existing.lat : 55.3435, existing ? existing.lng : 36.1845);
         document.getElementById('edCancelBtn').addEventListener('click', closeModal);
         document.getElementById('edSaveBtn').addEventListener('click', function () {
           var title = document.getElementById('edTitle').value.trim();
           if (!title) { alert('Введите название объекта'); return; }
           var urlVal = normalizePhotoUrl(document.getElementById('edPhotoUrl').value);
+          var parsedC = parseCoordsPair(document.getElementById('edCoords').value, existing ? existing.lat : 55.3435, existing ? existing.lng : 36.1845);
           var obj = {
             id: existing ? existing.id : 'obj_' + Date.now(),
             catId: document.getElementById('edCat').value,
@@ -3012,8 +3200,8 @@
             desc: document.getElementById('edDesc').value.trim(),
             actionLabel: document.getElementById('edActLabel').value.trim(),
             actionUrl: document.getElementById('edActUrl').value.trim(),
-            lat: parseFloat(document.getElementById('edLat').value) || 55.3435,
-            lng: parseFloat(document.getElementById('edLng').value) || 36.1845,
+            lat: parsedC.lat,
+            lng: parsedC.lng,
             photo: urlVal ? urlVal : uploadedDataUrl,
             votes: existing && existing.votes ? existing.votes : {}
           };
@@ -3203,35 +3391,78 @@
         });
       }
 
-      function openMapNoteEditor() {
+      function openMapNoteEditor(noteId) {
+        var existing = noteId ? (state.mapNotes || []).filter(function (x) { return String(x.id) === String(noteId); })[0] : null;
+        var curKind = existing ? existing.kind : 'landmark';
+        var initialPhotoUrl = (existing && existing.photo && existing.photo.indexOf('http') === 0) ? existing.photo : '';
+        var initLat = existing ? existing.lat : 55.3435;
+        var initLng = existing ? existing.lng : 36.1845;
+
         openModal(
-          '<h3 style="margin:0 0 12px;">Новый ориентир или заметка на карте</h3>' +
-          '<div class="form-group"><label>Тип метки</label><select id="mnKind" class="form-control"><option value="landmark">📌 Городской ориентир</option><option value="notice">📢 Объявление / заметка</option></select></div>' +
-          '<div class="form-group"><label>Заголовок</label><input type="text" id="mnTitle" class="form-control" /></div>' +
-          '<div class="form-group"><label>Текст заметки / объявления</label><textarea id="mnText" rows="3" class="form-control"></textarea></div>' +
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
-            '<div class="form-group"><label>Широта (lat)</label><input type="text" id="mnLat" class="form-control" value="55.3435" /></div>' +
-            '<div class="form-group"><label>Долгота (lng)</label><input type="text" id="mnLng" class="form-control" value="36.1845" /></div>' +
+          '<h3 style="margin:0 0 12px;">' + (existing ? 'Редактировать ориентир или заметку' : 'Новый ориентир или заметка на карте') + '</h3>' +
+          '<div class="form-group"><label>Тип метки</label><select id="mnKind" class="form-control">' +
+            '<option value="landmark" ' + (curKind === 'landmark' ? 'selected' : '') + '>📌 Городской ориентир</option>' +
+            '<option value="notice" ' + (curKind === 'notice' ? 'selected' : '') + '>📢 Объявление / заметка</option>' +
+          '</select></div>' +
+          '<div class="form-group"><label>Заголовок</label><input type="text" id="mnTitle" class="form-control" value="' + (existing ? escapeHtml(existing.title) : '') + '" /></div>' +
+          '<div class="form-group"><label>Текст заметки / объявления</label><textarea id="mnText" rows="3" class="form-control">' + (existing ? escapeHtml(existing.text || '') : '') + '</textarea></div>' +
+          '<div class="form-group">' +
+            '<label>Прямая ссылка на фото-обложку (URL)</label>' +
+            '<input type="url" id="mnPhotoUrl" class="form-control" placeholder="https://example.com/cover.jpg" value="' + escapeHtml(initialPhotoUrl) + '" />' +
+            '<div class="preview-box" id="mnPhotoPreview"></div>' +
           '</div>' +
+          '<div class="form-group"><label>Или загрузить фото-обложку с устройства</label><input type="file" id="mnPhotoFile" accept="image/*" class="form-control" /></div>' +
+          renderCoordFieldHtml('mnCoords', initLat, initLng, 'mnPickOnMapBtn') +
           '<div style="display:flex;gap:8px;justify-content:flex-end;"><button type="button" class="btn btn-outline" id="mnCancel">Отмена</button><button type="button" class="btn btn-green" id="mnSave">Сохранить</button></div>'
         );
+
+        setupLivePreview('mnPhotoUrl', 'mnPhotoPreview');
+        var uploadedNotePhoto = existing && existing.photo ? existing.photo : '';
+        if (uploadedNotePhoto && !initialPhotoUrl && /^data:image\//i.test(uploadedNotePhoto)) {
+          document.getElementById('mnPhotoPreview').innerHTML = '<img src="' + uploadedNotePhoto + '" alt="Предпросмотр" />';
+        }
+
+        document.getElementById('mnPhotoFile').addEventListener('change', function (e) {
+          var f = e.target.files && e.target.files[0];
+          if (!f) return;
+          compressImageFile(f, 640, 0.72, function (dataUrl) {
+            uploadedNotePhoto = dataUrl;
+            document.getElementById('mnPhotoPreview').innerHTML = '<img src="' + dataUrl + '" alt="Предпросмотр" />';
+          });
+        });
+
+        bindCoordFieldPicker('mnCoords', 'mnPickOnMapBtn', initLat, initLng);
+
         document.getElementById('mnCancel').addEventListener('click', closeModal);
         document.getElementById('mnSave').addEventListener('click', function () {
           var title = document.getElementById('mnTitle').value.trim();
           if (!title) { alert('Введите заголовок'); return; }
-          var newNote = {
-            id: 'mn_' + Date.now(),
+          var urlVal = normalizePhotoUrl(document.getElementById('mnPhotoUrl').value);
+          var parsedC = parseCoordsPair(document.getElementById('mnCoords').value, initLat, initLng);
+          var noteObj = {
+            id: existing ? existing.id : 'mn_' + Date.now(),
             kind: document.getElementById('mnKind').value,
             title: title,
             text: document.getElementById('mnText').value.trim(),
-            lat: parseFloat(document.getElementById('mnLat').value) || 55.3435,
-            lng: parseFloat(document.getElementById('mnLng').value) || 36.1845
+            photo: urlVal ? urlVal : uploadedNotePhoto,
+            lat: parsedC.lat,
+            lng: parsedC.lng
           };
-          state.mapNotes.unshift(newNote);
-          persistState(true, {
-            title: (newNote.kind === 'notice' ? 'Объявление на карте: ' : 'Новый ориентир: ') + newNote.title,
-            body: newNote.text || 'На карте Вереи'
-          });
+          if (existing) {
+            for (var i = 0; i < state.mapNotes.length; i++) {
+              if (String(state.mapNotes[i].id) === String(existing.id)) {
+                state.mapNotes[i] = noteObj;
+                break;
+              }
+            }
+            persistState(true);
+          } else {
+            state.mapNotes.unshift(noteObj);
+            persistState(true, {
+              title: (noteObj.kind === 'notice' ? 'Объявление на карте: ' : 'Новый ориентир: ') + noteObj.title,
+              body: noteObj.text || 'На карте Вереи'
+            });
+          }
           closeModal();
           renderCurrentView();
         });
