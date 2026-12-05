@@ -1430,20 +1430,61 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function normalizePhotoUrl(url) {
         if (!url) return '';
         var clean = String(url).trim();
+        if (!clean) return '';
+        if (/^data:image\/(png|jpeg|jpg|gif|webp);base64,[a-zA-Z0-9+/=]+$/i.test(clean)) {
+          return clean;
+        }
         var gdMatch = clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
         if (gdMatch) return 'https://lh3.googleusercontent.com/d/' + gdMatch[1];
-        return clean;
+        var candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(clean) ? clean : ('https://' + clean);
+        try {
+          var parsed = new URL(candidate);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+          }
+        } catch (e) {}
+        return '';
       }
 
       function normalizeExternalUrl(url) {
         if (!url) return '';
         var clean = String(url).trim();
         if (!clean || clean === '#support') return '';
-        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(clean)) clean = 'https://' + clean;
-        return clean;
+        var candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(clean) ? clean : ('https://' + clean);
+        try {
+          var parsed = new URL(candidate);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+          }
+        } catch (e) {}
+        return '';
+      }
+
+      function normalizeTelegramHref(rawTg, tgSlug) {
+        var clean = String(rawTg || '').trim();
+        if (clean) {
+          var candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(clean) ? clean : ('https://' + clean);
+          try {
+            var parsed = new URL(candidate);
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'tg:') {
+              return parsed.href;
+            }
+          } catch (e) {}
+        }
+        var safeSlug = String(tgSlug || 'nashavereja').replace(/[^a-zA-Z0-9_]/g, '') || 'nashavereja';
+        return 'https://t.me/' + safeSlug;
       }
 
       window.__handleImgError = function (imgEl, title, sub) {
@@ -1464,16 +1505,61 @@
         var cleanUrl = normalizeExternalUrl(rawUrl);
         var text = String(label || '').trim();
         if (!cleanUrl || !text) return '';
-        return '<a href="' + cleanUrl + '" target="_blank" rel="external noopener noreferrer" class="btn btn-ochre btn-sm">🔗 ' + text + '</a>';
+        return '<a href="' + escapeHtml(cleanUrl) + '" target="_blank" rel="external noopener noreferrer" class="btn btn-ochre btn-sm">🔗 ' + escapeHtml(text) + '</a>';
       }
 
+      var RATINGS_STORAGE_KEY = 'nasha_vereya_ratings_v1';
+      var publicRatingsMap = {};
+      try {
+        var savedRatings = JSON.parse(localStorage.getItem(RATINGS_STORAGE_KEY) || '{}');
+        if (savedRatings && typeof savedRatings === 'object') publicRatingsMap = savedRatings;
+      } catch (e) {}
+
+      function saveLocalRatings() {
+        try { localStorage.setItem(RATINGS_STORAGE_KEY, JSON.stringify(publicRatingsMap)); } catch (e) {}
+      }
+
+      window.__applyPublicRatings = function (ratingsDoc) {
+        if (!ratingsDoc || typeof ratingsDoc !== 'object') return;
+        var merged = {};
+        Object.keys(ratingsDoc).forEach(function (itemKey) {
+          var itemVotes = ratingsDoc[itemKey];
+          if (itemVotes && typeof itemVotes === 'object') {
+            var cleanVotes = {};
+            Object.keys(itemVotes).forEach(function (vKey) {
+              var sc = Number(itemVotes[vKey]);
+              if (sc >= 1 && sc <= 5) cleanVotes[String(vKey)] = Math.round(sc);
+            });
+            merged[String(itemKey)] = cleanVotes;
+          }
+        });
+        publicRatingsMap = merged;
+        saveLocalRatings();
+        renderCurrentView();
+        if (document.getElementById('mainModal').classList.contains('open') && document.getElementById('fullModalRateStars')) {
+          var box = document.querySelector('#fullModalRateStars [data-rating-box]');
+          if (box) {
+            var activeId = box.getAttribute('data-rating-box');
+            openItemFullModal(activeId);
+          }
+        }
+      };
+
       function getItemRatingStats(item) {
-        var votes = (item && item.votes && typeof item.votes === 'object') ? item.votes : null;
+        var itemId = item ? String(item.id) : '0';
+        var votesObj = (publicRatingsMap[itemId] && typeof publicRatingsMap[itemId] === 'object')
+          ? publicRatingsMap[itemId]
+          : ((item && item.votes && typeof item.votes === 'object') ? item.votes : null);
+
         var sum = 0; var count = 0; var myScore = 0;
-        if (votes) {
-          Object.keys(votes).forEach(function (k) {
-            var val = Number(votes[k]);
-            if (val >= 1 && val <= 5) { sum += val; count += 1; if (k === voterId) myScore = val; }
+        if (votesObj) {
+          Object.keys(votesObj).forEach(function (k) {
+            var val = Number(votesObj[k]);
+            if (val >= 1 && val <= 5) {
+              sum += Math.round(val);
+              count += 1;
+              if (k === voterId) myScore = Math.round(val);
+            }
           });
         } else if (item && Number(item.ratingCount) > 0) {
           count = Number(item.ratingCount);
@@ -1483,7 +1569,7 @@
       }
 
       function renderStarRatingWidget(item) {
-        var itemId = item ? item.id : '0';
+        var itemId = item ? escapeHtml(item.id) : '0';
         var stats = getItemRatingStats(item);
         var highlightLevel = stats.myScore > 0 ? stats.myScore : Math.round(stats.avg);
         var starsHtml = '';
@@ -1499,14 +1585,26 @@
       function setItemRating(itemId, score) {
         var num = parseInt(score, 10);
         if (num < 1 || num > 5) return;
+        var key = String(itemId);
+        if (!publicRatingsMap[key] || typeof publicRatingsMap[key] !== 'object') {
+          publicRatingsMap[key] = {};
+        }
+        publicRatingsMap[key][voterId] = num;
+        saveLocalRatings();
+
         for (var i = 0; i < state.items.length; i++) {
-          if (String(state.items[i].id) === String(itemId)) {
+          if (String(state.items[i].id) === key) {
             if (!state.items[i].votes || typeof state.items[i].votes !== 'object') state.items[i].votes = {};
             state.items[i].votes[voterId] = num;
             break;
           }
         }
-        persistState(true);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+
+        if (typeof window.__savePublicRatingVote === 'function') {
+          window.__savePublicRatingVote(key, voterId, num);
+        }
+
         renderCurrentView();
         if (document.getElementById('mainModal').classList.contains('open') && document.getElementById('fullModalRateStars')) {
           openItemFullModal(itemId);
@@ -1588,14 +1686,15 @@
         var vkMatch = vkNorm.match(/vk\.com\/([a-zA-Z0-9_.]+)/);
         var vkSlug = vkMatch ? vkMatch[1] : 'nashavereja';
         var vkDirectAppLink = 'https://vk.com/' + vkSlug;
+        var safeVkHref = normalizeExternalUrl(rawVk) || vkDirectAppLink;
 
         var tgEl = document.getElementById('drawerTgLink');
         var vkEl = document.getElementById('drawerVkLink');
         var writeEl = document.getElementById('sidebarWriteAdminBtn');
         var supEl = document.getElementById('drawerSupportBtn');
-        if (tgEl) tgEl.href = rawTg.indexOf('http') === 0 || rawTg.indexOf('tg://') === 0 ? rawTg : ('tg://resolve?domain=' + tgSlug);
-        if (vkEl) vkEl.href = rawVk.indexOf('http') === 0 ? rawVk : vkDirectAppLink;
-        if (writeEl) writeEl.href = rawVk.indexOf('http') === 0 ? rawVk : vkDirectAppLink;
+        if (tgEl) tgEl.href = normalizeTelegramHref(rawTg, tgSlug);
+        if (vkEl) vkEl.href = safeVkHref;
+        if (writeEl) writeEl.href = safeVkHref;
 
         var cleanSupport = normalizeExternalUrl(state.supportUrl);
         if (supEl) {
@@ -1623,12 +1722,12 @@
           var shown = p.displayPhone || p.phone;
           return '<div class="phone-tile" style="margin-bottom:6px;padding:8px 10px;">' +
             '<div style="min-width:0;">' +
-              '<div class="phone-tile-title" style="font-size:12.5px;">' + p.title + '</div>' +
-              (p.note ? '<div class="phone-tile-sub" style="font-size:11px;">' + p.note + '</div>' : '') +
+              '<div class="phone-tile-title" style="font-size:12.5px;">' + escapeHtml(p.title) + '</div>' +
+              (p.note ? '<div class="phone-tile-sub" style="font-size:11px;">' + escapeHtml(p.note) + '</div>' : '') +
             '</div>' +
             '<div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">' +
-              '<a href="tel:' + telClean + '" class="phone-call-link" style="padding:5px 8px;font-size:12px;">' + shown + '</a>' +
-              '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-drawer-phone="' + p.id + '">✕</button>' +
+              '<a href="tel:' + escapeHtml(telClean) + '" class="phone-call-link" style="padding:5px 8px;font-size:12px;">' + escapeHtml(shown) + '</a>' +
+              '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-drawer-phone="' + escapeHtml(p.id) + '">✕</button>' +
             '</div>' +
           '</div>';
         }).join('');
@@ -1738,7 +1837,7 @@
         var box = document.getElementById('drawerCategoriesList');
         box.innerHTML = state.categories.map(function (cat) {
           var cls = (currentRoute === 'category' && currentCatId === cat.id) ? 'nav-item active' : 'nav-item';
-          return '<div class="' + cls + '" data-cat="' + cat.id + '">' + renderCatGraphic(cat) + '<span>' + cat.name + '</span></div>';
+          return '<div class="' + cls + '" data-cat="' + escapeHtml(cat.id) + '">' + renderCatGraphic(cat) + '<span>' + escapeHtml(cat.name) + '</span></div>';
         }).join('');
         var catEls = box.querySelectorAll('[data-cat]');
         for (var i = 0; i < catEls.length; i++) {
@@ -1789,22 +1888,23 @@
         var rawPhoto = normalizePhotoUrl(item.photo);
         var imgSrc = rawPhoto || makeBannerDataUri(item.title, item.address);
         var favActive = isFavorite(item.id);
+        var telHref = item.phone ? item.phone.replace(/[^+\d]/g, '') : '';
 
         openModal(
-          '<img src="' + imgSrc + '" referrerpolicy="no-referrer" onerror="window.__handleImgError(this, \'' + safeAttr(item.title) + '\', \'' + safeAttr(item.address) + '\')" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />' +
+          '<img src="' + escapeHtml(imgSrc) + '" referrerpolicy="no-referrer" onerror="window.__handleImgError(this, \'' + safeAttr(item.title) + '\', \'' + safeAttr(item.address) + '\')" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:12px;" />' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
             '<div class="badges-line" style="margin:0;">' +
-              (cat ? '<span class="status-badge status-unknown">' + cat.name + '</span>' : '') +
+              (cat ? '<span class="status-badge status-unknown">' + escapeHtml(cat.name) + '</span>' : '') +
               renderOpenBadge(item) +
             '</div>' +
             '<button type="button" class="fav-btn ' + (favActive ? 'active' : '') + '" id="fullModalFavBtn">' + (favActive ? '❤️ В избранном' : '🤍 В избранное') + '</button>' +
           '</div>' +
-          '<h3 style="margin:0 0 8px;font-size:20px;">' + item.title + '</h3>' +
+          '<h3 style="margin:0 0 8px;font-size:20px;">' + escapeHtml(item.title) + '</h3>' +
           '<div id="fullModalRateStars">' + renderStarRatingWidget(item) + '</div>' +
-          (item.address ? '<div class="item-meta">📍 <b>Адрес:</b> ' + item.address + '</div>' : '') +
-          (item.hours ? '<div class="item-meta">🕒 <b>Режим работы:</b> ' + item.hours + '</div>' : '') +
-          (item.phone ? '<div class="item-meta">📞 <b>Телефон:</b> <a href="tel:' + item.phone.replace(/[^+\d]/g, '') + '" style="color:var(--green);font-weight:700;text-decoration:none;">' + item.phone + '</a></div>' : '') +
-          '<p style="margin:12px 0 16px;font-size:14.5px;line-height:1.5;color:#222;">' + (item.desc || 'Подробное описание объекта.') + '</p>' +
+          (item.address ? '<div class="item-meta">📍 <b>Адрес:</b> ' + escapeHtml(item.address) + '</div>' : '') +
+          (item.hours ? '<div class="item-meta">🕒 <b>Режим работы:</b> ' + escapeHtml(item.hours) + '</div>' : '') +
+          (item.phone ? '<div class="item-meta">📞 <b>Телефон:</b> <a href="tel:' + escapeHtml(telHref) + '" style="color:var(--green);font-weight:700;text-decoration:none;">' + escapeHtml(item.phone) + '</a></div>' : '') +
+          '<p style="margin:12px 0 16px;font-size:14.5px;line-height:1.5;color:#222;">' + escapeHtml(item.desc || 'Подробное описание объекта.') + '</p>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">' +
             renderCustomActionButton(item.actionLabel, item.actionUrl) +
             '<a href="' + getRouteUrl(item) + '" target="_blank" rel="external noopener noreferrer" class="btn btn-green btn-sm">🧭 Построить маршрут</a>' +
@@ -1831,12 +1931,12 @@
 
         openModal(
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
-            '<span class="hero-badge" style="margin:0;">📅 ' + (ev.date || 'Дата не указана') + (ev.time ? ' • 🕒 ' + ev.time : '') + '</span>' +
+            '<span class="hero-badge" style="margin:0;">📅 ' + escapeHtml(ev.date || 'Дата не указана') + (ev.time ? ' • 🕒 ' + escapeHtml(ev.time) : '') + '</span>' +
             '<button type="button" class="fav-btn ' + (wantActive ? 'active' : '') + '" id="evModalWantBtn">' + (wantActive ? '⭐ Хочу посетить' : '☆ Хочу посетить') + '</button>' +
           '</div>' +
-          '<h3 style="margin:0 0 8px;font-size:20px;">' + ev.title + '</h3>' +
-          (ev.place ? '<div class="item-meta">📍 <b>Место:</b> ' + ev.place + '</div>' : '') +
-          '<p style="margin:12px 0 16px;font-size:14.5px;line-height:1.5;color:#222;">' + (ev.desc || 'Подробности мероприятия.') + '</p>' +
+          '<h3 style="margin:0 0 8px;font-size:20px;">' + escapeHtml(ev.title) + '</h3>' +
+          (ev.place ? '<div class="item-meta">📍 <b>Место:</b> ' + escapeHtml(ev.place) + '</div>' : '') +
+          '<p style="margin:12px 0 16px;font-size:14.5px;line-height:1.5;color:#222;">' + escapeHtml(ev.desc || 'Подробности мероприятия.') + '</p>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">' +
             renderCustomActionButton(ev.actionLabel, ev.actionUrl) +
             '<button type="button" class="btn btn-green btn-sm admin-only" id="evModalEditBtn">Редактировать</button>' +
@@ -1878,10 +1978,10 @@
 
         openModal(
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
-            '<h3 style="margin:0;font-size:18px;">🥾 ' + r.title + '</h3>' +
+            '<h3 style="margin:0;font-size:18px;">🥾 ' + escapeHtml(r.title) + '</h3>' +
             '<button type="button" class="btn btn-outline btn-sm" id="closeRouteModalBtn">✕</button>' +
           '</div>' +
-          '<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">' + (r.duration || '') + '</div>' +
+          '<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">' + escapeHtml(r.duration || '') + '</div>' +
           '<div id="routeModalMapContainer"><div style="padding:18px;text-align:center;color:var(--muted);">Загрузка карты маршрута...</div></div>' +
           '<div style="max-height:150px;overflow-y:auto;margin-bottom:12px;">' + (legendHtml || '<div style="font-size:13px;color:var(--muted);">У точек маршрута не указаны координаты.</div>') + '</div>' +
           '<div style="display:flex;justify-content:flex-end;"><button type="button" class="btn btn-outline btn-sm" id="closeRouteModalBtn2">Закрыть</button></div>'
@@ -1984,19 +2084,19 @@
         var hlClass = (focusedItemId && String(focusedItemId) === String(item.id)) ? 'item-card highlighted' : 'item-card';
         var favActive = isFavorite(item.id);
 
-        return '<article class="' + hlClass + '" id="item_card_' + item.id + '">' +
-          '<img src="' + imgSrc + '" referrerpolicy="no-referrer" onerror="window.__handleImgError(this, \'' + safeAttr(item.title) + '\', \'' + safeAttr(item.address) + '\')" alt="" class="item-cover" />' +
+        return '<article class="' + escapeHtml(hlClass) + '" id="item_card_' + escapeHtml(item.id) + '">' +
+          '<img src="' + escapeHtml(imgSrc) + '" referrerpolicy="no-referrer" onerror="window.__handleImgError(this, \'' + safeAttr(item.title) + '\', \'' + safeAttr(item.address) + '\')" alt="" class="item-cover" />' +
           '<div class="item-body">' +
             '<div class="item-top-row">' +
-              '<h3 class="item-title">' + item.title + '</h3>' +
-              '<button type="button" class="fav-btn ' + (favActive ? 'active' : '') + '" data-fav-item="' + item.id + '" aria-label="Избранное">' + (favActive ? '❤️' : '🤍') + '</button>' +
+              '<h3 class="item-title">' + escapeHtml(item.title) + '</h3>' +
+              '<button type="button" class="fav-btn ' + (favActive ? 'active' : '') + '" data-fav-item="' + escapeHtml(item.id) + '" aria-label="Избранное">' + (favActive ? '❤️' : '🤍') + '</button>' +
             '</div>' +
             '<div class="badges-line">' + renderOpenBadge(item) + '</div>' +
             renderStarRatingWidget(item) +
-            (item.address ? '<div class="item-meta">📍 ' + item.address + '</div>' : '') +
-            (item.hours ? '<div class="item-meta">🕒 ' + item.hours + '</div>' : '') +
-            (item.phone ? '<div class="item-meta">📞 ' + item.phone + '</div>' : '') +
-            '<p class="item-desc">' + (item.desc || '') + '</p>' +
+            (item.address ? '<div class="item-meta">📍 ' + escapeHtml(item.address) + '</div>' : '') +
+            (item.hours ? '<div class="item-meta">🕒 ' + escapeHtml(item.hours) + '</div>' : '') +
+            (item.phone ? '<div class="item-meta">📞 ' + escapeHtml(item.phone) + '</div>' : '') +
+            '<p class="item-desc">' + escapeHtml(item.desc || '') + '</p>' +
             '<div class="item-actions">' +
               renderCustomActionButton(item.actionLabel, item.actionUrl) +
               '<button type="button" class="btn btn-outline btn-sm" data-full-item="' + item.id + '">Подробнее</button>' +
@@ -2048,16 +2148,16 @@
         return '<div class="event-card">' +
           '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
             '<div>' +
-              '<span class="hero-badge" style="margin-bottom:6px;">📅 ' + (ev.date || 'Дата не указана') + (ev.time ? ' • 🕒 ' + ev.time : '') + '</span>' +
-              '<h3 style="margin:0 0 6px;font-size:17px;">' + ev.title + '</h3>' +
+              '<span class="hero-badge" style="margin-bottom:6px;">📅 ' + escapeHtml(ev.date || 'Дата не указана') + (ev.time ? ' • 🕒 ' + escapeHtml(ev.time) : '') + '</span>' +
+              '<h3 style="margin:0 0 6px;font-size:17px;">' + escapeHtml(ev.title) + '</h3>' +
             '</div>' +
             '<div style="display:flex;gap:6px;align-items:center;">' +
-              '<button type="button" class="fav-btn ' + (wantActive ? 'active' : '') + '" data-want-event="' + ev.id + '">' + (wantActive ? '⭐ Хочу посетить' : '☆ Хочу посетить') + '</button>' +
-              '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-event="' + ev.id + '">✕</button>' +
+              '<button type="button" class="fav-btn ' + (wantActive ? 'active' : '') + '" data-want-event="' + escapeHtml(ev.id) + '">' + (wantActive ? '⭐ Хочу посетить' : '☆ Хочу посетить') + '</button>' +
+              '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-event="' + escapeHtml(ev.id) + '">✕</button>' +
             '</div>' +
           '</div>' +
-          (ev.place ? '<div class="item-meta">📍 ' + ev.place + '</div>' : '') +
-          '<p style="margin:8px 0 10px;font-size:14px;color:#333;">' + (ev.desc || '') + '</p>' +
+          (ev.place ? '<div class="item-meta">📍 ' + escapeHtml(ev.place) + '</div>' : '') +
+          '<p style="margin:8px 0 10px;font-size:14px;color:#333;">' + escapeHtml(ev.desc || '') + '</p>' +
           '<div class="item-actions">' +
             renderCustomActionButton(ev.actionLabel, ev.actionUrl) +
             '<button type="button" class="btn btn-outline btn-sm" data-detail-event="' + ev.id + '">Подробнее</button>' +
@@ -3220,6 +3320,7 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
         const guideDocRef = doc(db, "app_data", "vereya_guide");
+        const ratingsDocRef = doc(db, "app_data", "vereya_ratings");
 
         const loginModal = document.getElementById("adminLoginModal");
         const emailInput = document.getElementById("adminEmailInput");
@@ -3300,6 +3401,24 @@
             }
           }
         });
+
+        onSnapshot(ratingsDocRef, (snap) => {
+          if (snap.exists() && typeof window.__applyPublicRatings === "function") {
+            window.__applyPublicRatings(snap.data());
+          }
+        }, () => {});
+
+        window.__savePublicRatingVote = async function (itemId, voterKey, score) {
+          try {
+            await setDoc(ratingsDocRef, {
+              [String(itemId)]: {
+                [String(voterKey)]: Number(score)
+              }
+            }, { merge: true });
+          } catch (err) {
+            console.warn("Public rating sync skipped (check Firestore rules for app_data/vereya_ratings):", err);
+          }
+        };
 
         window.__saveToFirestore = async function (payload, pushMeta) {
           if (!auth.currentUser) {
