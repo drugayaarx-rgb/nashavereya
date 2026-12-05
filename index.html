@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" style="background:#F7F4ED;">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -732,96 +732,102 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
     }
     .splash-screen.splash-hide {
       opacity: 0;
       visibility: hidden;
-      transform: scale(1.04);
+      transform: scale(1.03);
       pointer-events: none;
     }
     .splash-logo-stage {
-      width: 172px;
-      height: 172px;
+      width: 184px;
+      height: 184px;
       position: relative;
-      margin-bottom: 18px;
-      filter: drop-shadow(0 14px 28px rgba(31, 36, 33, 0.14));
-      animation: splashStagePulse 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 14px 28px rgba(31, 36, 33, 0.13));
+      animation: splashStageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both,
+                 splashStagePulse 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
     }
     .splash-logo-stage svg {
       width: 100%;
       height: 100%;
       overflow: visible;
     }
+    @keyframes splashStageEnter {
+      0% { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
     @keyframes splashStagePulse {
       0% { transform: scale(1); }
-      45% { transform: scale(1.06); }
+      45% { transform: scale(1.055); }
       100% { transform: scale(1); }
     }
-    /* Flying parts from screen edges */
+    /* Flying parts from screen edges with smoother offsets and clean entry */
     .sp-part-card {
-      animation: spCardIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+      animation: spCardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
     }
     .sp-part-hill {
-      animation: spFromLeft 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+      animation: spFromLeft 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
     }
     .sp-part-tower {
-      animation: spFromTop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+      animation: spFromTop 0.84s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
     }
     .sp-part-hall {
-      animation: spFromRight 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+      animation: spFromRight 0.86s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
     }
     .sp-part-chapel {
-      animation: spFromRightFar 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both;
+      animation: spFromRightFar 0.88s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both;
     }
     .sp-part-river {
-      animation: spFromBottomLeft 0.88s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+      animation: spFromBottomLeft 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
     }
     .sp-part-pin {
       transform-origin: 76px 50px;
-      animation: spPinDrop 0.82s cubic-bezier(0.34, 1.56, 0.64, 1) 0.48s both;
+      animation: spPinDrop 0.84s cubic-bezier(0.34, 1.56, 0.64, 1) 0.56s both;
     }
     .sp-part-title {
-      animation: spFromBottomRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.56s both;
+      animation: spFromBottomRight 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.64s both;
     }
     @keyframes spCardIn {
-      0% { opacity: 0; transform: scale(0.72); }
+      0% { opacity: 0; transform: scale(0.84); }
       100% { opacity: 1; transform: scale(1); }
     }
     @keyframes spFromLeft {
-      0% { opacity: 0; transform: translate(-240px, -40px) rotate(-18deg) scale(0.7); }
+      0% { opacity: 0; transform: translate(-155px, -24px) rotate(-12deg) scale(0.82); }
       100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
     }
     @keyframes spFromTop {
-      0% { opacity: 0; transform: translate(0, -250px) scale(0.75); }
+      0% { opacity: 0; transform: translate(0, -150px) scale(0.84); }
       100% { opacity: 1; transform: translate(0, 0) scale(1); }
     }
     @keyframes spFromRight {
-      0% { opacity: 0; transform: translate(240px, -50px) rotate(14deg) scale(0.75); }
+      0% { opacity: 0; transform: translate(155px, -30px) rotate(10deg) scale(0.84); }
       100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
     }
     @keyframes spFromRightFar {
-      0% { opacity: 0; transform: translate(260px, 60px) rotate(22deg) scale(0.7); }
+      0% { opacity: 0; transform: translate(170px, 38px) rotate(15deg) scale(0.82); }
       100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
     }
     @keyframes spFromBottomLeft {
-      0% { opacity: 0; transform: translate(-220px, 230px) scale(0.75); }
+      0% { opacity: 0; transform: translate(-145px, 145px) scale(0.84); }
       100% { opacity: 1; transform: translate(0, 0) scale(1); }
     }
     @keyframes spFromBottomRight {
-      0% { opacity: 0; transform: translate(200px, 190px) scale(0.8); }
+      0% { opacity: 0; transform: translate(135px, 125px) scale(0.88); }
       100% { opacity: 1; transform: translate(0, 0) scale(1); }
     }
     @keyframes spPinDrop {
-      0% { opacity: 0; transform: translate(160px, -220px) scale(1.4) rotate(25deg); }
-      70% { opacity: 1; transform: translate(0, 4px) scale(0.95) rotate(-4deg); }
+      0% { opacity: 0; transform: translate(105px, -145px) scale(1.28) rotate(18deg); }
+      72% { opacity: 1; transform: translate(0, 3px) scale(0.96) rotate(-3deg); }
       100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
     }
 
     .splash-caption {
       text-align: center;
-      animation: splashTextRise 0.65s ease 0.68s both;
+      animation: splashTextRise 0.68s ease 0.72s both;
     }
     .splash-caption-title {
       font-size: 23px;
@@ -837,7 +843,7 @@
       margin: 0 0 16px;
     }
     .splash-progress-track {
-      width: 190px;
+      width: 196px;
       height: 5px;
       background: #E5DEC9;
       border-radius: 999px;
@@ -849,15 +855,15 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #4B7C4B 0%, #E6B34B 52%, #B85143 100%);
-      animation: splashBarFill 1.55s cubic-bezier(0.25, 0.8, 0.25, 1) 0.15s forwards;
+      animation: splashBarFill 1.65s cubic-bezier(0.25, 0.8, 0.25, 1) 0.2s forwards;
     }
     @keyframes splashBarFill {
       0% { width: 0%; }
-      60% { width: 78%; }
+      62% { width: 80%; }
       100% { width: 100%; }
     }
     @keyframes splashTextRise {
-      0% { opacity: 0; transform: translateY(14px); }
+      0% { opacity: 0; transform: translateY(12px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
@@ -3498,7 +3504,7 @@
         setTimeout(function () {
           minDelayDone = true;
           tryDismissSplash();
-        }, 1750);
+        }, 1880);
         if (document.readyState === 'complete') {
           pageReady = true;
         } else {
