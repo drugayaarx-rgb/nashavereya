@@ -822,15 +822,22 @@
     </div>
   </aside>
 
-  <div class="modal-backdrop" id="pinModal">
-    <div class="modal-box" style="max-width:360px;text-align:center;">
-      <h3 style="margin:0 0 8px;">Вход для администратора</h3>
-      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Введите PIN-код доступа (по умолчанию 1234)</p>
-      <input type="password" inputmode="numeric" id="pinInput" class="form-control" style="text-align:center;font-size:20px;letter-spacing:6px;margin-bottom:10px;" placeholder="••••" />
-      <div id="pinErrorMsg" style="color:#B42318;font-size:13px;margin-bottom:10px;display:none;">Неверный PIN-код</div>
-      <div style="display:flex;gap:8px;justify-content:center;">
-        <button type="button" class="btn btn-outline" id="cancelPinBtn">Отмена</button>
-        <button type="button" class="btn btn-green" id="submitPinBtn">Войти</button>
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal-box" style="max-width:380px;">
+      <h3 style="margin:0 0 8px;">Вход администратора</h3>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Авторизация через Firebase (e-mail и пароль)</p>
+      <div class="form-group">
+        <label>E-mail администратора</label>
+        <input type="email" id="adminEmailInput" class="form-control" autocomplete="username" placeholder="admin@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" id="adminPassInput" class="form-control" autocomplete="current-password" placeholder="••••••••" />
+      </div>
+      <div id="adminLoginError" style="color:#B42318;font-size:13px;margin-bottom:10px;display:none;"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" id="cancelAdminLoginBtn">Отмена</button>
+        <button type="button" class="btn btn-green" id="submitAdminLoginBtn">Войти</button>
       </div>
     </div>
   </div>
@@ -842,7 +849,6 @@
   <script>
     (function () {
       var STORAGE_KEY = 'nasha_vereya_state_v10';
-      var ADMIN_SESSION_KEY = 'nasha_vereya_admin_session_v1';
       var VOTER_ID_KEY = 'nasha_vereya_voter_id_v1';
       var FAV_KEY = 'nasha_vereya_favorites_v1';
       var WANT_VISIT_KEY = 'nasha_vereya_want_visit_v1';
@@ -1198,6 +1204,7 @@
       }
 
       function triggerRemotePushWebhook(title, body, routeHash) {
+        if (!isAdmin) return;
         var hookUrl = normalizeExternalUrl(state.pushWebhookUrl);
         if (!hookUrl) return;
         try {
@@ -1214,6 +1221,10 @@
           }).catch(function () {});
         } catch (e) {}
       }
+      window.__sendProtectedPushWebhook = function (meta) {
+        if (!meta || !meta.title) return;
+        triggerRemotePushWebhook(meta.title, meta.body || '', meta.routeHash || '');
+      };
 
       function getUnreadNotifCount() {
         if (!notifEnabled) return 0;
@@ -1503,7 +1514,6 @@
       }
 
       var state = {
-        pin: '1234',
         vkUrl: 'https://vk.com/nashavereja',
         tgUrl: 'https://t.me/nashavereja',
         supportUrl: '',
@@ -1532,21 +1542,18 @@
       var selectedEditCatIcon = 'sights';
 
       try {
-        if (localStorage.getItem(ADMIN_SESSION_KEY) === '1') {
-          isAdmin = true;
-          document.body.classList.add('is-admin');
-        }
+        localStorage.removeItem('nasha_vereya_admin_session_v1');
       } catch (e) {}
 
       function setAdminSession(active) {
         isAdmin = Boolean(active);
         if (isAdmin) document.body.classList.add('is-admin');
         else document.body.classList.remove('is-admin');
-        try {
-          if (isAdmin) localStorage.setItem(ADMIN_SESSION_KEY, '1');
-          else localStorage.removeItem(ADMIN_SESSION_KEY);
-        } catch (e) {}
       }
+      window.__setVereyaAdminState = function (active) {
+        setAdminSession(active);
+        renderCurrentView();
+      };
 
       function applyParsedData(parsed) {
         if (!parsed || typeof parsed !== 'object') return;
@@ -1557,7 +1564,7 @@
         if (Array.isArray(parsed.events)) state.events = parsed.events;
         if (Array.isArray(parsed.phones)) state.phones = parsed.phones;
         if (Array.isArray(parsed.mapNotes)) state.mapNotes = parsed.mapNotes;
-        if (parsed.pin) state.pin = String(parsed.pin);
+
         if (parsed.vkUrl) state.vkUrl = parsed.vkUrl;
         if (parsed.tgUrl) state.tgUrl = parsed.tgUrl;
         if (typeof parsed.supportUrl === 'string') state.supportUrl = parsed.supportUrl;
@@ -1637,13 +1644,13 @@
         }
       }
 
-      function persistState(syncCloud) {
+      function persistState(syncCloud, pushMeta) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         syncSocialHrefs();
         renderDrawerPhones();
         scanEntitiesForNotifications(false);
         if (syncCloud && typeof window.__saveToFirestore === 'function') {
-          window.__saveToFirestore(state);
+          window.__saveToFirestore(state, pushMeta || null);
         }
       }
 
@@ -1690,30 +1697,17 @@
           tapCount = 0;
           if (subEl) subEl.textContent = 'городской путеводитель';
           if (isAdmin) openAdminPanel();
-          else {
-            document.getElementById('pinInput').value = '';
-            document.getElementById('pinErrorMsg').style.display = 'none';
-            document.getElementById('pinModal').classList.add('open');
-            setTimeout(function () { document.getElementById('pinInput').focus(); }, 100);
+          else if (typeof window.__openAdminAuthModal === 'function') {
+            window.__openAdminAuthModal();
           }
         }
       }
       document.getElementById('secretLogoTrigger').addEventListener('click', handleSecretTap);
       document.getElementById('secretFooterTrigger').addEventListener('click', handleSecretTap);
-      document.getElementById('cancelPinBtn').addEventListener('click', function () { document.getElementById('pinModal').classList.remove('open'); });
-      function verifyPin() {
-        if (document.getElementById('pinInput').value.trim() === state.pin) {
-          setAdminSession(true);
-          document.getElementById('pinModal').classList.remove('open');
-          renderCurrentView();
-          openAdminPanel();
-        } else {
-          document.getElementById('pinErrorMsg').style.display = 'block';
-        }
-      }
-      document.getElementById('submitPinBtn').addEventListener('click', verifyPin);
-      document.getElementById('pinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') verifyPin(); });
-      document.getElementById('openAdminPanelBtn').addEventListener('click', openAdminPanel);
+      document.getElementById('openAdminPanelBtn').addEventListener('click', function () {
+        if (isAdmin) openAdminPanel();
+        else if (typeof window.__openAdminAuthModal === 'function') window.__openAdminAuthModal();
+      });
       document.getElementById('topHomeBtn').addEventListener('click', function () { navigateTo('home', null, null); });
       document.getElementById('topNotifBtn').addEventListener('click', function () { navigateTo('notifications', null, null); });
 
@@ -2725,11 +2719,14 @@
             for (var i = 0; i < state.items.length; i++) {
               if (String(state.items[i].id) === String(existing.id)) { state.items[i] = obj; break; }
             }
+            persistState(true);
           } else {
             state.items.unshift(obj);
-            triggerRemotePushWebhook('Новый объект: ' + obj.title, obj.address || 'Добавлен в путеводитель «Наша Верея»');
+            persistState(true, {
+              title: 'Новый объект: ' + obj.title,
+              body: obj.address || 'Добавлен в путеводитель «Наша Верея»'
+            });
           }
-          persistState(true);
           closeModal();
           renderCurrentView();
         });
@@ -2814,8 +2811,10 @@
             steps: steps
           };
           state.routes.unshift(newRt);
-          triggerRemotePushWebhook('Новый маршрут: ' + newRt.title, newRt.duration);
-          persistState(true);
+          persistState(true, {
+            title: 'Новый маршрут: ' + newRt.title,
+            body: newRt.duration
+          });
           closeModal();
           renderCurrentView();
         });
@@ -2860,12 +2859,16 @@
             for (var i = 0; i < state.events.length; i++) {
               if (String(state.events[i].id) === String(existing.id)) { state.events[i] = obj; break; }
             }
+            selectedEventDateIso = evDate;
+            persistState(true);
           } else {
             state.events.unshift(obj);
-            triggerRemotePushWebhook('Новое событие: ' + obj.title, obj.date + (obj.place ? ' • ' + obj.place : ''));
+            selectedEventDateIso = evDate;
+            persistState(true, {
+              title: 'Новое событие: ' + obj.title,
+              body: obj.date + (obj.place ? ' • ' + obj.place : '')
+            });
           }
-          selectedEventDateIso = evDate;
-          persistState(true);
           closeModal();
           renderCurrentView();
         });
@@ -2923,8 +2926,10 @@
             lng: parseFloat(document.getElementById('mnLng').value) || 36.1845
           };
           state.mapNotes.unshift(newNote);
-          triggerRemotePushWebhook((newNote.kind === 'notice' ? 'Объявление на карте: ' : 'Новый ориентир: ') + newNote.title, newNote.text || 'На карте Вереи');
-          persistState(true);
+          persistState(true, {
+            title: (newNote.kind === 'notice' ? 'Объявление на карте: ' : 'Новый ориентир: ') + newNote.title,
+            body: newNote.text || 'На карте Вереи'
+          });
           closeModal();
           renderCurrentView();
         });
@@ -3058,12 +3063,9 @@
             '<div style="font-weight:700;margin:10px 0 6px;">Разделы</div>' +
             '<div style="max-height:200px;overflow-y:auto;">' + catListHtml + '</div>' +
           '</div>' +
-          '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
-            '<div style="font-weight:700;margin-bottom:8px;">Смена PIN-кода администратора</div>' +
-            '<div style="display:flex;gap:8px;">' +
-              '<input type="text" inputmode="numeric" id="newPinInput" class="form-control" value="' + state.pin + '" />' +
-              '<button type="button" class="btn btn-terra btn-sm" id="savePinBtn">Сменить PIN</button>' +
-            '</div>' +
+          '<div style="background:#EEF6EE;padding:12px;border-radius:12px;border:1px solid #BFE3C2;margin-bottom:14px;">' +
+            '<div style="font-weight:700;color:#25682B;margin-bottom:4px;">🔒 Защищённая сессия Firebase Auth</div>' +
+            '<div style="font-size:12.5px;color:#2b302d;">Вы вошли как: <b id="admCurrentUserEmail">администратор</b>. Запись в Firestore разрешена только вашей учётной записи.</div>' +
           '</div>' +
           '<div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">' +
             '<button type="button" class="btn btn-danger btn-sm" id="logoutAdminBtn">Выйти из режима админа</button>' +
@@ -3159,15 +3161,24 @@
           });
         }
 
-        document.getElementById('savePinBtn').addEventListener('click', function () {
-          var np = document.getElementById('newPinInput').value.trim();
-          if (!/^\d{4,8}$/.test(np)) { alert('PIN-код должен состоять из 4–8 цифр'); return; }
-          state.pin = np; persistState(true); alert('Новый PIN-код сохранён: ' + np);
-        });
+        var emailBadge = document.getElementById('admCurrentUserEmail');
+        if (emailBadge && window.__currentAdminEmail) {
+          emailBadge.textContent = window.__currentAdminEmail;
+        }
 
-        document.getElementById('logoutAdminBtn').addEventListener('click', function () { setAdminSession(false); closeModal(); renderCurrentView(); });
-        document.getElementById('syncCloudNowBtn').addEventListener('click', function () { persistState(true); alert('Данные сохранены!'); });
+        document.getElementById('logoutAdminBtn').addEventListener('click', function () {
+          if (typeof window.__logoutVereyaAdmin === 'function') {
+            window.__logoutVereyaAdmin();
+          }
+          setAdminSession(false);
+          closeModal();
+          renderCurrentView();
+        });
+        document.getElementById('syncCloudNowBtn').addEventListener('click', function () {
+          persistState(true);
+        });
       }
+      window.__openVereyaAdminPanel = openAdminPanel;
 
       initOneSignalIfConfigured();
       syncSocialHrefs();
@@ -3182,7 +3193,18 @@
     async function initCloudSync() {
       try {
         const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js");
-        const { getFirestore, doc, onSnapshot, setDoc } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js");
+        const {
+          getAuth,
+          signInWithEmailAndPassword,
+          signOut,
+          onAuthStateChanged
+        } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js");
+        const {
+          getFirestore,
+          doc,
+          onSnapshot,
+          setDoc
+        } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js");
 
         const firebaseConfig = {
           apiKey: "AIzaSyDer5R39lbOE0Y2_QCTq_PUB3CgamDCU-8",
@@ -3195,22 +3217,110 @@
         };
 
         const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app);
         const guideDocRef = doc(db, "app_data", "vereya_guide");
 
-        onSnapshot(guideDocRef, (snap) => {
-          if (snap.exists() && typeof window.__applyCloudState === "function") {
-            window.__applyCloudState(snap.data());
+        const loginModal = document.getElementById("adminLoginModal");
+        const emailInput = document.getElementById("adminEmailInput");
+        const passInput = document.getElementById("adminPassInput");
+        const errBox = document.getElementById("adminLoginError");
+
+        window.__openAdminAuthModal = function () {
+          if (auth.currentUser) {
+            if (typeof window.__openVereyaAdminPanel === "function") {
+              window.__openVereyaAdminPanel();
+            }
+            return;
+          }
+          errBox.style.display = "none";
+          passInput.value = "";
+          loginModal.classList.add("open");
+          setTimeout(() => emailInput.focus(), 80);
+        };
+
+        window.__logoutVereyaAdmin = async function () {
+          try {
+            await signOut(auth);
+          } catch (e) {
+            console.warn("Sign out error:", e);
+          }
+        };
+
+        document.getElementById("cancelAdminLoginBtn").addEventListener("click", () => {
+          loginModal.classList.remove("open");
+        });
+
+        loginModal.addEventListener("click", (e) => {
+          if (e.target === loginModal) loginModal.classList.remove("open");
+        });
+
+        async function doAdminLogin() {
+          const email = emailInput.value.trim();
+          const password = passInput.value;
+          if (!email || !password) {
+            errBox.textContent = "Введите e-mail и пароль администратора.";
+            errBox.style.display = "block";
+            return;
+          }
+          errBox.style.display = "none";
+          try {
+            await signInWithEmailAndPassword(auth, email, password);
+            loginModal.classList.remove("open");
+            if (typeof window.__openVereyaAdminPanel === "function") {
+              window.__openVereyaAdminPanel();
+            }
+          } catch (e) {
+            errBox.textContent = "Неверный e-mail или пароль, либо домен не добавлен в Firebase Auth.";
+            errBox.style.display = "block";
+          }
+        }
+
+        document.getElementById("submitAdminLoginBtn").addEventListener("click", doAdminLogin);
+        passInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") doAdminLogin();
+        });
+
+        onAuthStateChanged(auth, (user) => {
+          window.__currentAdminEmail = user ? (user.email || user.uid) : "";
+          if (typeof window.__setVereyaAdminState === "function") {
+            window.__setVereyaAdminState(Boolean(user));
           }
         });
 
-        window.__saveToFirestore = async function (payload) {
+        onSnapshot(guideDocRef, (snap) => {
+          if (snap.exists() && typeof window.__applyCloudState === "function") {
+            const rawData = snap.data();
+            if (rawData && "pin" in rawData) {
+              const cleaned = Object.assign({}, rawData);
+              delete cleaned.pin;
+              window.__applyCloudState(cleaned);
+            } else {
+              window.__applyCloudState(rawData);
+            }
+          }
+        });
+
+        window.__saveToFirestore = async function (payload, pushMeta) {
+          if (!auth.currentUser) {
+            console.warn("Firestore write skipped: user is not authenticated.");
+            return false;
+          }
           try {
-            await setDoc(guideDocRef, Object.assign({}, payload, {
-              updatedAt: new Date().toISOString()
+            const safePayload = Object.assign({}, payload);
+            delete safePayload.pin;
+            await setDoc(guideDocRef, Object.assign({}, safePayload, {
+              updatedAt: new Date().toISOString(),
+              updatedBy: auth.currentUser.email || auth.currentUser.uid
             }));
+            if (pushMeta && typeof window.__sendProtectedPushWebhook === "function") {
+              window.__sendProtectedPushWebhook(pushMeta);
+            }
+            return true;
           } catch (err) {
             console.warn("Firestore write error:", err);
+            alert("Ошибка записи в Firestore: проверьте правила безопасности (Rules) и e-mail администратора.");
+            return false;
           }
         };
       } catch (e) {
