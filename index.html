@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#FAF8F3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Наша Верея" />
+  <link rel="manifest" href="./manifest.json" />
   <title>Наша Верея — городской путеводитель</title>
   <style>
     :root {
@@ -443,9 +448,7 @@
       white-space: nowrap;
     }
 
-    .map-select-row {
-      margin-bottom: 10px;
-    }
+    .map-select-row { margin-bottom: 10px; }
     .map-select {
       width: 100%;
       padding: 10px 12px;
@@ -821,7 +824,7 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = 'nasha_vereya_state_v9';
+      var STORAGE_KEY = 'nasha_vereya_state_v10';
       var ADMIN_SESSION_KEY = 'nasha_vereya_admin_session_v1';
       var VOTER_ID_KEY = 'nasha_vereya_voter_id_v1';
       var FAV_KEY = 'nasha_vereya_favorites_v1';
@@ -829,6 +832,15 @@
       var NOTIF_PREF_KEY = 'nasha_vereya_notif_enabled_v1';
       var NOTIF_SEEN_KEY = 'nasha_vereya_notif_seen_v1';
       var NOTIF_FEED_KEY = 'nasha_vereya_notif_feed_v1';
+
+      // Регистрация Service Worker для фоновых push-уведомлений и PWA
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function (err) {
+            console.warn('SW registration skipped:', err);
+          });
+        });
+      }
 
       var ICONS = {
         sights: '<svg viewBox="0 0 36 36"><rect x="6" y="16" width="24" height="14" rx="2" fill="#E6B34B"/><polygon points="18,6 10,16 26,16" fill="#B85143"/><rect x="11" y="8" width="5" height="8" fill="#4B7C4B"/><path d="M15 30v-6a3 3 0 0 1 6 0v6z" fill="#fff"/></svg>',
@@ -1051,7 +1063,7 @@
         }
       }
 
-      // Уведомления
+      // Состояние уведомлений и фоновой подписки
       var notifEnabled = true;
       try {
         var np = localStorage.getItem(NOTIF_PREF_KEY);
@@ -1071,12 +1083,69 @@
       } catch (e) {}
 
       var knownEntitySignatures = {};
+      var oneSignalLoaded = false;
 
       function saveNotifMeta() {
         try {
           localStorage.setItem(NOTIF_PREF_KEY, notifEnabled ? '1' : '0');
           localStorage.setItem(NOTIF_SEEN_KEY, JSON.stringify(seenNotifIds.slice(0, 200)));
           localStorage.setItem(NOTIF_FEED_KEY, JSON.stringify(notifFeed.slice(0, 60)));
+        } catch (e) {}
+      }
+
+      function initOneSignalIfConfigured() {
+        var appId = String((state && state.oneSignalAppId) || '').trim();
+        if (!appId || oneSignalLoaded) return;
+        oneSignalLoaded = true;
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        window.OneSignalDeferred.push(async function (OneSignal) {
+          try {
+            await OneSignal.init({
+              appId: appId,
+              serviceWorkerPath: './sw.js',
+              allowLocalhostAsSecureOrigin: true
+            });
+            if (notifEnabled) {
+              await OneSignal.User.PushSubscription.optIn();
+            } else {
+              await OneSignal.User.PushSubscription.optOut();
+            }
+          } catch (e) {
+            console.warn('OneSignal init error:', e);
+          }
+        });
+        var s = document.createElement('script');
+        s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+
+      function syncExternalPushSubscription(enable) {
+        if (window.OneSignalDeferred) {
+          window.OneSignalDeferred.push(async function (OneSignal) {
+            try {
+              if (enable) await OneSignal.User.PushSubscription.optIn();
+              else await OneSignal.User.PushSubscription.optOut();
+            } catch (e) {}
+          });
+        }
+      }
+
+      function triggerRemotePushWebhook(title, body, routeHash) {
+        var hookUrl = normalizeExternalUrl(state.pushWebhookUrl);
+        if (!hookUrl) return;
+        try {
+          fetch(hookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              app: 'nasha_vereya',
+              oneSignalAppId: state.oneSignalAppId || '',
+              title: title,
+              body: body,
+              url: window.location.origin + window.location.pathname + (routeHash || '')
+            })
+          }).catch(function () {});
         } catch (e) {}
       }
 
@@ -1103,7 +1172,7 @@
         }
       }
 
-      function recordNewEntity(kind, id, title, subtitle, payload) {
+      function recordNewEntity(kind, id, title, subtitle) {
         var sig = kind + ':' + String(id);
         if (knownEntitySignatures[sig]) return;
         knownEntitySignatures[sig] = true;
@@ -1124,7 +1193,16 @@
 
           if (notifEnabled && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
             try {
-              new Notification('Наша Верея — ' + title, { body: subtitle || 'Новое обновление в путеводителе' });
+              if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+                navigator.serviceWorker.ready.then(function (reg) {
+                  reg.showNotification('Наша Верея — ' + title, {
+                    body: subtitle || 'Новое обновление в путеводителе',
+                    icon: './icon-192.png'
+                  });
+                });
+              } else {
+                new Notification('Наша Верея — ' + title, { body: subtitle || 'Новое обновление в путеводителе' });
+              }
             } catch (e) {}
           }
         }
@@ -1146,7 +1224,6 @@
           all.push({ kind: 'note', id: mn.id, title: (mn.kind === 'notice' ? 'Объявление на карте: ' : 'Новый ориентир: ') + mn.title, sub: mn.text || 'На карте города' });
         });
 
-        // При первом запуске фиксируем текущие сущности без спама как «новые», а при обновлении облака — добавляем появившиеся
         if (isInitialLoad && notifFeed.length === 0) {
           all.forEach(function (a) {
             knownEntitySignatures[a.kind + ':' + String(a.id)] = true;
@@ -1173,7 +1250,6 @@
         updateNotifBadgeUI();
       }
 
-      // Статус «Открыто сейчас»
       function getOpenStatus(hoursText) {
         var raw = String(hoursText || '').trim();
         if (!raw) return { state: 'unknown', label: 'График не указан' };
@@ -1365,6 +1441,8 @@
         vkUrl: 'https://vk.com/nashavereja',
         tgUrl: 'https://t.me/nashavereja',
         supportUrl: '',
+        oneSignalAppId: '',
+        pushWebhookUrl: '',
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
         items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
         gallery: JSON.parse(JSON.stringify(DEFAULT_GALLERY)),
@@ -1378,7 +1456,7 @@
       var currentCatId = null;
       var focusedItemId = null;
       var mapCategoryFilter = 'all';
-      var favTab = 'places'; // 'places' | 'want'
+      var favTab = 'places';
       var calendarMonthDate = new Date();
       var selectedEventDateIso = todayIso;
       var isAdmin = false;
@@ -1417,6 +1495,9 @@
         if (parsed.vkUrl) state.vkUrl = parsed.vkUrl;
         if (parsed.tgUrl) state.tgUrl = parsed.tgUrl;
         if (typeof parsed.supportUrl === 'string') state.supportUrl = parsed.supportUrl;
+        if (typeof parsed.oneSignalAppId === 'string') state.oneSignalAppId = parsed.oneSignalAppId;
+        if (typeof parsed.pushWebhookUrl === 'string') state.pushWebhookUrl = parsed.pushWebhookUrl;
+        initOneSignalIfConfigured();
       }
 
       try {
@@ -1529,7 +1610,6 @@
       });
       document.getElementById('drawerAddPhoneBtn').addEventListener('click', openPhoneEditor);
 
-      // Скрытый вход в админку
       var tapCount = 0; var tapTimer = null;
       function handleSecretTap() {
         tapCount++;
@@ -1710,7 +1790,6 @@
         if (editEvBtn) editEvBtn.addEventListener('click', function () { openEventEditor(ev.id); });
       }
 
-      // Модальное окно просмотра маршрута с картой только точек маршрута, нумерацией и пунктиром
       function openRouteMapModal(routeId) {
         var r = state.routes.filter(function (x) { return String(x.id) === String(routeId); })[0];
         if (!r) return;
@@ -2200,6 +2279,10 @@
         }
 
         if (currentRoute === 'notifications') {
+          var permLabel = (typeof Notification !== 'undefined')
+            ? (Notification.permission === 'granted' ? 'разрешены в системе' : (Notification.permission === 'denied' ? 'заблокированы в настройках браузера' : 'не запрошены'))
+            : 'не поддерживаются браузером';
+
           var feedHtml = notifFeed.length
             ? notifFeed.map(function (nf) {
                 return '<div class="notif-card" style="padding:12px;">' +
@@ -2216,12 +2299,12 @@
             '<div class="hero" style="padding:14px 16px;">' +
               '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
                 '<div>' +
-                  '<div style="font-weight:700;font-size:15px;">Уведомления о новых событиях, местах, ориентирах и маршрутах</div>' +
-                  '<div style="font-size:12.5px;color:var(--muted);">Статус: ' + (notifEnabled ? 'включены' : 'отключены') + '</div>' +
+                  '<div style="font-weight:700;font-size:15px;">Фоновые push-уведомления о новинках Вереи</div>' +
+                  '<div style="font-size:12.5px;color:var(--muted);">В приложении: <b>' + (notifEnabled ? 'включены' : 'отключены') + '</b> • Системные push: ' + permLabel + '</div>' +
                 '</div>' +
                 '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
                   '<button type="button" class="btn ' + (notifEnabled ? 'btn-danger' : 'btn-green') + ' btn-sm" id="toggleNotifEnabledBtn">' + (notifEnabled ? 'Отключить уведомления' : 'Включить уведомления') + '</button>' +
-                  '<button type="button" class="btn btn-outline btn-sm" id="requestBrowserNotifBtn">Разрешить push в браузере</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" id="requestBrowserNotifBtn">Разрешить push в фоне</button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -2230,18 +2313,41 @@
           document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null, null); });
           document.getElementById('toggleNotifEnabledBtn').addEventListener('click', function () {
             notifEnabled = !notifEnabled;
-            if (notifEnabled) markAllNotificationsSeen();
+            if (notifEnabled) {
+              markAllNotificationsSeen();
+              syncExternalPushSubscription(true);
+              if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+                Notification.requestPermission().then(function () { renderCurrentView(); });
+              }
+            } else {
+              syncExternalPushSubscription(false);
+            }
             saveNotifMeta();
             updateNotifBadgeUI();
             renderCurrentView();
           });
           document.getElementById('requestBrowserNotifBtn').addEventListener('click', function () {
             if (typeof Notification === 'undefined') {
-              alert('Браузер не поддерживает системные уведомления.');
+              alert('Браузер не поддерживает системные push-уведомления.');
               return;
             }
             Notification.requestPermission().then(function (perm) {
-              alert(perm === 'granted' ? 'Системные уведомления разрешены!' : 'Статус разрешения: ' + perm);
+              if (perm === 'granted') {
+                notifEnabled = true;
+                syncExternalPushSubscription(true);
+                saveNotifMeta();
+                if (navigator.serviceWorker) {
+                  navigator.serviceWorker.ready.then(function (reg) {
+                    reg.showNotification('Наша Верея', {
+                      body: 'Фоновые уведомления о новых событиях, местах и маршрутах включены!',
+                      icon: './icon-192.png'
+                    });
+                  });
+                }
+              } else {
+                alert('Статус разрешения: ' + perm + '. Проверьте настройки уведомлений сайта в браузере.');
+              }
+              renderCurrentView();
             });
           });
           return;
@@ -2555,6 +2661,7 @@
             }
           } else {
             state.items.unshift(obj);
+            triggerRemotePushWebhook('Новый объект: ' + obj.title, obj.address || 'Добавлен в путеводитель «Наша Верея»');
           }
           persistState(true);
           closeModal();
@@ -2633,13 +2740,15 @@
             if (val) steps.push({ itemId: val, note: note });
           }
           if (steps.length < 2) { alert('Выберите минимум 2 точки маршрута'); return; }
-          state.routes.unshift({
+          var newRt = {
             id: 'rt_' + Date.now(),
             title: title,
             duration: document.getElementById('rtDur').value.trim() || 'Прогулка по Верее',
             desc: document.getElementById('rtDesc').value.trim(),
             steps: steps
-          });
+          };
+          state.routes.unshift(newRt);
+          triggerRemotePushWebhook('Новый маршрут: ' + newRt.title, newRt.duration);
           persistState(true);
           closeModal();
           renderCurrentView();
@@ -2687,6 +2796,7 @@
             }
           } else {
             state.events.unshift(obj);
+            triggerRemotePushWebhook('Новое событие: ' + obj.title, obj.date + (obj.place ? ' • ' + obj.place : ''));
           }
           selectedEventDateIso = evDate;
           persistState(true);
@@ -2738,14 +2848,16 @@
         document.getElementById('mnSave').addEventListener('click', function () {
           var title = document.getElementById('mnTitle').value.trim();
           if (!title) { alert('Введите заголовок'); return; }
-          state.mapNotes.unshift({
+          var newNote = {
             id: 'mn_' + Date.now(),
             kind: document.getElementById('mnKind').value,
             title: title,
             text: document.getElementById('mnText').value.trim(),
             lat: parseFloat(document.getElementById('mnLat').value) || 55.3435,
             lng: parseFloat(document.getElementById('mnLng').value) || 36.1845
-          });
+          };
+          state.mapNotes.unshift(newNote);
+          triggerRemotePushWebhook((newNote.kind === 'notice' ? 'Объявление на карте: ' : 'Новый ориентир: ') + newNote.title, newNote.text || 'На карте Вереи');
           persistState(true);
           closeModal();
           renderCurrentView();
@@ -2789,7 +2901,7 @@
       }
 
       function exportJsonBackup() {
-        var jsonStr = JSON.stringify({ app: 'nasha_vereya', version: 3, exportedAt: new Date().toISOString(), data: state }, null, 2);
+        var jsonStr = JSON.stringify({ app: 'nasha_vereya', version: 4, exportedAt: new Date().toISOString(), data: state }, null, 2);
         var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
@@ -2845,6 +2957,12 @@
             '<button type="button" class="btn btn-outline btn-sm" id="admCloseBtn">✕</button>' +
           '</div>' +
           '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
+            '<div style="font-weight:700;margin-bottom:6px;">Фоновые Push-уведомления (OneSignal Free)</div>' +
+            '<div class="form-group"><label>OneSignal App ID (бесплатный тариф)</label><input type="text" id="admOneSignalId" class="form-control" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" value="' + String(state.oneSignalAppId || '').replace(/"/g, '&quot;') + '" /></div>' +
+            '<div class="form-group" style="margin-bottom:8px;"><label>Webhook URL для автоотправки пушей (необязательно)</label><input type="url" id="admPushWebhook" class="form-control" placeholder="https://your-worker.workers.dev" value="' + String(state.pushWebhookUrl || '').replace(/"/g, '&quot;') + '" /></div>' +
+            '<button type="button" class="btn btn-green btn-sm" id="savePushCfgBtn">Сохранить Push-настройки</button>' +
+          '</div>' +
+          '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
             '<div style="font-weight:700;margin-bottom:6px;">Резервная копия справочника (JSON)</div>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
               '<button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">⬇ Экспорт JSON</button>' +
@@ -2888,6 +3006,14 @@
         );
 
         document.getElementById('admCloseBtn').addEventListener('click', closeModal);
+        document.getElementById('savePushCfgBtn').addEventListener('click', function () {
+          state.oneSignalAppId = document.getElementById('admOneSignalId').value.trim();
+          state.pushWebhookUrl = document.getElementById('admPushWebhook').value.trim();
+          initOneSignalIfConfigured();
+          persistState(true);
+          alert('Push-настройки сохранены!');
+        });
+
         document.getElementById('saveLinksBtn').addEventListener('click', function () {
           state.tgUrl = document.getElementById('admTgUrl').value.trim() || 'https://t.me/nashavereja';
           state.vkUrl = document.getElementById('admVkUrl').value.trim() || 'https://vk.com/nashavereja';
@@ -2977,6 +3103,7 @@
         document.getElementById('syncCloudNowBtn').addEventListener('click', function () { persistState(true); alert('Данные сохранены!'); });
       }
 
+      initOneSignalIfConfigured();
       syncSocialHrefs();
       renderDrawerCategories();
       renderDrawerPhones();
