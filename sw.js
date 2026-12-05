@@ -1,5 +1,5 @@
 /* Service Worker для «Наша Верея» — фоновые push-уведомления и офлайн-кэш оболочки */
-const CACHE_NAME = "nasha-vereya-shell-v1";
+const CACHE_NAME = "nasha-vereya-shell-v2";
 const SHELL_FILES = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", function (event) {
