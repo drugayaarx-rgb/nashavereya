@@ -366,7 +366,6 @@
       text-align: left;
     }
 
-    /* Календарь афиши */
     .cal-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -696,6 +695,10 @@
       object-fit: cover;
     }
 
+    .privacy-doc h4 { margin: 14px 0 6px; font-size: 15px; color: #25682B; }
+    .privacy-doc p, .privacy-doc li { font-size: 13.5px; line-height: 1.5; color: #2b302d; }
+    .privacy-doc ul { padding-left: 18px; margin: 4px 0 10px; }
+
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
 
@@ -707,6 +710,14 @@
       font-size: 12.5px;
       color: var(--muted);
       user-select: none;
+    }
+    .footer-secret-tap { cursor: pointer; }
+    .footer-privacy-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--green);
+      font-weight: 600;
+      text-decoration: underline;
       cursor: pointer;
     }
   </style>
@@ -763,8 +774,13 @@
 
   <main class="container" id="appMain"></main>
 
-  <footer class="footer" id="secretFooterTrigger">
-    © 2026 «Наша Верея» — путеводитель по городу Верея, Московская область
+  <footer class="footer">
+    <div class="footer-secret-tap" id="secretFooterTrigger">
+      © 2026 «Наша Верея» — путеводитель по городу Верея, Московская область
+    </div>
+    <div>
+      <span class="footer-privacy-link" id="footerPrivacyBtn">Политика конфиденциальности</span>
+    </div>
   </footer>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -781,6 +797,7 @@
       <div class="nav-item" data-nav="favorites">❤️ Мои места и «Хочу посетить»</div>
       <div class="nav-item" data-nav="notifications">🔔 Уведомления о новинках</div>
       <div class="nav-item" data-nav="gallery">🖼️ Фотогалерея</div>
+      <div class="nav-item" id="drawerPrivacyItem">🔒 Политика конфиденциальности</div>
       <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;" />
       <div id="drawerCategoriesList"></div>
       <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
@@ -833,7 +850,6 @@
       var NOTIF_SEEN_KEY = 'nasha_vereya_notif_seen_v1';
       var NOTIF_FEED_KEY = 'nasha_vereya_notif_feed_v1';
 
-      // Регистрация Service Worker для фоновых push-уведомлений и PWA
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('./sw.js').catch(function (err) {
@@ -841,6 +857,57 @@
           });
         });
       }
+
+      function openPrivacyModal() {
+        openModal(
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
+            '<h3 style="margin:0;font-size:19px;">🔒 Политика конфиденциальности</h3>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="closePrivacyModalBtn">✕</button>' +
+          '</div>' +
+          '<div class="privacy-doc">' +
+            '<p style="color:var(--muted);font-size:12.5px;margin-top:0;">Приложение и веб-справочник «Наша Верея» • Редакция от 05.12.2026</p>' +
+            '<h4>1. Общие положения</h4>' +
+            '<p>Настоящая Политика конфиденциальности определяет порядок обработки и защиты информации о пользователях мобильного приложения и веб-справочника «Наша Верея» (далее — «Приложение»).</p>' +
+            '<p>Администратором Приложения является <b>Соколов Денис Вячеславович</b>. Контактный адрес электронной почты для обращений пользователей: <b>molvereya@yandex.ru</b>.</p>' +
+            '<p>Используя Приложение, пользователь выражает согласие с условиями настоящей Политики. В случае несогласия пользователь должен прекратить использование Приложения.</p>' +
+            '<h4>2. Какие данные обрабатываются</h4>' +
+            '<p>Приложение носит информационно-справочный характер и не требует обязательной регистрации, ввода паспортных данных, номера телефона или платёжных реквизитов. Могут обрабатываться только следующие технические данные:</p>' +
+            '<ul>' +
+              '<li>технические идентификаторы устройства и подписки (push-токен OneSignal и Google Firebase Cloud Messaging) — исключительно при согласии пользователя на получение push-уведомлений;</li>' +
+              '<li>локальные настройки интерфейса, избранные места, оценки объектов и кэш страниц в памяти устройства пользователя (localStorage / Cache Storage);</li>' +
+              '<li>сведения, которые пользователь добровольно указывает при отправке обращений на контактный email Администратора.</li>' +
+            '</ul>' +
+            '<h4>3. Цели обработки данных</h4>' +
+            '<ul>' +
+              '<li>обеспечение работы справочника, маршрутов, карты, афиши и офлайн-доступа;</li>' +
+              '<li>доставка информационных push-уведомлений о новых местах, событиях и маршрутах города Верея (при наличии согласия пользователя);</li>' +
+              '<li>рассмотрение обращений пользователей и поддержание стабильной работы Приложения.</li>' +
+            '</ul>' +
+            '<h4>4. Сторонние инфраструктурные сервисы</h4>' +
+            '<p>Администратор не продаёт и не передаёт данные пользователей третьим лицам в рекламных или коммерческих целях. Для работы Приложения используются:</p>' +
+            '<ul>' +
+              '<li><b>GitHub Pages</b> — размещение веб-файлов Приложения;</li>' +
+              '<li><b>OneSignal и Google Firebase (Cloud Messaging / Cloud Firestore)</b> — техническая доставка push-уведомлений и синхронизация справочных данных Приложения.</li>' +
+            '</ul>' +
+            '<h4>5. Управление уведомлениями и удаление данных</h4>' +
+            '<p>Пользователь вправе в любой момент отключить push-уведомления через кнопку «Отключить уведомления» в разделе «Уведомления о новинках» внутри Приложения либо в системных настройках Android («Настройки» → «Приложения» → «Наша Верея» → «Уведомления»).</p>' +
+            '<p>Очистить локально сохранённые данные можно через очистку кэша и данных Приложения в настройках устройства. По вопросам, связанным с обработкой или удалением данных, можно написать на <b>molvereya@yandex.ru</b> (срок рассмотрения обращения — до 10 рабочих дней).</p>' +
+            '<h4>6. Изменение Политики</h4>' +
+            '<p>Администратор вправе обновлять настоящую Политику при изменении функциональности Приложения или требований законодательства Российской Федерации. Актуальная редакция всегда доступна внутри Приложения.</p>' +
+          '</div>' +
+          '<div style="display:flex;justify-content:flex-end;margin-top:14px;">' +
+            '<button type="button" class="btn btn-green btn-sm" id="closePrivacyModalBtn2">Закрыть</button>' +
+          '</div>'
+        );
+        document.getElementById('closePrivacyModalBtn').addEventListener('click', closeModal);
+        document.getElementById('closePrivacyModalBtn2').addEventListener('click', closeModal);
+      }
+
+      document.getElementById('footerPrivacyBtn').addEventListener('click', openPrivacyModal);
+      document.getElementById('drawerPrivacyItem').addEventListener('click', function () {
+        closeDrawer();
+        openPrivacyModal();
+      });
 
       var ICONS = {
         sights: '<svg viewBox="0 0 36 36"><rect x="6" y="16" width="24" height="14" rx="2" fill="#E6B34B"/><polygon points="18,6 10,16 26,16" fill="#B85143"/><rect x="11" y="8" width="5" height="8" fill="#4B7C4B"/><path d="M15 30v-6a3 3 0 0 1 6 0v6z" fill="#fff"/></svg>',
@@ -1063,7 +1130,6 @@
         }
       }
 
-      // Состояние уведомлений и фоновой подписки
       var notifEnabled = true;
       try {
         var np = localStorage.getItem(NOTIF_PREF_KEY);
