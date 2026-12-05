@@ -2777,7 +2777,7 @@
             var kindLabel = mn.kind === 'notice' ? '📢 Объявление' : '📌 Ориентир';
             var rawNotePhoto = normalizePhotoUrl(mn.photo);
             var noteThumbHtml = rawNotePhoto
-              ? '<img src="' + escapeHtml(rawNotePhoto) + '" referrerpolicy="no-referrer" alt="" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px;display:block;" onerror="this.style.display='none'" />'
+              ? '<img src="' + escapeHtml(rawNotePhoto) + '" referrerpolicy="no-referrer" alt="" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px;display:block;" onerror="this.style.display=\'none\'" />'
               : '';
             return '<div class="note-card" style="margin-bottom:8px;padding:10px 12px;">' +
               '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
@@ -2914,7 +2914,7 @@
                 var kindLabel = mn.kind === 'notice' ? '📢 Объявление' : '📌 Ориентир';
                 var rawMnPhoto = normalizePhotoUrl(mn.photo);
                 var mnPhotoHtml = rawMnPhoto
-                  ? '<img src="' + escapeHtml(rawMnPhoto) + '" referrerpolicy="no-referrer" alt="" style="width:100%;max-height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;" onerror="this.style.display='none'" />'
+                  ? '<img src="' + escapeHtml(rawMnPhoto) + '" referrerpolicy="no-referrer" alt="" style="width:100%;max-height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block;" onerror="this.style.display=\'none\'" />'
                   : '';
                 var noteBalloon =
                   '<div style="font-family:Arial,sans-serif;max-width:250px;">' +
