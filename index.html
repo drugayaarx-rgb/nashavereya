@@ -37,7 +37,7 @@
       padding: 10px 14px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .menu-btn {
       width: 40px;
@@ -50,7 +50,27 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      position: relative;
     }
+    .notif-badge-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--terra);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .notif-badge-dot.has-items { display: inline-flex; }
+
     .brand-trigger {
       display: flex;
       align-items: center;
@@ -61,8 +81,8 @@
       min-width: 0;
     }
     .brand-logo-box {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       background: #fff;
       border: 1px solid var(--border);
@@ -73,8 +93,8 @@
       align-items: center;
       justify-content: center;
     }
-    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: 0.3px; line-height: 1.1; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; line-height: 1.1; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .search-bar {
       padding: 10px 14px;
@@ -157,6 +177,7 @@
     }
     .btn-terra { background: var(--terra); color: #fff; }
     .btn-green { background: var(--green); color: #fff; }
+    .btn-ochre { background: var(--ochre); color: #1F2421; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: #FCEAEA; color: #B42318; border: 1px solid #F5C2C2; }
     .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 9px; }
@@ -243,11 +264,12 @@
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 4px 8px;
-      font-size: 16px;
-      line-height: 1;
+      font-size: 14px;
+      line-height: 1.1;
       cursor: pointer;
       flex-shrink: 0;
       color: var(--muted);
+      font-weight: 600;
     }
     .fav-btn.active {
       color: #D93829;
@@ -300,14 +322,12 @@
       line-height: 1;
       cursor: pointer;
       color: #C9BFA8;
-      transition: transform 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
     .star-btn.active {
       color: #E5A923;
       border-color: #E5A923;
       background: #FFFDF7;
     }
-    .star-btn:active { transform: scale(1.15); }
     .rating-summary {
       font-size: 12.5px;
       color: var(--muted);
@@ -315,7 +335,7 @@
     }
     .rating-summary b { color: var(--text); }
 
-    .route-card, .event-card, .note-card {
+    .route-card, .event-card, .note-card, .notif-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -341,14 +361,59 @@
       text-align: left;
     }
 
-    .phones-compact-grid {
-      display: grid;
-      grid-template-columns: repeat(1, 1fr);
+    /* Календарь афиши */
+    .cal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      margin-bottom: 10px;
     }
-    @media (min-width: 600px) {
-      .phones-compact-grid { grid-template-columns: repeat(2, 1fr); }
+    .cal-month-title { font-size: 16px; font-weight: 800; text-transform: capitalize; }
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
     }
+    .cal-wd { font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 4px 0; }
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      max-height: 44px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: #FAF8F3;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0;
+    }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.today { border-color: var(--green); font-weight: 800; }
+    .cal-day.selected { background: var(--terra); color: #fff; border-color: var(--terra); }
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-top: 2px;
+    }
+    .cal-day.selected .cal-dot { background: #fff; }
+
     .phone-tile {
       background: var(--card);
       border: 1px solid var(--border);
@@ -359,6 +424,7 @@
       justify-content: space-between;
       gap: 10px;
       box-shadow: var(--shadow);
+      margin-bottom: 8px;
     }
     .phone-tile-title { font-size: 13.5px; font-weight: 700; }
     .phone-tile-sub { font-size: 12px; color: var(--muted); }
@@ -366,41 +432,29 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 9px;
       background: #E9F6EA;
       color: #25682B;
       border: 1px solid #BFE3C2;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       text-decoration: none;
       white-space: nowrap;
     }
 
-    .map-filter-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
+    .map-select-row {
       margin-bottom: 10px;
-      -webkit-overflow-scrolling: touch;
     }
-    .map-chip {
-      padding: 7px 12px;
-      border-radius: 999px;
+    .map-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: #fff;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--text);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .map-chip.active {
-      background: var(--terra);
-      color: #fff;
-      border-color: var(--terra);
     }
 
     .icon-picker-grid {
@@ -452,8 +506,8 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 285px;
-      max-width: 84vw;
+      width: 290px;
+      max-width: 85vw;
       background: #FAF8F3;
       border-right: 1px solid var(--border);
       z-index: 210;
@@ -556,12 +610,21 @@
 
     #ymapContainer {
       width: 100%;
-      height: 58vh;
-      min-height: 340px;
+      height: 56vh;
+      min-height: 320px;
       border-radius: 16px;
       border: 1px solid var(--border);
       overflow: hidden;
       background: #EDE7DA;
+    }
+    #routeModalMapContainer {
+      width: 100%;
+      height: 320px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #EDE7DA;
+      margin-bottom: 12px;
     }
 
     .gallery-grid {
@@ -595,7 +658,7 @@
       background: #fff;
       border-radius: 18px;
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 18px;
@@ -654,11 +717,12 @@
         <line x1="3" y1="12" x2="21" y2="12"></line>
         <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
+      <span class="notif-badge-dot" id="headerNotifBadge">0</span>
     </button>
 
     <div class="brand-trigger" id="secretLogoTrigger" title="Наша Верея">
       <div class="brand-logo-box" id="headerLogoSlot">
-        <svg viewBox="0 0 100 100" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 100 100" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
           <rect width="100" height="100" rx="18" fill="#FFFFFF"/>
           <path d="M16 48 C16 32 24 22 30 18 L30 48 Z" fill="#4B7C4B"/>
           <rect x="33" y="18" width="12" height="30" fill="#4B7C4B"/>
@@ -679,13 +743,14 @@
           <text x="58" y="86" font-family="Arial, sans-serif" font-weight="900" font-size="11" fill="#1F2421">ВЕРЕЯ</text>
         </svg>
       </div>
-      <div>
+      <div style="min-width:0;">
         <div class="brand-title">НАША ВЕРЕЯ</div>
         <div class="brand-sub" id="cloudStatusText">городской путеводитель</div>
       </div>
     </div>
 
-    <button type="button" class="btn btn-outline btn-sm" id="topHomeBtn" style="display:none;">🏠 Главная</button>
+    <button type="button" class="btn btn-outline btn-sm" id="topNotifBtn" aria-label="Уведомления" style="position:relative;">🔔<span id="topNotifCountSpan"></span></button>
+    <button type="button" class="btn btn-outline btn-sm" id="topHomeBtn" style="display:none;">🏠</button>
     <button type="button" class="btn btn-green btn-sm admin-only" id="openAdminPanelBtn">Админка</button>
   </header>
 
@@ -710,8 +775,8 @@
       <div class="nav-item" data-nav="map">📍 Интерактивная карта города</div>
       <div class="nav-item" data-nav="routes">🥾 Прогулочные маршруты</div>
       <div class="nav-item" data-nav="events">📅 Афиша и события</div>
-      <div class="nav-item" data-nav="favorites">❤️ Мои места (избранное)</div>
-      <div class="nav-item" data-nav="phones">📞 Полезные телефоны</div>
+      <div class="nav-item" data-nav="favorites">❤️ Мои места и «Хочу посетить»</div>
+      <div class="nav-item" data-nav="notifications">🔔 Уведомления о новинках</div>
       <div class="nav-item" data-nav="gallery">🖼️ Фотогалерея</div>
       <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;" />
       <div id="drawerCategoriesList"></div>
@@ -721,6 +786,14 @@
       <a href="tg://resolve?domain=nashavereja" class="tg-btn" id="drawerTgLink">Telegram «Наша Верея»</a>
       <a href="https://vk.com/nashavereja" target="_blank" rel="external noopener noreferrer" class="vk-btn" id="drawerVkLink">ВКонтакте «Наша Верея»</a>
       <a href="#support" target="_blank" rel="external noopener noreferrer" class="support-btn" id="drawerSupportBtn">💚 Поддержать проект</a>
+
+      <div style="margin-top:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:0 0 6px 2px;">
+          <span style="font-size:12px;font-weight:700;color:var(--muted);">📞 Полезные и экстренные телефоны</span>
+          <button type="button" class="btn btn-outline btn-xs admin-only" id="drawerAddPhoneBtn">+ №</button>
+        </div>
+        <div id="drawerPhonesBox"></div>
+      </div>
 
       <div class="sidebar-promo-box">
         <p>Для размещения вашей информации напишите администратору приложения</p>
@@ -748,10 +821,14 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = 'nasha_vereya_state_v8';
+      var STORAGE_KEY = 'nasha_vereya_state_v9';
       var ADMIN_SESSION_KEY = 'nasha_vereya_admin_session_v1';
       var VOTER_ID_KEY = 'nasha_vereya_voter_id_v1';
       var FAV_KEY = 'nasha_vereya_favorites_v1';
+      var WANT_VISIT_KEY = 'nasha_vereya_want_visit_v1';
+      var NOTIF_PREF_KEY = 'nasha_vereya_notif_enabled_v1';
+      var NOTIF_SEEN_KEY = 'nasha_vereya_notif_seen_v1';
+      var NOTIF_FEED_KEY = 'nasha_vereya_notif_feed_v1';
 
       var ICONS = {
         sights: '<svg viewBox="0 0 36 36"><rect x="6" y="16" width="24" height="14" rx="2" fill="#E6B34B"/><polygon points="18,6 10,16 26,16" fill="#B85143"/><rect x="11" y="8" width="5" height="8" fill="#4B7C4B"/><path d="M15 30v-6a3 3 0 0 1 6 0v6z" fill="#fff"/></svg>',
@@ -813,17 +890,17 @@
       ];
 
       var DEFAULT_ITEMS = [
-        { id: '1', catId: 'sights', title: 'Верейский кремль и земляные валы', address: 'г. Верея, Советская площадь', phone: '', hours: 'Круглосуточно', desc: 'Древнее городище XIV века на высоком берегу реки Протвы с панорамным видом на город.', lat: 55.3442, lng: 36.1835 },
-        { id: '2', catId: 'sights', title: 'Собор Рождества Христова', address: 'г. Верея, Советская пл., д. 1', phone: '+7 (496) 346-71-42', hours: '08:00 – 19:00', desc: 'Главный исторический храм Вереи внутри кремлёвских валов, построенный в XVI–XVIII веках.', lat: 55.3446, lng: 36.1829 },
-        { id: '3', catId: 'sights', title: 'Торговые ряды в Верее', address: 'г. Верея, Советская площадь', phone: '', hours: '09:00 – 20:00', desc: 'Памятник архитектуры классицизма начала XIX века в самом центре города.', lat: 55.3431, lng: 36.1852 },
-        { id: '4', catId: 'nature', title: 'Набережная и пляж реки Протвы', address: 'г. Верея, ул. Набережная', phone: '', hours: 'Круглосуточно', desc: 'Живописная излучина реки Протвы у подножия кремлёвского холма, место прогулок и отдыха.', lat: 55.3455, lng: 36.1812 },
-        { id: '5', catId: 'museum', title: 'Верейский историко-краеведческий музей', address: 'г. Верея, Советская пл., д. 18', phone: '+7 (496) 346-72-35', hours: 'Вт–Вс 10:00 – 17:00', desc: 'Экспозиции об истории Вереи, купеческом быте и событиях 1812 и 1941 годов.', lat: 55.3435, lng: 36.1848 },
-        { id: '6', catId: 'culture', title: 'Городской Дом культуры «Верея»', address: 'г. Верея, ул. Спартаковская, д. 2', phone: '+7 (496) 346-73-11', hours: '09:00 – 21:00', desc: 'Концерты, праздничные мероприятия, творческие студии и кружки для детей и взрослых.', lat: 55.3422, lng: 36.1865 },
-        { id: '7', catId: 'transport', title: 'Автостанция Верея', address: 'г. Верея, ул. Ленинская, д. 1А', phone: '+7 (496) 346-71-18', hours: '05:30 – 22:00', desc: 'Автобусные рейсы до Наро-Фоминска, Можайска, Дорохово и Москвы.', lat: 55.3414, lng: 36.1881 },
-        { id: '8', catId: 'admin', title: 'Территориальное управление Верея', address: 'г. Верея, Советская пл., д. 2', phone: '+7 (496) 346-71-40', hours: 'Пн–Пт 09:00 – 18:00', desc: 'Администрация территориального управления Верея Наро-Фоминского городского округа.', lat: 55.3430, lng: 36.1841 },
-        { id: '9', catId: 'medicine', title: 'Верейская больница и поликлиника', address: 'г. Верея, ул. Больничная, д. 12', phone: '+7 (496) 346-72-03', hours: 'Пн–Пт 08:00 – 20:00, скорая 24/7', desc: 'Взрослая и детская поликлиники, терапевтическое и диагностическое отделения.', lat: 55.3398, lng: 36.1912 },
-        { id: '10', catId: 'budget', title: 'МОУ Верейская СОШ № 1', address: 'г. Верея, ул. Школьная, д. 11', phone: '+7 (496) 346-71-85', hours: 'Пн–Сб 08:00 – 18:00', desc: 'Средняя общеобразовательная школа города Верея.', lat: 55.3408, lng: 36.1845 },
-        { id: '11', catId: 'mfc', title: 'МФЦ «Мои Документы» Верея', address: 'г. Верея, Советская пл., д. 14', phone: '8 (800) 550-50-30', hours: 'Пн–Сб 08:00 – 20:00', desc: 'Приём и выдача государственных и муниципальных услуг.', lat: 55.3433, lng: 36.1856 }
+        { id: '1', catId: 'sights', title: 'Верейский кремль и земляные валы', address: 'г. Верея, Советская площадь', phone: '', hours: 'Круглосуточно', desc: 'Древнее городище XIV века на высоком берегу реки Протвы с панорамным видом на город.', lat: 55.3442, lng: 36.1835, actionLabel: '', actionUrl: '' },
+        { id: '2', catId: 'sights', title: 'Собор Рождества Христова', address: 'г. Верея, Советская пл., д. 1', phone: '+7 (496) 346-71-42', hours: '08:00 – 19:00', desc: 'Главный исторический храм Вереи внутри кремлёвских валов, построенный в XVI–XVIII веках.', lat: 55.3446, lng: 36.1829, actionLabel: '', actionUrl: '' },
+        { id: '3', catId: 'sights', title: 'Торговые ряды в Верее', address: 'г. Верея, Советская площадь', phone: '', hours: '09:00 – 20:00', desc: 'Памятник архитектуры классицизма начала XIX века в самом центре города.', lat: 55.3431, lng: 36.1852, actionLabel: '', actionUrl: '' },
+        { id: '4', catId: 'nature', title: 'Набережная и пляж реки Протвы', address: 'г. Верея, ул. Набережная', phone: '', hours: 'Круглосуточно', desc: 'Живописная излучина реки Протвы у подножия кремлёвского холма, место прогулок и отдыха.', lat: 55.3455, lng: 36.1812, actionLabel: '', actionUrl: '' },
+        { id: '5', catId: 'museum', title: 'Верейский историко-краеведческий музей', address: 'г. Верея, Советская пл., д. 18', phone: '+7 (496) 346-72-35', hours: 'Вт–Вс 10:00 – 17:00', desc: 'Экспозиции об истории Вереи, купеческом быте и событиях 1812 и 1941 годов.', lat: 55.3435, lng: 36.1848, actionLabel: '', actionUrl: '' },
+        { id: '6', catId: 'culture', title: 'Городской Дом культуры «Верея»', address: 'г. Верея, ул. Спартаковская, д. 2', phone: '+7 (496) 346-73-11', hours: '09:00 – 21:00', desc: 'Концерты, праздничные мероприятия, творческие студии и кружки для детей и взрослых.', lat: 55.3422, lng: 36.1865, actionLabel: '', actionUrl: '' },
+        { id: '7', catId: 'transport', title: 'Автостанция Верея', address: 'г. Верея, ул. Ленинская, д. 1А', phone: '+7 (496) 346-71-18', hours: '05:30 – 22:00', desc: 'Автобусные рейсы до Наро-Фоминска, Можайска, Дорохово и Москвы.', lat: 55.3414, lng: 36.1881, actionLabel: '', actionUrl: '' },
+        { id: '8', catId: 'admin', title: 'Территориальное управление Верея', address: 'г. Верея, Советская пл., д. 2', phone: '+7 (496) 346-71-40', hours: 'Пн–Пт 09:00 – 18:00', desc: 'Администрация территориального управления Верея Наро-Фоминского городского округа.', lat: 55.3430, lng: 36.1841, actionLabel: '', actionUrl: '' },
+        { id: '9', catId: 'medicine', title: 'Верейская больница и поликлиника', address: 'г. Верея, ул. Больничная, д. 12', phone: '+7 (496) 346-72-03', hours: 'Пн–Пт 08:00 – 20:00, скорая 24/7', desc: 'Взрослая и детская поликлиники, терапевтическое и диагностическое отделения.', lat: 55.3398, lng: 36.1912, actionLabel: '', actionUrl: '' },
+        { id: '10', catId: 'budget', title: 'МОУ Верейская СОШ № 1', address: 'г. Верея, ул. Школьная, д. 11', phone: '+7 (496) 346-71-85', hours: 'Пн–Сб 08:00 – 18:00', desc: 'Средняя общеобразовательная школа города Верея.', lat: 55.3408, lng: 36.1845, actionLabel: '', actionUrl: '' },
+        { id: '11', catId: 'mfc', title: 'МФЦ «Мои Документы» Верея', address: 'г. Верея, Советская пл., д. 14', phone: '8 (800) 550-50-30', hours: 'Пн–Сб 08:00 – 20:00', desc: 'Приём и выдача государственных и муниципальных услуг.', lat: 55.3433, lng: 36.1856, actionLabel: '', actionUrl: '' }
       ];
 
       var DEFAULT_GALLERY = [
@@ -858,30 +935,42 @@
         }
       ];
 
+      function getTodayIsoMsk() {
+        var nowUtc = new Date();
+        var msk = new Date(nowUtc.getTime() + (3 * 60 + nowUtc.getTimezoneOffset()) * 60000);
+        return msk.getFullYear() + '-' + String(msk.getMonth() + 1).padStart(2, '0') + '-' + String(msk.getDate()).padStart(2, '0');
+      }
+
+      var todayIso = getTodayIsoMsk();
+
       var DEFAULT_EVENTS = [
         {
           id: 'ev1',
           title: 'Экскурсия «Тайны верейских валов»',
-          date: 'Каждые выходные',
+          date: todayIso,
           time: '12:00',
           place: 'Советская площадь, Верейский кремль',
-          desc: 'Обзорная прогулка по истории древнего городища и архитектурным памятникам центра.'
+          desc: 'Обзорная прогулка по истории древнего городища и архитектурным памятникам центра.',
+          actionLabel: 'Записаться / сайт',
+          actionUrl: ''
         },
         {
           id: 'ev2',
           title: 'Выставка в краеведческом музее',
-          date: 'По графику музея',
+          date: todayIso,
           time: '10:00 – 17:00',
           place: 'Советская пл., д. 18',
-          desc: 'Постоянные и тематические экспозиции о быте и прошлом Вереи.'
+          desc: 'Постоянные и тематические экспозиции о быте и прошлом Вереи.',
+          actionLabel: 'Билеты и афиша',
+          actionUrl: ''
         }
       ];
 
       var DEFAULT_PHONES = [
         { id: 'ph1', title: 'Единая экстренная служба', phone: '112', note: 'Круглосуточно, бесплатно' },
-        { id: 'ph2', title: 'Верейская больница / приёмный покой', phone: '+74963467203', displayPhone: '+7 (496) 346-72-03', note: 'Медицинская помощь' },
-        { id: 'ph3', title: 'Автостанция Верея', phone: '+74963467118', displayPhone: '+7 (496) 346-71-18', note: 'Расписание и рейсы' },
-        { id: 'ph4', title: 'Территориальное управление Верея', phone: '+74963467140', displayPhone: '+7 (496) 346-71-40', note: 'Администрация' },
+        { id: 'ph2', title: 'Верейская больница', phone: '+74963467203', displayPhone: '+7 (496) 346-72-03', note: 'Медицинская помощь' },
+        { id: 'ph3', title: 'Автостанция Верея', phone: '+74963467118', displayPhone: '+7 (496) 346-71-18', note: 'Расписание рейсов' },
+        { id: 'ph4', title: 'Терруправление Верея', phone: '+74963467140', displayPhone: '+7 (496) 346-71-40', note: 'Администрация' },
         { id: 'ph5', title: 'МФЦ «Мои Документы»', phone: '88005505030', displayPhone: '8 (800) 550-50-30', note: 'Госуслуги' }
       ];
 
@@ -916,12 +1005,11 @@
           return 'v_anon';
         }
       }
-
       var voterId = getVoterId();
 
-      function loadFavorites() {
+      function loadIdList(key) {
         try {
-          var raw = localStorage.getItem(FAV_KEY);
+          var raw = localStorage.getItem(key);
           var arr = raw ? JSON.parse(raw) : [];
           return Array.isArray(arr) ? arr.map(String) : [];
         } catch (e) {
@@ -929,35 +1017,163 @@
         }
       }
 
-      var favorites = loadFavorites();
+      var favorites = loadIdList(FAV_KEY);
+      var wantVisit = loadIdList(WANT_VISIT_KEY);
 
-      function saveFavorites() {
-        try {
-          localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-        } catch (e) {}
+      function saveIdList(key, arr) {
+        try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
       }
 
-      function isFavorite(itemId) {
-        return favorites.indexOf(String(itemId)) !== -1;
-      }
+      function isFavorite(itemId) { return favorites.indexOf(String(itemId)) !== -1; }
+      function isWantVisit(eventId) { return wantVisit.indexOf(String(eventId)) !== -1; }
 
       function toggleFavorite(itemId) {
         var idStr = String(itemId);
         var idx = favorites.indexOf(idStr);
-        if (idx === -1) {
-          favorites.push(idStr);
-        } else {
-          favorites.splice(idx, 1);
-        }
-        saveFavorites();
+        if (idx === -1) favorites.push(idStr);
+        else favorites.splice(idx, 1);
+        saveIdList(FAV_KEY, favorites);
         renderCurrentView();
-        var modalOpen = document.getElementById('mainModal').classList.contains('open');
-        if (modalOpen && document.getElementById('fullModalFavBtn')) {
+        if (document.getElementById('mainModal').classList.contains('open') && document.getElementById('fullModalFavBtn')) {
           openItemFullModal(itemId);
         }
       }
 
-      // Проверка статуса «Открыто сейчас» по московскому времени (МСК, UTC+3)
+      function toggleWantVisit(eventId) {
+        var idStr = String(eventId);
+        var idx = wantVisit.indexOf(idStr);
+        if (idx === -1) wantVisit.push(idStr);
+        else wantVisit.splice(idx, 1);
+        saveIdList(WANT_VISIT_KEY, wantVisit);
+        renderCurrentView();
+        if (document.getElementById('mainModal').classList.contains('open') && document.getElementById('evModalWantBtn')) {
+          openEventFullModal(eventId);
+        }
+      }
+
+      // Уведомления
+      var notifEnabled = true;
+      try {
+        var np = localStorage.getItem(NOTIF_PREF_KEY);
+        if (np === '0') notifEnabled = false;
+      } catch (e) {}
+
+      var seenNotifIds = [];
+      try {
+        var ns = JSON.parse(localStorage.getItem(NOTIF_SEEN_KEY) || '[]');
+        if (Array.isArray(ns)) seenNotifIds = ns.map(String);
+      } catch (e) {}
+
+      var notifFeed = [];
+      try {
+        var nf = JSON.parse(localStorage.getItem(NOTIF_FEED_KEY) || '[]');
+        if (Array.isArray(nf)) notifFeed = nf;
+      } catch (e) {}
+
+      var knownEntitySignatures = {};
+
+      function saveNotifMeta() {
+        try {
+          localStorage.setItem(NOTIF_PREF_KEY, notifEnabled ? '1' : '0');
+          localStorage.setItem(NOTIF_SEEN_KEY, JSON.stringify(seenNotifIds.slice(0, 200)));
+          localStorage.setItem(NOTIF_FEED_KEY, JSON.stringify(notifFeed.slice(0, 60)));
+        } catch (e) {}
+      }
+
+      function getUnreadNotifCount() {
+        if (!notifEnabled) return 0;
+        var cnt = 0;
+        for (var i = 0; i < notifFeed.length; i++) {
+          if (seenNotifIds.indexOf(String(notifFeed[i].id)) === -1) cnt++;
+        }
+        return cnt;
+      }
+
+      function updateNotifBadgeUI() {
+        var cnt = getUnreadNotifCount();
+        var badge = document.getElementById('headerNotifBadge');
+        var topSpan = document.getElementById('topNotifCountSpan');
+        if (badge) {
+          badge.textContent = String(cnt);
+          if (cnt > 0) badge.classList.add('has-items');
+          else badge.classList.remove('has-items');
+        }
+        if (topSpan) {
+          topSpan.textContent = cnt > 0 ? ' ' + cnt : '';
+        }
+      }
+
+      function recordNewEntity(kind, id, title, subtitle, payload) {
+        var sig = kind + ':' + String(id);
+        if (knownEntitySignatures[sig]) return;
+        knownEntitySignatures[sig] = true;
+
+        var existingFeed = notifFeed.filter(function (x) { return x.sig === sig; })[0];
+        if (!existingFeed) {
+          var entry = {
+            id: 'nf_' + kind + '_' + id,
+            sig: sig,
+            kind: kind,
+            title: title,
+            subtitle: subtitle || '',
+            createdAt: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + ' • ' + new Date().toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }),
+            targetId: String(id)
+          };
+          notifFeed.unshift(entry);
+          saveNotifMeta();
+
+          if (notifEnabled && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+            try {
+              new Notification('Наша Верея — ' + title, { body: subtitle || 'Новое обновление в путеводителе' });
+            } catch (e) {}
+          }
+        }
+        updateNotifBadgeUI();
+      }
+
+      function scanEntitiesForNotifications(isInitialLoad) {
+        var all = [];
+        (state.items || []).forEach(function (it) {
+          all.push({ kind: 'item', id: it.id, title: 'Новый объект: ' + it.title, sub: it.address || 'В справочнике и на карте' });
+        });
+        (state.events || []).forEach(function (ev) {
+          all.push({ kind: 'event', id: ev.id, title: 'Новое событие: ' + ev.title, sub: (ev.date || '') + (ev.place ? ' • ' + ev.place : '') });
+        });
+        (state.routes || []).forEach(function (rt) {
+          all.push({ kind: 'route', id: rt.id, title: 'Новый маршрут: ' + rt.title, sub: rt.duration || 'Прогулка по Верее' });
+        });
+        (state.mapNotes || []).forEach(function (mn) {
+          all.push({ kind: 'note', id: mn.id, title: (mn.kind === 'notice' ? 'Объявление на карте: ' : 'Новый ориентир: ') + mn.title, sub: mn.text || 'На карте города' });
+        });
+
+        // При первом запуске фиксируем текущие сущности без спама как «новые», а при обновлении облака — добавляем появившиеся
+        if (isInitialLoad && notifFeed.length === 0) {
+          all.forEach(function (a) {
+            knownEntitySignatures[a.kind + ':' + String(a.id)] = true;
+            seenNotifIds.push('nf_' + a.kind + '_' + a.id);
+          });
+          saveNotifMeta();
+          updateNotifBadgeUI();
+          return;
+        }
+
+        all.forEach(function (a) {
+          recordNewEntity(a.kind, a.id, a.title, a.sub);
+        });
+        updateNotifBadgeUI();
+      }
+
+      function markAllNotificationsSeen() {
+        notifFeed.forEach(function (n) {
+          if (seenNotifIds.indexOf(String(n.id)) === -1) {
+            seenNotifIds.push(String(n.id));
+          }
+        });
+        saveNotifMeta();
+        updateNotifBadgeUI();
+      }
+
+      // Статус «Открыто сейчас»
       function getOpenStatus(hoursText) {
         var raw = String(hoursText || '').trim();
         if (!raw) return { state: 'unknown', label: 'График не указан' };
@@ -969,7 +1185,6 @@
 
         var nowUtc = new Date();
         var msk = new Date(nowUtc.getTime() + (3 * 60 + nowUtc.getTimezoneOffset()) * 60000);
-        // js getDay: 0=вс, 1=пн, 2=вт, 3=ср, 4=чт, 5=пт, 6=сб -> приводим к 1..7 (1=пн, 7=вс)
         var dayNum = msk.getDay() === 0 ? 7 : msk.getDay();
         var curMinutes = msk.getHours() * 60 + msk.getMinutes();
 
@@ -978,43 +1193,65 @@
         if (dayRangeMatch) {
           var dStart = dayMap[dayRangeMatch[1]];
           var dEnd = dayMap[dayRangeMatch[2]];
-          var inDays = false;
-          if (dStart <= dEnd) {
-            inDays = (dayNum >= dStart && dayNum <= dEnd);
-          } else {
-            inDays = (dayNum >= dStart || dayNum <= dEnd);
-          }
-          if (!inDays) {
-            return { state: 'closed', label: 'Закрыто по графику' };
-          }
+          var inDays = (dStart <= dEnd) ? (dayNum >= dStart && dayNum <= dEnd) : (dayNum >= dStart || dayNum <= dEnd);
+          if (!inDays) return { state: 'closed', label: 'Закрыто по графику' };
         }
 
         var timeMatch = raw.match(/(\d{1,2})[:.](\d{2})\s*[–-]\s*(\d{1,2})[:.](\d{2})/);
-        if (!timeMatch) {
-          return { state: 'unknown', label: raw };
-        }
+        if (!timeMatch) return { state: 'unknown', label: raw };
 
         var startMin = parseInt(timeMatch[1], 10) * 60 + parseInt(timeMatch[2], 10);
         var endMin = parseInt(timeMatch[3], 10) * 60 + parseInt(timeMatch[4], 10);
-
-        var isOpen = false;
-        if (endMin > startMin) {
-          isOpen = (curMinutes >= startMin && curMinutes < endMin);
-        } else if (endMin < startMin) {
-          isOpen = (curMinutes >= startMin || curMinutes < endMin);
-        } else {
-          isOpen = true;
-        }
-
-        return isOpen
-          ? { state: 'open', label: 'Открыто сейчас' }
-          : { state: 'closed', label: 'Сейчас закрыто' };
+        var isOpen = (endMin > startMin) ? (curMinutes >= startMin && curMinutes < endMin) : (curMinutes >= startMin || curMinutes < endMin);
+        return isOpen ? { state: 'open', label: 'Открыто сейчас' } : { state: 'closed', label: 'Сейчас закрыто' };
       }
 
       function renderOpenBadge(item) {
         var st = getOpenStatus(item ? item.hours : '');
         var cls = st.state === 'open' ? 'status-badge status-open' : (st.state === 'closed' ? 'status-badge status-closed' : 'status-badge status-unknown');
         return '<span class="' + cls + '">' + st.label + '</span>';
+      }
+
+      function openOpenNowModal() {
+        var openItems = state.items.filter(function (it) { return getOpenStatus(it.hours).state === 'open'; });
+        var rowsHtml = openItems.length
+          ? openItems.map(function (it) {
+              return '<div style="border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#FAF8F3;">' +
+                '<div style="font-weight:700;font-size:15px;margin-bottom:3px;">' + it.title + '</div>' +
+                (it.hours ? '<div style="font-size:12.5px;color:#25682B;font-weight:600;margin-bottom:3px;">🕒 ' + it.hours + '</div>' : '') +
+                (it.address ? '<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">📍 ' + it.address + '</div>' : '') +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                  '<button type="button" class="btn btn-outline btn-xs" data-open-modal-item="' + it.id + '">Подробнее</button>' +
+                  '<a href="' + getRouteUrl(it) + '" target="_blank" rel="external noopener noreferrer" class="btn btn-green btn-xs">🧭 Маршрут</a>' +
+                  '<button type="button" class="btn btn-terra btn-xs" data-open-modal-map="' + it.id + '">На карте</button>' +
+                '</div>' +
+              '</div>';
+            }).join('')
+          : '<p style="color:var(--muted);font-size:14px;">Сейчас открытых объектов по расписанию не найдено.</p>';
+
+        openModal(
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+            '<h3 style="margin:0;">🕒 Открыто сейчас (' + openItems.length + ')</h3>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="closeOpenNowModalBtn">✕</button>' +
+          '</div>' +
+          '<div style="max-height:62vh;overflow-y:auto;">' + rowsHtml + '</div>'
+        );
+
+        document.getElementById('closeOpenNowModalBtn').addEventListener('click', closeModal);
+        var detailBtns = document.querySelectorAll('[data-open-modal-item]');
+        for (var i = 0; i < detailBtns.length; i++) {
+          detailBtns[i].addEventListener('click', function () {
+            openItemFullModal(this.getAttribute('data-open-modal-item'));
+          });
+        }
+        var mapBtns = document.querySelectorAll('[data-open-modal-map]');
+        for (var j = 0; j < mapBtns.length; j++) {
+          mapBtns[j].addEventListener('click', function () {
+            var id = this.getAttribute('data-open-modal-map');
+            closeModal();
+            navigateTo('map', null, id);
+          });
+        }
       }
 
       function getRouteUrl(itemOrNote) {
@@ -1044,9 +1281,7 @@
         if (!url) return '';
         var clean = String(url).trim();
         var gdMatch = clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-        if (gdMatch) {
-          return 'https://lh3.googleusercontent.com/d/' + gdMatch[1];
-        }
+        if (gdMatch) return 'https://lh3.googleusercontent.com/d/' + gdMatch[1];
         return clean;
       }
 
@@ -1054,9 +1289,7 @@
         if (!url) return '';
         var clean = String(url).trim();
         if (!clean || clean === '#support') return '';
-        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(clean)) {
-          clean = 'https://' + clean;
-        }
+        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(clean)) clean = 'https://' + clean;
         return clean;
       }
 
@@ -1074,28 +1307,26 @@
         return ICONS[cat ? cat.icon : 'sights'] || ICONS.sights;
       }
 
+      function renderCustomActionButton(label, rawUrl) {
+        var cleanUrl = normalizeExternalUrl(rawUrl);
+        var text = String(label || '').trim();
+        if (!cleanUrl || !text) return '';
+        return '<a href="' + cleanUrl + '" target="_blank" rel="external noopener noreferrer" class="btn btn-ochre btn-sm">🔗 ' + text + '</a>';
+      }
+
       function getItemRatingStats(item) {
         var votes = (item && item.votes && typeof item.votes === 'object') ? item.votes : null;
-        var sum = 0;
-        var count = 0;
-        var myScore = 0;
-
+        var sum = 0; var count = 0; var myScore = 0;
         if (votes) {
           Object.keys(votes).forEach(function (k) {
             var val = Number(votes[k]);
-            if (val >= 1 && val <= 5) {
-              sum += val;
-              count += 1;
-              if (k === voterId) myScore = val;
-            }
+            if (val >= 1 && val <= 5) { sum += val; count += 1; if (k === voterId) myScore = val; }
           });
         } else if (item && Number(item.ratingCount) > 0) {
           count = Number(item.ratingCount);
           sum = Number(item.ratingSum) || (Number(item.ratingAvg || 0) * count);
         }
-
-        var avg = count > 0 ? (sum / count) : 0;
-        return { avg: avg, count: count, myScore: myScore };
+        return { avg: count > 0 ? (sum / count) : 0, count: count, myScore: myScore };
       }
 
       function renderStarRatingWidget(item) {
@@ -1104,17 +1335,12 @@
         var highlightLevel = stats.myScore > 0 ? stats.myScore : Math.round(stats.avg);
         var starsHtml = '';
         for (var s = 1; s <= 5; s++) {
-          var cls = s <= highlightLevel ? 'star-btn active' : 'star-btn';
-          starsHtml += '<button type="button" class="' + cls + '" data-rate-item="' + itemId + '" data-rate-score="' + s + '" aria-label="Оценка ' + s + ' из 5">★</button>';
+          starsHtml += '<button type="button" class="' + (s <= highlightLevel ? 'star-btn active' : 'star-btn') + '" data-rate-item="' + itemId + '" data-rate-score="' + s + '" aria-label="Оценка ' + s + ' из 5">★</button>';
         }
         var summaryText = stats.count > 0
           ? '<b>' + stats.avg.toFixed(1) + '</b> (' + stats.count + ')' + (stats.myScore > 0 ? ' • ваша: ' + stats.myScore + '★' : '')
           : 'Рейтинг: нет оценок • нажмите ★';
-
-        return '<div class="rating-row" data-rating-box="' + itemId + '">' +
-          '<div class="stars-group">' + starsHtml + '</div>' +
-          '<span class="rating-summary">' + summaryText + '</span>' +
-        '</div>';
+        return '<div class="rating-row" data-rating-box="' + itemId + '"><div class="stars-group">' + starsHtml + '</div><span class="rating-summary">' + summaryText + '</span></div>';
       }
 
       function setItemRating(itemId, score) {
@@ -1122,17 +1348,14 @@
         if (num < 1 || num > 5) return;
         for (var i = 0; i < state.items.length; i++) {
           if (String(state.items[i].id) === String(itemId)) {
-            if (!state.items[i].votes || typeof state.items[i].votes !== 'object') {
-              state.items[i].votes = {};
-            }
+            if (!state.items[i].votes || typeof state.items[i].votes !== 'object') state.items[i].votes = {};
             state.items[i].votes[voterId] = num;
             break;
           }
         }
         persistState(true);
         renderCurrentView();
-        var modalOpen = document.getElementById('mainModal').classList.contains('open');
-        if (modalOpen && document.getElementById('fullModalRateStars')) {
+        if (document.getElementById('mainModal').classList.contains('open') && document.getElementById('fullModalRateStars')) {
           openItemFullModal(itemId);
         }
       }
@@ -1154,10 +1377,13 @@
       var currentRoute = 'home';
       var currentCatId = null;
       var focusedItemId = null;
-      var openNowFilter = false;
       var mapCategoryFilter = 'all';
+      var favTab = 'places'; // 'places' | 'want'
+      var calendarMonthDate = new Date();
+      var selectedEventDateIso = todayIso;
       var isAdmin = false;
       var ymapInstance = null;
+      var routeModalMapInstance = null;
       var selectedNewCatIcon = 'sights';
       var selectedEditCatIcon = 'sights';
 
@@ -1170,17 +1396,11 @@
 
       function setAdminSession(active) {
         isAdmin = Boolean(active);
-        if (isAdmin) {
-          document.body.classList.add('is-admin');
-        } else {
-          document.body.classList.remove('is-admin');
-        }
+        if (isAdmin) document.body.classList.add('is-admin');
+        else document.body.classList.remove('is-admin');
         try {
-          if (isAdmin) {
-            localStorage.setItem(ADMIN_SESSION_KEY, '1');
-          } else {
-            localStorage.removeItem(ADMIN_SESSION_KEY);
-          }
+          if (isAdmin) localStorage.setItem(ADMIN_SESSION_KEY, '1');
+          else localStorage.removeItem(ADMIN_SESSION_KEY);
         } catch (e) {}
       }
 
@@ -1201,9 +1421,7 @@
 
       try {
         var raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          applyParsedData(JSON.parse(raw));
-        }
+        if (raw) applyParsedData(JSON.parse(raw));
       } catch (e) {}
 
       function syncSocialHrefs() {
@@ -1239,11 +1457,44 @@
         }
       }
 
+      function renderDrawerPhones() {
+        var box = document.getElementById('drawerPhonesBox');
+        if (!box) return;
+        if (!state.phones || !state.phones.length) {
+          box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:4px;">Номеров пока нет</div>';
+          return;
+        }
+        box.innerHTML = state.phones.map(function (p) {
+          var telClean = String(p.phone || '').replace(/[^+\d]/g, '');
+          var shown = p.displayPhone || p.phone;
+          return '<div class="phone-tile" style="margin-bottom:6px;padding:8px 10px;">' +
+            '<div style="min-width:0;">' +
+              '<div class="phone-tile-title" style="font-size:12.5px;">' + p.title + '</div>' +
+              (p.note ? '<div class="phone-tile-sub" style="font-size:11px;">' + p.note + '</div>' : '') +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">' +
+              '<a href="tel:' + telClean + '" class="phone-call-link" style="padding:5px 8px;font-size:12px;">' + shown + '</a>' +
+              '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-drawer-phone="' + p.id + '">✕</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        var delBtns = box.querySelectorAll('[data-del-drawer-phone]');
+        for (var i = 0; i < delBtns.length; i++) {
+          delBtns[i].addEventListener('click', function () {
+            var pid = this.getAttribute('data-del-drawer-phone');
+            state.phones = state.phones.filter(function (x) { return String(x.id) !== String(pid); });
+            persistState(true);
+            renderDrawerPhones();
+          });
+        }
+      }
+
       function persistState(syncCloud) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         syncSocialHrefs();
+        renderDrawerPhones();
+        scanEntitiesForNotifications(false);
         if (syncCloud && typeof window.__saveToFirestore === 'function') {
           window.__saveToFirestore(state);
         }
@@ -1255,6 +1506,8 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         syncSocialHrefs();
         renderDrawerCategories();
+        renderDrawerPhones();
+        scanEntitiesForNotifications(false);
         renderCurrentView();
       };
 
@@ -1269,34 +1522,29 @@
           openModal(
             '<h3 style="margin:0 0 8px;">Поддержать проект</h3>' +
             '<p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Ссылка для поддержки проекта пока не указана. Администратор может добавить её в кабинете администратора.</p>' +
-            '<div style="display:flex;justify-content:flex-end;">' +
-              '<button type="button" class="btn btn-green btn-sm" id="supInfoCloseBtn">Понятно</button>' +
-            '</div>'
+            '<div style="display:flex;justify-content:flex-end;"><button type="button" class="btn btn-green btn-sm" id="supInfoCloseBtn">Понятно</button></div>'
           );
           document.getElementById('supInfoCloseBtn').addEventListener('click', closeModal);
         }
       });
+      document.getElementById('drawerAddPhoneBtn').addEventListener('click', openPhoneEditor);
 
-      var tapCount = 0;
-      var tapTimer = null;
+      // Скрытый вход в админку
+      var tapCount = 0; var tapTimer = null;
       function handleSecretTap() {
         tapCount++;
         clearTimeout(tapTimer);
         var subEl = document.getElementById('cloudStatusText');
-        if (tapCount >= 2 && tapCount < 5 && subEl) {
-          subEl.textContent = 'Ещё ' + (5 - tapCount) + ' нажатия...';
-        }
+        if (tapCount >= 2 && tapCount < 5 && subEl) subEl.textContent = 'Ещё ' + (5 - tapCount) + ' нажатия...';
         tapTimer = setTimeout(function () {
           tapCount = 0;
           if (subEl) subEl.textContent = 'городской путеводитель';
         }, 2500);
-
         if (tapCount >= 5) {
           tapCount = 0;
           if (subEl) subEl.textContent = 'городской путеводитель';
-          if (isAdmin) {
-            openAdminPanel();
-          } else {
+          if (isAdmin) openAdminPanel();
+          else {
             document.getElementById('pinInput').value = '';
             document.getElementById('pinErrorMsg').style.display = 'none';
             document.getElementById('pinModal').classList.add('open');
@@ -1304,17 +1552,11 @@
           }
         }
       }
-
       document.getElementById('secretLogoTrigger').addEventListener('click', handleSecretTap);
       document.getElementById('secretFooterTrigger').addEventListener('click', handleSecretTap);
-
-      document.getElementById('cancelPinBtn').addEventListener('click', function () {
-        document.getElementById('pinModal').classList.remove('open');
-      });
-
+      document.getElementById('cancelPinBtn').addEventListener('click', function () { document.getElementById('pinModal').classList.remove('open'); });
       function verifyPin() {
-        var val = document.getElementById('pinInput').value.trim();
-        if (val === state.pin) {
+        if (document.getElementById('pinInput').value.trim() === state.pin) {
           setAdminSession(true);
           document.getElementById('pinModal').classList.remove('open');
           renderCurrentView();
@@ -1324,15 +1566,13 @@
         }
       }
       document.getElementById('submitPinBtn').addEventListener('click', verifyPin);
-      document.getElementById('pinInput').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') verifyPin();
-      });
+      document.getElementById('pinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') verifyPin(); });
       document.getElementById('openAdminPanelBtn').addEventListener('click', openAdminPanel);
-      document.getElementById('topHomeBtn').addEventListener('click', function () {
-        navigateTo('home', null, null);
-      });
+      document.getElementById('topHomeBtn').addEventListener('click', function () { navigateTo('home', null, null); });
+      document.getElementById('topNotifBtn').addEventListener('click', function () { navigateTo('notifications', null, null); });
 
       function openDrawer() {
+        renderDrawerPhones();
         document.getElementById('sideDrawer').classList.add('open');
         document.getElementById('drawerBackdrop').classList.add('open');
       }
@@ -1375,19 +1615,16 @@
         currentRoute = route;
         currentCatId = catId || null;
         focusedItemId = itemIdToFocus || null;
-        if (route !== 'map') {
-          mapCategoryFilter = 'all';
+        if (route !== 'map') mapCategoryFilter = 'all';
+        if (route === 'notifications') {
+          markAllNotificationsSeen();
         }
         document.getElementById('globalSearchInput').value = '';
         var topHomeBtn = document.getElementById('topHomeBtn');
-        if (topHomeBtn) {
-          topHomeBtn.style.display = (route === 'home') ? 'none' : 'inline-flex';
-        }
+        if (topHomeBtn) topHomeBtn.style.display = (route === 'home') ? 'none' : 'inline-flex';
         renderDrawerCategories();
         renderCurrentView();
-        if (!focusedItemId) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        if (!focusedItemId) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       window.__openObjectInSection = function (itemId) {
@@ -1396,9 +1633,7 @@
         navigateTo('category', item.catId, item.id);
         setTimeout(function () {
           var cardEl = document.getElementById('item_card_' + item.id);
-          if (cardEl) {
-            cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
+          if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           openItemFullModal(item.id);
         }, 120);
       };
@@ -1422,7 +1657,7 @@
               (cat ? '<span class="status-badge status-unknown">' + cat.name + '</span>' : '') +
               renderOpenBadge(item) +
             '</div>' +
-            '<button type="button" class="fav-btn ' + (favActive ? 'active' : '') + '" id="fullModalFavBtn" title="В избранное">' + (favActive ? '❤️ В избранном' : '🤍 В избранное') + '</button>' +
+            '<button type="button" class="fav-btn ' + (favActive ? 'active' : '') + '" id="fullModalFavBtn">' + (favActive ? '❤️ В избранном' : '🤍 В избранное') + '</button>' +
           '</div>' +
           '<h3 style="margin:0 0 8px;font-size:20px;">' + item.title + '</h3>' +
           '<div id="fullModalRateStars">' + renderStarRatingWidget(item) + '</div>' +
@@ -1431,6 +1666,7 @@
           (item.phone ? '<div class="item-meta">📞 <b>Телефон:</b> <a href="tel:' + item.phone.replace(/[^+\d]/g, '') + '" style="color:var(--green);font-weight:700;text-decoration:none;">' + item.phone + '</a></div>' : '') +
           '<p style="margin:12px 0 16px;font-size:14.5px;line-height:1.5;color:#222;">' + (item.desc || 'Подробное описание объекта.') + '</p>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">' +
+            renderCustomActionButton(item.actionLabel, item.actionUrl) +
             '<a href="' + getRouteUrl(item) + '" target="_blank" rel="external noopener noreferrer" class="btn btn-green btn-sm">🧭 Построить маршрут</a>' +
             '<button type="button" class="btn btn-terra btn-sm" id="fullModalMapBtn">📍 На карте</button>' +
             '<button type="button" class="btn btn-green btn-sm admin-only" id="fullModalEditBtn">Редактировать</button>' +
@@ -1438,18 +1674,138 @@
           '</div>'
         );
         bindRatingButtons(document.getElementById('mainModalContent'));
-        document.getElementById('fullModalFavBtn').addEventListener('click', function () {
-          toggleFavorite(item.id);
-        });
+        document.getElementById('fullModalFavBtn').addEventListener('click', function () { toggleFavorite(item.id); });
         document.getElementById('fullModalCloseBtn').addEventListener('click', closeModal);
         document.getElementById('fullModalMapBtn').addEventListener('click', function () {
           closeModal();
           navigateTo('map', null, item.id);
         });
         var editB = document.getElementById('fullModalEditBtn');
-        if (editB) editB.addEventListener('click', function () {
-          openItemEditor(item.id);
+        if (editB) editB.addEventListener('click', function () { openItemEditor(item.id); });
+      }
+
+      function openEventFullModal(eventId) {
+        var ev = state.events.filter(function (x) { return String(x.id) === String(eventId); })[0];
+        if (!ev) return;
+        var wantActive = isWantVisit(ev.id);
+
+        openModal(
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+            '<span class="hero-badge" style="margin:0;">📅 ' + (ev.date || 'Дата не указана') + (ev.time ? ' • 🕒 ' + ev.time : '') + '</span>' +
+            '<button type="button" class="fav-btn ' + (wantActive ? 'active' : '') + '" id="evModalWantBtn">' + (wantActive ? '⭐ Хочу посетить' : '☆ Хочу посетить') + '</button>' +
+          '</div>' +
+          '<h3 style="margin:0 0 8px;font-size:20px;">' + ev.title + '</h3>' +
+          (ev.place ? '<div class="item-meta">📍 <b>Место:</b> ' + ev.place + '</div>' : '') +
+          '<p style="margin:12px 0 16px;font-size:14.5px;line-height:1.5;color:#222;">' + (ev.desc || 'Подробности мероприятия.') + '</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">' +
+            renderCustomActionButton(ev.actionLabel, ev.actionUrl) +
+            '<button type="button" class="btn btn-green btn-sm admin-only" id="evModalEditBtn">Редактировать</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="evModalCloseBtn">Закрыть</button>' +
+          '</div>'
+        );
+
+        document.getElementById('evModalWantBtn').addEventListener('click', function () { toggleWantVisit(ev.id); });
+        document.getElementById('evModalCloseBtn').addEventListener('click', closeModal);
+        var editEvBtn = document.getElementById('evModalEditBtn');
+        if (editEvBtn) editEvBtn.addEventListener('click', function () { openEventEditor(ev.id); });
+      }
+
+      // Модальное окно просмотра маршрута с картой только точек маршрута, нумерацией и пунктиром
+      function openRouteMapModal(routeId) {
+        var r = state.routes.filter(function (x) { return String(x.id) === String(routeId); })[0];
+        if (!r) return;
+
+        var routePoints = [];
+        (r.steps || []).forEach(function (st, idx) {
+          var linked = state.items.filter(function (it) { return String(it.id) === String(st.itemId); })[0];
+          if (linked && linked.lat && linked.lng) {
+            routePoints.push({
+              num: idx + 1,
+              title: linked.title,
+              address: linked.address || '',
+              note: st.note || '',
+              lat: Number(linked.lat),
+              lng: Number(linked.lng)
+            });
+          }
         });
+
+        var legendHtml = routePoints.map(function (pt) {
+          return '<div style="font-size:13px;padding:6px 8px;background:#FAF8F3;border:1px solid var(--border);border-radius:9px;margin-bottom:6px;">' +
+            '<b>' + pt.num + '. ' + pt.title + '</b>' +
+            (pt.note ? '<div style="font-size:12px;color:var(--muted);">' + pt.note + '</div>' : '') +
+          '</div>';
+        }).join('');
+
+        openModal(
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
+            '<h3 style="margin:0;font-size:18px;">🥾 ' + r.title + '</h3>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="closeRouteModalBtn">✕</button>' +
+          '</div>' +
+          '<div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">' + (r.duration || '') + '</div>' +
+          '<div id="routeModalMapContainer"><div style="padding:18px;text-align:center;color:var(--muted);">Загрузка карты маршрута...</div></div>' +
+          '<div style="max-height:150px;overflow-y:auto;margin-bottom:12px;">' + (legendHtml || '<div style="font-size:13px;color:var(--muted);">У точек маршрута не указаны координаты.</div>') + '</div>' +
+          '<div style="display:flex;justify-content:flex-end;"><button type="button" class="btn btn-outline btn-sm" id="closeRouteModalBtn2">Закрыть</button></div>'
+        );
+
+        document.getElementById('closeRouteModalBtn').addEventListener('click', closeModal);
+        document.getElementById('closeRouteModalBtn2').addEventListener('click', closeModal);
+
+        function drawRouteOnMap() {
+          if (!window.ymaps || !document.getElementById('routeModalMapContainer')) return;
+          window.ymaps.ready(function () {
+            var el = document.getElementById('routeModalMapContainer');
+            if (!el) return;
+            el.innerHTML = '';
+            var center = routePoints.length ? [routePoints[0].lat, routePoints[0].lng] : [55.3435, 36.1845];
+            routeModalMapInstance = new window.ymaps.Map('routeModalMapContainer', {
+              center: center,
+              zoom: 15,
+              controls: ['zoomControl']
+            });
+
+            if (routePoints.length > 0) {
+              var coordsList = [];
+              routePoints.forEach(function (pt) {
+                var c = [pt.lat, pt.lng];
+                coordsList.push(c);
+                var pm = new window.ymaps.Placemark(c, {
+                  iconContent: String(pt.num),
+                  balloonContentHeader: '<b>' + pt.num + '. ' + pt.title + '</b>',
+                  balloonContentBody: (pt.note ? '<div style="font-size:12.5px;">' + pt.note + '</div>' : '') +
+                    (pt.address ? '<div style="font-size:12px;color:#666;margin-top:4px;">📍 ' + pt.address + '</div>' : '')
+                }, {
+                  preset: 'islands#redCircleIcon'
+                });
+                routeModalMapInstance.geoObjects.add(pm);
+              });
+
+              if (coordsList.length >= 2) {
+                var dashedLine = new window.ymaps.Polyline(coordsList, {}, {
+                  strokeColor: '#B85143',
+                  strokeWidth: 4,
+                  strokeOpacity: 0.88,
+                  strokeStyle: 'dash'
+                });
+                routeModalMapInstance.geoObjects.add(dashedLine);
+              }
+
+              var bounds = routeModalMapInstance.geoObjects.getBounds();
+              if (bounds) {
+                routeModalMapInstance.setBounds(bounds, { checkZoomRange: true, zoomMargin: 36 });
+              }
+            }
+          });
+        }
+
+        if (window.ymaps) drawRouteOnMap();
+        else {
+          var s = document.createElement('script');
+          s.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
+          s.async = true;
+          s.onload = drawRouteOnMap;
+          document.head.appendChild(s);
+        }
       }
 
       function bindRatingButtons(rootEl) {
@@ -1459,19 +1815,14 @@
           starBtns[i].addEventListener('click', function (e) {
             e.preventDefault();
             e.stopPropagation();
-            var targetId = this.getAttribute('data-rate-item');
-            var targetScore = this.getAttribute('data-rate-score');
-            setItemRating(targetId, targetScore);
+            setItemRating(this.getAttribute('data-rate-item'), this.getAttribute('data-rate-score'));
           });
         }
       }
 
       document.getElementById('globalSearchInput').addEventListener('input', function (e) {
         var q = e.target.value.trim().toLowerCase();
-        if (!q) {
-          renderCurrentView();
-          return;
-        }
+        if (!q) { renderCurrentView(); return; }
         var found = state.items.filter(function (it) {
           return (it.title || '').toLowerCase().indexOf(q) !== -1 ||
                  (it.address || '').toLowerCase().indexOf(q) !== -1 ||
@@ -1508,6 +1859,7 @@
             (item.phone ? '<div class="item-meta">📞 ' + item.phone + '</div>' : '') +
             '<p class="item-desc">' + (item.desc || '') + '</p>' +
             '<div class="item-actions">' +
+              renderCustomActionButton(item.actionLabel, item.actionUrl) +
               '<button type="button" class="btn btn-outline btn-sm" data-full-item="' + item.id + '">Подробнее</button>' +
               '<a href="' + getRouteUrl(item) + '" target="_blank" rel="external noopener noreferrer" class="btn btn-green btn-sm">🧭 Построить маршрут</a>' +
               '<button type="button" class="btn btn-terra btn-sm" data-map-item="' + item.id + '">На карте</button>' +
@@ -1529,15 +1881,11 @@
         }
         var fullBtns = document.querySelectorAll('[data-full-item]');
         for (var f = 0; f < fullBtns.length; f++) {
-          fullBtns[f].addEventListener('click', function () {
-            openItemFullModal(this.getAttribute('data-full-item'));
-          });
+          fullBtns[f].addEventListener('click', function () { openItemFullModal(this.getAttribute('data-full-item')); });
         }
         var mapBtns = document.querySelectorAll('[data-map-item]');
         for (var i = 0; i < mapBtns.length; i++) {
-          mapBtns[i].addEventListener('click', function () {
-            navigateTo('map', null, this.getAttribute('data-map-item'));
-          });
+          mapBtns[i].addEventListener('click', function () { navigateTo('map', null, this.getAttribute('data-map-item')); });
         }
         var editBtns = document.querySelectorAll('[data-edit-item]');
         for (var j = 0; j < editBtns.length; j++) {
@@ -1556,22 +1904,105 @@
         }
       }
 
-      function renderCompactPhonesBlock() {
-        if (!state.phones || !state.phones.length) return '';
-        var tiles = state.phones.slice(0, 4).map(function (p) {
-          var telClean = String(p.phone || '').replace(/[^+\d]/g, '');
-          var shown = p.displayPhone || p.phone;
-          return '<div class="phone-tile">' +
-            '<div><div class="phone-tile-title">' + p.title + '</div><div class="phone-tile-sub">' + (p.note || '') + '</div></div>' +
-            '<a href="tel:' + telClean + '" class="phone-call-link">📞 ' + shown + '</a>' +
-          '</div>';
+      function renderEventCard(ev) {
+        var wantActive = isWantVisit(ev.id);
+        return '<div class="event-card">' +
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
+            '<div>' +
+              '<span class="hero-badge" style="margin-bottom:6px;">📅 ' + (ev.date || 'Дата не указана') + (ev.time ? ' • 🕒 ' + ev.time : '') + '</span>' +
+              '<h3 style="margin:0 0 6px;font-size:17px;">' + ev.title + '</h3>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;align-items:center;">' +
+              '<button type="button" class="fav-btn ' + (wantActive ? 'active' : '') + '" data-want-event="' + ev.id + '">' + (wantActive ? '⭐ Хочу посетить' : '☆ Хочу посетить') + '</button>' +
+              '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-event="' + ev.id + '">✕</button>' +
+            '</div>' +
+          '</div>' +
+          (ev.place ? '<div class="item-meta">📍 ' + ev.place + '</div>' : '') +
+          '<p style="margin:8px 0 10px;font-size:14px;color:#333;">' + (ev.desc || '') + '</p>' +
+          '<div class="item-actions">' +
+            renderCustomActionButton(ev.actionLabel, ev.actionUrl) +
+            '<button type="button" class="btn btn-outline btn-sm" data-detail-event="' + ev.id + '">Подробнее</button>' +
+            '<button type="button" class="btn btn-green btn-sm admin-only" data-edit-event="' + ev.id + '">Редактировать</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function bindEventCardEvents() {
+        var wantBtns = document.querySelectorAll('[data-want-event]');
+        for (var i = 0; i < wantBtns.length; i++) {
+          wantBtns[i].addEventListener('click', function (e) {
+            e.stopPropagation();
+            toggleWantVisit(this.getAttribute('data-want-event'));
+          });
+        }
+        var detBtns = document.querySelectorAll('[data-detail-event]');
+        for (var j = 0; j < detBtns.length; j++) {
+          detBtns[j].addEventListener('click', function () { openEventFullModal(this.getAttribute('data-detail-event')); });
+        }
+        var edBtns = document.querySelectorAll('[data-edit-event]');
+        for (var k = 0; k < edBtns.length; k++) {
+          edBtns[k].addEventListener('click', function () { openEventEditor(this.getAttribute('data-edit-event')); });
+        }
+        var delBtns = document.querySelectorAll('[data-del-event]');
+        for (var d = 0; d < delBtns.length; d++) {
+          delBtns[d].addEventListener('click', function () {
+            var eid = this.getAttribute('data-del-event');
+            if (confirm('Удалить событие из афиши?')) {
+              state.events = state.events.filter(function (x) { return String(x.id) !== String(eid); });
+              persistState(true);
+              renderCurrentView();
+            }
+          });
+        }
+      }
+
+      function renderCalendarHtml() {
+        var y = calendarMonthDate.getFullYear();
+        var m = calendarMonthDate.getMonth();
+        var firstDay = new Date(y, m, 1);
+        var lastDay = new Date(y, m + 1, 0);
+        var startOffset = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
+        var daysInMonth = lastDay.getDate();
+
+        var eventDateSet = {};
+        (state.events || []).forEach(function (ev) {
+          if (ev.date) eventDateSet[String(ev.date).trim()] = true;
+        });
+
+        var monthName = firstDay.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+        var wds = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(function (w) {
+          return '<div class="cal-wd">' + w + '</div>';
         }).join('');
 
-        return '<div class="section-head">' +
-          '<h2>Полезные и экстренные телефоны</h2>' +
-          '<button type="button" class="btn btn-outline btn-sm" id="homeAllPhonesBtn">Все номера (' + state.phones.length + ')</button>' +
-        '</div>' +
-        '<div class="phones-compact-grid" style="margin-bottom:16px;">' + tiles + '</div>';
+        var cells = '';
+        for (var e = 0; e < startOffset; e++) {
+          cells += '<div class="cal-day empty"></div>';
+        }
+        for (var d = 1; d <= daysInMonth; d++) {
+          var iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+          var cls = 'cal-day';
+          if (iso === todayIso) cls += ' today';
+          if (iso === selectedEventDateIso) cls += ' selected';
+          var hasEv = Boolean(eventDateSet[iso]);
+          cells += '<button type="button" class="' + cls + '" data-cal-date="' + iso + '">' +
+            '<span>' + d + '</span>' +
+            (hasEv ? '<span class="cal-dot"></span>' : '') +
+          '</button>';
+        }
+
+        return '<div class="cal-box">' +
+          '<div class="cal-head">' +
+            '<button type="button" class="btn btn-outline btn-sm" id="calPrevBtn">‹</button>' +
+            '<span class="cal-month-title">' + monthName + '</span>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="calNextBtn">›</button>' +
+          '</div>' +
+          '<div class="cal-weekdays">' + wds + '</div>' +
+          '<div class="cal-grid">' + cells + '</div>' +
+          '<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);">' +
+            '<span>Зелёная точка — есть события</span>' +
+            '<button type="button" class="btn btn-outline btn-xs" id="calTodayBtn">Сегодня</button>' +
+          '</div>' +
+        '</div>';
       }
 
       function renderCurrentView() {
@@ -1579,15 +2010,11 @@
 
         if (currentRoute === 'home') {
           var cardsHtml = state.categories.map(function (cat) {
-            var sourceList = state.items.filter(function (i) { return i.catId === cat.id; });
-            if (openNowFilter) {
-              sourceList = sourceList.filter(function (i) { return getOpenStatus(i.hours).state === 'open'; });
-            }
-            var cnt = sourceList.length;
+            var cnt = state.items.filter(function (i) { return i.catId === cat.id; }).length;
             return '<div class="cat-card" data-open-cat="' + cat.id + '">' +
               '<div class="cat-icon-wrap">' + renderCatGraphic(cat) + '</div>' +
               '<div class="cat-name">' + cat.name + '</div>' +
-              '<div class="cat-count">' + (openNowFilter ? 'Открыто: ' : 'Объектов: ') + cnt + '</div>' +
+              '<div class="cat-count">Объектов: ' + cnt + '</div>' +
             '</div>';
           }).join('');
 
@@ -1595,35 +2022,27 @@
             '<section class="hero">' +
               '<span class="hero-badge">Основан в 1371 году • Московская область</span>' +
               '<h1>Добро пожаловать в путеводитель «Наша Верея»</h1>' +
-              '<p>Справочник исторического города Верея: кремль, храмы, берега Протвы, маршруты, афиша событий, избранные места, учреждения и интерактивная карта.</p>' +
+              '<p>Справочник исторического города Верея: кремль, храмы, берега Протвы, маршруты, афиша событий, избранные места и интерактивная карта.</p>' +
               '<div class="quick-pills">' +
-                '<button type="button" class="pill-btn ' + (openNowFilter ? 'active' : '') + '" id="homeOpenNowPill">🕒 Открыто сейчас</button>' +
+                '<button type="button" class="pill-btn" id="homeOpenNowPill">🕒 Открыто сейчас</button>' +
                 '<button type="button" class="pill-btn" id="homeRoutesPill">🥾 Маршруты (' + state.routes.length + ')</button>' +
                 '<button type="button" class="pill-btn" id="homeEventsPill">📅 Афиша (' + state.events.length + ')</button>' +
-                '<button type="button" class="pill-btn" id="homeFavPill">❤️ Мои места (' + favorites.length + ')</button>' +
+                '<button type="button" class="pill-btn" id="homeFavPill">❤️ Мои места (' + (favorites.length + wantVisit.length) + ')</button>' +
               '</div>' +
               '<button type="button" class="btn btn-terra" id="heroMapBtn">📍 Интерактивная карта города</button>' +
             '</section>' +
-            renderCompactPhonesBlock() +
             '<div class="section-head"><h2>Разделы справочника (' + state.categories.length + ')</h2></div>' +
             '<div class="cat-grid">' + cardsHtml + '</div>';
 
           document.getElementById('heroMapBtn').addEventListener('click', function () { navigateTo('map', null, null); });
-          document.getElementById('homeOpenNowPill').addEventListener('click', function () {
-            openNowFilter = !openNowFilter;
-            renderCurrentView();
-          });
+          document.getElementById('homeOpenNowPill').addEventListener('click', openOpenNowModal);
           document.getElementById('homeRoutesPill').addEventListener('click', function () { navigateTo('routes', null, null); });
           document.getElementById('homeEventsPill').addEventListener('click', function () { navigateTo('events', null, null); });
           document.getElementById('homeFavPill').addEventListener('click', function () { navigateTo('favorites', null, null); });
-          var allPhBtn = document.getElementById('homeAllPhonesBtn');
-          if (allPhBtn) allPhBtn.addEventListener('click', function () { navigateTo('phones', null, null); });
 
           var catCards = main.querySelectorAll('[data-open-cat]');
           for (var c = 0; c < catCards.length; c++) {
-            catCards[c].addEventListener('click', function () {
-              navigateTo('category', this.getAttribute('data-open-cat'), null);
-            });
+            catCards[c].addEventListener('click', function () { navigateTo('category', this.getAttribute('data-open-cat'), null); });
           }
           return;
         }
@@ -1631,29 +2050,19 @@
         if (currentRoute === 'category') {
           var cat = state.categories.filter(function (c) { return c.id === currentCatId; })[0] || state.categories[0];
           var list = state.items.filter(function (i) { return i.catId === cat.id; });
-          if (openNowFilter) {
-            list = list.filter(function (i) { return getOpenStatus(i.hours).state === 'open'; });
-          }
 
           main.innerHTML =
             '<div class="section-head">' +
               '<button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button>' +
-              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-                '<button type="button" class="pill-btn ' + (openNowFilter ? 'active' : '') + '" id="catOpenNowBtn">🕒 Открыто сейчас</button>' +
-                '<button type="button" class="btn btn-green btn-sm admin-only" id="addItemInCatBtn">+ Добавить объект</button>' +
-              '</div>' +
+              '<button type="button" class="btn btn-green btn-sm admin-only" id="addItemInCatBtn">+ Добавить объект</button>' +
             '</div>' +
             '<div class="hero" style="padding:14px 16px;display:flex;align-items:center;gap:12px;">' +
               '<div class="cat-icon-wrap">' + renderCatGraphic(cat) + '</div>' +
               '<div><h2 style="margin:0;font-size:20px;">' + cat.name + '</h2><div style="font-size:13px;color:var(--muted);">Найдено объектов: ' + list.length + '</div></div>' +
             '</div>' +
-            '<div class="item-list">' + (list.length ? list.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">Подходящих объектов в этом разделе не найдено.</p></div>') + '</div>';
+            '<div class="item-list">' + (list.length ? list.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">Объектов в этом разделе пока нет.</p></div>') + '</div>';
 
           document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null, null); });
-          document.getElementById('catOpenNowBtn').addEventListener('click', function () {
-            openNowFilter = !openNowFilter;
-            renderCurrentView();
-          });
           var addBtn = document.getElementById('addItemInCatBtn');
           if (addBtn) addBtn.addEventListener('click', function () { openItemEditor(null, cat.id); });
           bindItemCardEvents();
@@ -1662,16 +2071,23 @@
 
         if (currentRoute === 'favorites') {
           var favItems = state.items.filter(function (it) { return isFavorite(it.id); });
+          var wantEvents = state.events.filter(function (ev) { return isWantVisit(ev.id); });
+
           main.innerHTML =
-            '<div class="section-head">' +
-              '<button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button>' +
+            '<div class="section-head"><button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button></div>' +
+            '<div class="quick-pills">' +
+              '<button type="button" class="pill-btn ' + (favTab === 'places' ? 'active' : '') + '" id="favTabPlacesBtn">❤️ Избранные места (' + favItems.length + ')</button>' +
+              '<button type="button" class="pill-btn ' + (favTab === 'want' ? 'active' : '') + '" id="favTabWantBtn">⭐ Хочу посетить (' + wantEvents.length + ')</button>' +
             '</div>' +
-            '<h2 style="margin:0 0 12px;">❤️ Мои места (' + favItems.length + ')</h2>' +
-            '<div class="item-list">' +
-              (favItems.length ? favItems.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">Вы пока ничего не добавили в избранное. Нажмите «🤍» на карточке любого места, чтобы сохранить его здесь.</p></div>') +
-            '</div>';
+            (favTab === 'places'
+              ? '<div class="item-list">' + (favItems.length ? favItems.map(renderItemCard).join('') : '<div class="hero"><p style="margin:0;">Вы пока не добавили места в избранное.</p></div>') + '</div>'
+              : '<div>' + (wantEvents.length ? wantEvents.map(renderEventCard).join('') : '<div class="hero"><p style="margin:0;">Список «Хочу посетить» пока пуст. Отмечайте события в афише звёздочкой.</p></div>') + '</div>');
+
           document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null, null); });
-          bindItemCardEvents();
+          document.getElementById('favTabPlacesBtn').addEventListener('click', function () { favTab = 'places'; renderCurrentView(); });
+          document.getElementById('favTabWantBtn').addEventListener('click', function () { favTab = 'want'; renderCurrentView(); });
+          if (favTab === 'places') bindItemCardEvents();
+          else bindEventCardEvents();
           return;
         }
 
@@ -1680,13 +2096,11 @@
             var stepsList = (r.steps || []).map(function (st, idx) {
               var linked = state.items.filter(function (it) { return String(it.id) === String(st.itemId); })[0];
               var label = linked ? linked.title : (st.customTitle || 'Точка маршрута');
-              return '<li>' +
+              return '<li><b>' + (idx + 1) + '.</b> ' +
                 (linked ? '<button type="button" class="route-step-link" data-route-open-item="' + linked.id + '">' + label + '</button>' : '<b>' + label + '</b>') +
                 (st.note ? ' — <span style="color:var(--muted);">' + st.note + '</span>' : '') +
               '</li>';
             }).join('');
-
-            var firstLinked = (r.steps && r.steps[0]) ? state.items.filter(function (it) { return String(it.id) === String(r.steps[0].itemId); })[0] : null;
 
             return '<div class="route-card">' +
               '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
@@ -1697,9 +2111,9 @@
                 '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-route="' + r.id + '">✕</button>' +
               '</div>' +
               '<p style="margin:0 0 8px;font-size:14px;color:#333;">' + (r.desc || '') + '</p>' +
-              '<ol class="route-steps">' + stepsList + '</ol>' +
+              '<div class="route-steps" style="list-style:none;padding-left:0;">' + stepsList + '</div>' +
               '<div class="item-actions">' +
-                (firstLinked ? '<button type="button" class="btn btn-terra btn-sm" data-map-item="' + firstLinked.id + '">📍 Открыть старт на карте</button>' : '') +
+                '<button type="button" class="btn btn-terra btn-sm" data-view-route-map="' + r.id + '">🗺️ Посмотреть маршрут</button>' +
               '</div>' +
             '</div>';
           }).join('');
@@ -1718,15 +2132,11 @@
 
           var stepLinks = main.querySelectorAll('[data-route-open-item]');
           for (var sl = 0; sl < stepLinks.length; sl++) {
-            stepLinks[sl].addEventListener('click', function () {
-              openItemFullModal(this.getAttribute('data-route-open-item'));
-            });
+            stepLinks[sl].addEventListener('click', function () { openItemFullModal(this.getAttribute('data-route-open-item')); });
           }
-          var rMapBtns = main.querySelectorAll('[data-map-item]');
-          for (var rm = 0; rm < rMapBtns.length; rm++) {
-            rMapBtns[rm].addEventListener('click', function () {
-              navigateTo('map', null, this.getAttribute('data-map-item'));
-            });
+          var viewRouteBtns = main.querySelectorAll('[data-view-route-map]');
+          for (var vr = 0; vr < viewRouteBtns.length; vr++) {
+            viewRouteBtns[vr].addEventListener('click', function () { openRouteMapModal(this.getAttribute('data-view-route-map')); });
           }
           var delRBtns = main.querySelectorAll('[data-del-route]');
           for (var dr = 0; dr < delRBtns.length; dr++) {
@@ -1743,82 +2153,97 @@
         }
 
         if (currentRoute === 'events') {
-          var evHtml = state.events.map(function (ev) {
-            return '<div class="event-card">' +
-              '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
-                '<div>' +
-                  '<span class="hero-badge" style="margin-bottom:6px;">📅 ' + (ev.date || 'Скоро') + (ev.time ? ' • 🕒 ' + ev.time : '') + '</span>' +
-                  '<h3 style="margin:0 0 6px;font-size:17px;">' + ev.title + '</h3>' +
-                '</div>' +
-                '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-event="' + ev.id + '">✕</button>' +
-              '</div>' +
-              (ev.place ? '<div class="item-meta">📍 ' + ev.place + '</div>' : '') +
-              '<p style="margin:8px 0 0;font-size:14px;color:#333;">' + (ev.desc || '') + '</p>' +
-            '</div>';
-          }).join('');
+          var dayEvents = (state.events || []).filter(function (ev) {
+            return String(ev.date || '').trim() === selectedEventDateIso;
+          });
+          var headingLabel = (selectedEventDateIso === todayIso)
+            ? 'Сегодня (' + selectedEventDateIso + ')'
+            : 'На дату ' + selectedEventDateIso;
 
           main.innerHTML =
             '<div class="section-head">' +
               '<button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button>' +
               '<button type="button" class="btn btn-green btn-sm admin-only" id="addEventBtn">+ Добавить событие</button>' +
             '</div>' +
-            '<h2 style="margin:0 0 12px;">📅 Афиша и городские события</h2>' +
-            (evHtml || '<div class="hero"><p style="margin:0;">Событий пока нет.</p></div>');
+            '<h2 style="margin:0 0 12px;">📅 Афиша и календарь событий</h2>' +
+            renderCalendarHtml() +
+            '<div class="section-head"><h2>События: ' + headingLabel + ' (' + dayEvents.length + ')</h2></div>' +
+            '<div>' + (dayEvents.length ? dayEvents.map(renderEventCard).join('') : '<div class="hero"><p style="margin:0;">На выбранную дату мероприятий пока нет.</p></div>') + '</div>';
 
           document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null, null); });
           var addEv = document.getElementById('addEventBtn');
-          if (addEv) addEv.addEventListener('click', openEventEditor);
+          if (addEv) addEv.addEventListener('click', function () { openEventEditor(null, selectedEventDateIso); });
 
-          var delEvBtns = main.querySelectorAll('[data-del-event]');
-          for (var de = 0; de < delEvBtns.length; de++) {
-            delEvBtns[de].addEventListener('click', function () {
-              var eid = this.getAttribute('data-del-event');
-              if (confirm('Удалить событие из афиши?')) {
-                state.events = state.events.filter(function (x) { return String(x.id) !== String(eid); });
-                persistState(true);
-                renderCurrentView();
-              }
+          document.getElementById('calPrevBtn').addEventListener('click', function () {
+            calendarMonthDate = new Date(calendarMonthDate.getFullYear(), calendarMonthDate.getMonth() - 1, 1);
+            renderCurrentView();
+          });
+          document.getElementById('calNextBtn').addEventListener('click', function () {
+            calendarMonthDate = new Date(calendarMonthDate.getFullYear(), calendarMonthDate.getMonth() + 1, 1);
+            renderCurrentView();
+          });
+          document.getElementById('calTodayBtn').addEventListener('click', function () {
+            calendarMonthDate = new Date();
+            selectedEventDateIso = todayIso;
+            renderCurrentView();
+          });
+
+          var dayBtns = main.querySelectorAll('[data-cal-date]');
+          for (var db = 0; db < dayBtns.length; db++) {
+            dayBtns[db].addEventListener('click', function () {
+              selectedEventDateIso = this.getAttribute('data-cal-date');
+              renderCurrentView();
             });
           }
+          bindEventCardEvents();
           return;
         }
 
-        if (currentRoute === 'phones') {
-          var phHtml = state.phones.map(function (p) {
-            var telClean = String(p.phone || '').replace(/[^+\d]/g, '');
-            var shown = p.displayPhone || p.phone;
-            return '<div class="phone-tile">' +
-              '<div><div class="phone-tile-title">' + p.title + '</div><div class="phone-tile-sub">' + (p.note || '') + '</div></div>' +
-              '<div style="display:flex;align-items:center;gap:6px;">' +
-                '<a href="tel:' + telClean + '" class="phone-call-link">📞 ' + shown + '</a>' +
-                '<button type="button" class="btn btn-danger btn-xs admin-only" data-del-phone="' + p.id + '">✕</button>' +
-              '</div>' +
-            '</div>';
-          }).join('');
+        if (currentRoute === 'notifications') {
+          var feedHtml = notifFeed.length
+            ? notifFeed.map(function (nf) {
+                return '<div class="notif-card" style="padding:12px;">' +
+                  '<div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">' + nf.createdAt + '</div>' +
+                  '<div style="font-weight:700;font-size:15px;margin-bottom:4px;">' + nf.title + '</div>' +
+                  (nf.subtitle ? '<div style="font-size:13px;color:#333;">' + nf.subtitle + '</div>' : '') +
+                '</div>';
+              }).join('')
+            : '<div class="hero"><p style="margin:0;">Новых оповещений пока нет. Когда появятся новые события, объекты, ориентиры или маршруты — они отобразятся здесь.</p></div>';
 
           main.innerHTML =
-            '<div class="section-head">' +
-              '<button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button>' +
-              '<button type="button" class="btn btn-green btn-sm admin-only" id="addPhoneBtn">+ Добавить номер</button>' +
+            '<div class="section-head"><button type="button" class="btn btn-outline btn-sm" id="backHomeBtn">← На главную</button></div>' +
+            '<h2 style="margin:0 0 12px;">🔔 Уведомления о новинках</h2>' +
+            '<div class="hero" style="padding:14px 16px;">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+                '<div>' +
+                  '<div style="font-weight:700;font-size:15px;">Уведомления о новых событиях, местах, ориентирах и маршрутах</div>' +
+                  '<div style="font-size:12.5px;color:var(--muted);">Статус: ' + (notifEnabled ? 'включены' : 'отключены') + '</div>' +
+                '</div>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                  '<button type="button" class="btn ' + (notifEnabled ? 'btn-danger' : 'btn-green') + ' btn-sm" id="toggleNotifEnabledBtn">' + (notifEnabled ? 'Отключить уведомления' : 'Включить уведомления') + '</button>' +
+                  '<button type="button" class="btn btn-outline btn-sm" id="requestBrowserNotifBtn">Разрешить push в браузере</button>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
-            '<h2 style="margin:0 0 12px;">📞 Полезные телефоны и экстренные службы</h2>' +
-            '<div class="phones-compact-grid">' + (phHtml || '<div class="hero"><p style="margin:0;">Номера пока не добавлены.</p></div>') + '</div>';
+            feedHtml;
 
           document.getElementById('backHomeBtn').addEventListener('click', function () { navigateTo('home', null, null); });
-          var addPh = document.getElementById('addPhoneBtn');
-          if (addPh) addPh.addEventListener('click', openPhoneEditor);
-
-          var delPhBtns = main.querySelectorAll('[data-del-phone]');
-          for (var dp = 0; dp < delPhBtns.length; dp++) {
-            delPhBtns[dp].addEventListener('click', function () {
-              var pid = this.getAttribute('data-del-phone');
-              if (confirm('Удалить телефон?')) {
-                state.phones = state.phones.filter(function (x) { return String(x.id) !== String(pid); });
-                persistState(true);
-                renderCurrentView();
-              }
+          document.getElementById('toggleNotifEnabledBtn').addEventListener('click', function () {
+            notifEnabled = !notifEnabled;
+            if (notifEnabled) markAllNotificationsSeen();
+            saveNotifMeta();
+            updateNotifBadgeUI();
+            renderCurrentView();
+          });
+          document.getElementById('requestBrowserNotifBtn').addEventListener('click', function () {
+            if (typeof Notification === 'undefined') {
+              alert('Браузер не поддерживает системные уведомления.');
+              return;
+            }
+            Notification.requestPermission().then(function (perm) {
+              alert(perm === 'granted' ? 'Системные уведомления разрешены!' : 'Статус разрешения: ' + perm);
             });
-          }
+          });
           return;
         }
 
@@ -1872,12 +2297,12 @@
         }
 
         if (currentRoute === 'map') {
-          var chipsHtml =
-            '<button type="button" class="map-chip ' + (mapCategoryFilter === 'all' ? 'active' : '') + '" data-map-filter="all">Все точки</button>' +
-            '<button type="button" class="map-chip ' + (mapCategoryFilter === 'favorites' ? 'active' : '') + '" data-map-filter="favorites">❤️ Избранное</button>' +
-            '<button type="button" class="map-chip ' + (mapCategoryFilter === 'notes' ? 'active' : '') + '" data-map-filter="notes">📌 Ориентиры и заметки</button>' +
+          var selectOpts =
+            '<option value="all" ' + (mapCategoryFilter === 'all' ? 'selected' : '') + '>Фильтр: Все точки</option>' +
+            '<option value="favorites" ' + (mapCategoryFilter === 'favorites' ? 'selected' : '') + '>Фильтр: ❤️ Избранное</option>' +
+            '<option value="notes" ' + (mapCategoryFilter === 'notes' ? 'selected' : '') + '>Фильтр: 📌 Ориентиры и заметки</option>' +
             state.categories.map(function (c) {
-              return '<button type="button" class="map-chip ' + (mapCategoryFilter === c.id ? 'active' : '') + '" data-map-filter="' + c.id + '">' + c.name + '</button>';
+              return '<option value="' + c.id + '" ' + (mapCategoryFilter === c.id ? 'selected' : '') + '>Раздел: ' + c.name + '</option>';
             }).join('');
 
           var notesListHtml = (state.mapNotes || []).map(function (mn) {
@@ -1903,7 +2328,7 @@
               '</div>' +
             '</div>' +
             '<h2 style="margin:0 0 8px;">Интерактивная карта города</h2>' +
-            '<div class="map-filter-bar" id="mapFilterBar">' + chipsHtml + '</div>' +
+            '<div class="map-select-row"><select id="mapFilterSelect" class="map-select">' + selectOpts + '</select></div>' +
             '<div id="ymapContainer"><div style="padding:20px;text-align:center;color:var(--muted);">Загрузка карты города Верея...</div></div>' +
             '<div class="section-head"><h2>📌 Городские ориентиры и объявления (' + state.mapNotes.length + ')</h2></div>' +
             '<div>' + (notesListHtml || '<div class="hero"><p style="margin:0;">Заметок и ориентиров пока нет.</p></div>') + '</div>';
@@ -1914,14 +2339,11 @@
           var addNoteBtn = document.getElementById('addMapNoteBtn');
           if (addNoteBtn) addNoteBtn.addEventListener('click', openMapNoteEditor);
 
-          var filterChips = main.querySelectorAll('[data-map-filter]');
-          for (var fc = 0; fc < filterChips.length; fc++) {
-            filterChips[fc].addEventListener('click', function () {
-              mapCategoryFilter = this.getAttribute('data-map-filter');
-              focusedItemId = null;
-              renderCurrentView();
-            });
-          }
+          document.getElementById('mapFilterSelect').addEventListener('change', function () {
+            mapCategoryFilter = this.value;
+            focusedItemId = null;
+            renderCurrentView();
+          });
 
           var delNoteBtns = main.querySelectorAll('[data-del-note]');
           for (var dn = 0; dn < delNoteBtns.length; dn++) {
@@ -1948,9 +2370,7 @@
           window.ymaps.ready(function () {
             container.innerHTML = '';
             var targetItem = focusedItemId ? state.items.filter(function (x) { return String(x.id) === String(focusedItemId); })[0] : null;
-            var centerCoords = (targetItem && targetItem.lat && targetItem.lng)
-              ? [Number(targetItem.lat), Number(targetItem.lng)]
-              : [55.3435, 36.1845];
+            var centerCoords = (targetItem && targetItem.lat && targetItem.lng) ? [Number(targetItem.lat), Number(targetItem.lng)] : [55.3435, 36.1845];
 
             ymapInstance = new window.ymaps.Map('ymapContainer', {
               center: centerCoords,
@@ -1990,9 +2410,7 @@
                 }, { preset: isFavorite(item.id) ? 'islands#redHeartIcon' : 'islands#redDotIcon' });
 
                 ymapInstance.geoObjects.add(pm);
-                if (targetItem && String(targetItem.id) === String(item.id)) {
-                  pm.balloon.open();
-                }
+                if (targetItem && String(targetItem.id) === String(item.id)) pm.balloon.open();
               });
             }
 
@@ -2017,7 +2435,6 @@
         }
 
         if (window.ymaps) { buildMap(); return; }
-
         var script = document.createElement('script');
         script.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
         script.async = true;
@@ -2045,11 +2462,8 @@
         if (!inp || !box) return;
         function update() {
           var url = normalizePhotoUrl(inp.value);
-          if (!url) {
-            box.innerHTML = 'Предпросмотр появится после вставки прямой ссылки на фото';
-            return;
-          }
-          box.innerHTML = '<img src="' + url + '" referrerpolicy="no-referrer" alt="Предпросмотр" onerror="this.parentNode.innerHTML=\'<span style=color:#B42318>Ссылка не загружается (возможно, это адрес страницы, а не файла картинки, или мешает VPN)</span>\'" />';
+          if (!url) { box.innerHTML = 'Предпросмотр появится после вставки прямой ссылки на фото'; return; }
+          box.innerHTML = '<img src="' + url + '" referrerpolicy="no-referrer" alt="Предпросмотр" onerror="this.parentNode.innerHTML=\'<span style=color:#B42318>Ссылка не загружается</span>\'" />';
         }
         inp.addEventListener('input', update);
         update();
@@ -2071,15 +2485,19 @@
           '<div class="form-group"><label>Телефон</label><input type="text" id="edPhone" class="form-control" value="' + (existing ? existing.phone : '') + '" /></div>' +
           '<div class="form-group"><label>Режим работы</label><input type="text" id="edHours" class="form-control" placeholder="Например: 09:00 – 18:00 или Круглосуточно" value="' + (existing ? existing.hours : '') + '" /></div>' +
           '<div class="form-group"><label>Описание</label><textarea id="edDesc" rows="3" class="form-control">' + (existing ? existing.desc : '') + '</textarea></div>' +
+          '<div style="background:#FAF8F3;padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;">' +
+            '<div style="font-size:13px;font-weight:700;margin-bottom:6px;">Дополнительная кнопка в карточке (необязательно)</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+              '<input type="text" id="edActLabel" class="form-control" placeholder="Название кнопки" value="' + (existing && existing.actionLabel ? existing.actionLabel : '') + '" />' +
+              '<input type="url" id="edActUrl" class="form-control" placeholder="https://..." value="' + (existing && existing.actionUrl ? existing.actionUrl : '') + '" />' +
+            '</div>' +
+          '</div>' +
           '<div class="form-group">' +
-            '<label>Прямая ссылка на фото (URL, .jpg / .png / .webp)</label>' +
+            '<label>Прямая ссылка на фото (URL)</label>' +
             '<input type="url" id="edPhotoUrl" class="form-control" placeholder="https://example.com/photo.jpg" value="' + initialPhotoUrl + '" />' +
             '<div class="preview-box" id="edPhotoPreview"></div>' +
           '</div>' +
-          '<div class="form-group">' +
-            '<label>Или загрузить фото с устройства</label>' +
-            '<input type="file" id="edPhotoFile" accept="image/*" class="form-control" />' +
-          '</div>' +
+          '<div class="form-group"><label>Или загрузить фото с устройства</label><input type="file" id="edPhotoFile" accept="image/*" class="form-control" /></div>' +
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
             '<div class="form-group"><label>Широта (lat)</label><input type="text" id="edLat" class="form-control" value="' + (existing ? existing.lat : '55.3435') + '" /></div>' +
             '<div class="form-group"><label>Долгота (lng)</label><input type="text" id="edLng" class="form-control" value="' + (existing ? existing.lng : '36.1845') + '" /></div>' +
@@ -2091,7 +2509,6 @@
         );
 
         setupLivePreview('edPhotoUrl', 'edPhotoPreview');
-
         var uploadedDataUrl = existing ? existing.photo : '';
         document.getElementById('edPhotoFile').addEventListener('change', function (e) {
           var file = e.target.files[0];
@@ -2102,8 +2519,7 @@
             img.onload = function () {
               var canvas = document.createElement('canvas');
               var scale = Math.min(1, 640 / img.width);
-              canvas.width = img.width * scale;
-              canvas.height = img.height * scale;
+              canvas.width = img.width * scale; canvas.height = img.height * scale;
               canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
               uploadedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
               document.getElementById('edPhotoPreview').innerHTML = '<img src="' + uploadedDataUrl + '" alt="Предпросмотр" />';
@@ -2118,8 +2534,6 @@
           var title = document.getElementById('edTitle').value.trim();
           if (!title) { alert('Введите название объекта'); return; }
           var urlVal = normalizePhotoUrl(document.getElementById('edPhotoUrl').value);
-          var finalPhoto = urlVal ? urlVal : uploadedDataUrl;
-
           var obj = {
             id: existing ? existing.id : 'obj_' + Date.now(),
             catId: document.getElementById('edCat').value,
@@ -2128,9 +2542,11 @@
             phone: document.getElementById('edPhone').value.trim(),
             hours: document.getElementById('edHours').value.trim(),
             desc: document.getElementById('edDesc').value.trim(),
+            actionLabel: document.getElementById('edActLabel').value.trim(),
+            actionUrl: document.getElementById('edActUrl').value.trim(),
             lat: parseFloat(document.getElementById('edLat').value) || 55.3435,
             lng: parseFloat(document.getElementById('edLng').value) || 36.1845,
-            photo: finalPhoto,
+            photo: urlVal ? urlVal : uploadedDataUrl,
             votes: existing && existing.votes ? existing.votes : {}
           };
           if (existing) {
@@ -2149,34 +2565,22 @@
       function openPhotoAdder() {
         openModal(
           '<h3 style="margin:0 0 12px;">Добавить фото в галерею</h3>' +
-          '<div class="form-group"><label>Подпись к фото</label><input type="text" id="phTitle" class="form-control" placeholder="Например: Закат над Протвой" /></div>' +
+          '<div class="form-group"><label>Подпись к фото</label><input type="text" id="phTitle" class="form-control" /></div>' +
           '<div class="form-group"><label>Место съёмки</label><input type="text" id="phPlace" class="form-control" value="г. Верея" /></div>' +
-          '<div class="form-group">' +
-            '<label>Прямая ссылка на фото (URL, .jpg / .png / .webp)</label>' +
-            '<input type="url" id="phUrlInput" class="form-control" placeholder="https://example.com/vereya.jpg" />' +
-            '<div class="preview-box" id="phPhotoPreview"></div>' +
-          '</div>' +
+          '<div class="form-group"><label>Прямая ссылка на фото (URL)</label><input type="url" id="phUrlInput" class="form-control" /><div class="preview-box" id="phPhotoPreview"></div></div>' +
           '<div class="form-group"><label>Или выберите фото с устройства</label><input type="file" id="phFile" accept="image/*" class="form-control" /></div>' +
-          '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
-            '<button type="button" class="btn btn-outline" id="phCancel">Отмена</button>' +
-            '<button type="button" class="btn btn-green" id="phSave">Сохранить</button>' +
-          '</div>'
+          '<div style="display:flex;gap:8px;justify-content:flex-end;"><button type="button" class="btn btn-outline" id="phCancel">Отмена</button><button type="button" class="btn btn-green" id="phSave">Сохранить</button></div>'
         );
-
         setupLivePreview('phUrlInput', 'phPhotoPreview');
-
         var imgData = '';
         document.getElementById('phFile').addEventListener('change', function (e) {
-          var f = e.target.files[0];
-          if (!f) return;
+          var f = e.target.files[0]; if (!f) return;
           var r = new FileReader();
           r.onload = function (ev) {
             var im = new Image();
             im.onload = function () {
-              var c = document.createElement('canvas');
-              var sc = Math.min(1, 720 / im.width);
-              c.width = im.width * sc;
-              c.height = im.height * sc;
+              var c = document.createElement('canvas'); var sc = Math.min(1, 720 / im.width);
+              c.width = im.width * sc; c.height = im.height * sc;
               c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
               imgData = c.toDataURL('image/jpeg', 0.72);
               document.getElementById('phPhotoPreview').innerHTML = '<img src="' + imgData + '" alt="Предпросмотр" />';
@@ -2189,12 +2593,7 @@
         document.getElementById('phSave').addEventListener('click', function () {
           var title = document.getElementById('phTitle').value.trim() || 'Фото Вереи';
           var urlInput = normalizePhotoUrl(document.getElementById('phUrlInput').value);
-          state.gallery.unshift({
-            id: 'gal_' + Date.now(),
-            title: title,
-            place: document.getElementById('phPlace').value.trim(),
-            url: urlInput ? urlInput : imgData
-          });
+          state.gallery.unshift({ id: 'gal_' + Date.now(), title: title, place: document.getElementById('phPlace').value.trim(), url: urlInput ? urlInput : imgData });
           persistState(true);
           closeModal();
           renderCurrentView();
@@ -2202,35 +2601,38 @@
       }
 
       function openRouteEditor() {
-        var itemOpts = state.items.map(function (it) {
+        var itemOpts = '<option value="">— Не выбрано —</option>' + state.items.map(function (it) {
           return '<option value="' + it.id + '">' + it.title + '</option>';
         }).join('');
 
+        var stepRows = '';
+        for (var s = 1; s <= 8; s++) {
+          stepRows += '<div style="background:#FAF8F3;border:1px solid var(--border);border-radius:10px;padding:8px;margin-bottom:8px;">' +
+            '<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Точка ' + s + (s <= 2 ? ' *' : ' (необязательно)') + '</label>' +
+            '<select id="rtStep' + s + '" class="form-control">' + itemOpts + '</select>' +
+            '<input type="text" id="rtNote' + s + '" class="form-control" style="margin-top:5px;" placeholder="Заметка к точке ' + s + '" />' +
+          '</div>';
+        }
+
         openModal(
-          '<h3 style="margin:0 0 12px;">Новый прогулочный маршрут</h3>' +
-          '<div class="form-group"><label>Название маршрута</label><input type="text" id="rtTitle" class="form-control" placeholder="Например: Вечерняя прогулка у реки" /></div>' +
-          '<div class="form-group"><label>Длительность / дистанция</label><input type="text" id="rtDur" class="form-control" placeholder="1 час • ~1,8 км" /></div>' +
+          '<h3 style="margin:0 0 12px;">Новый прогулочный маршрут (до 8 точек)</h3>' +
+          '<div class="form-group"><label>Название маршрута</label><input type="text" id="rtTitle" class="form-control" /></div>' +
+          '<div class="form-group"><label>Длительность / дистанция</label><input type="text" id="rtDur" class="form-control" placeholder="1,5 часа • ~2,5 км" /></div>' +
           '<div class="form-group"><label>Описание</label><textarea id="rtDesc" rows="2" class="form-control"></textarea></div>' +
-          '<div class="form-group"><label>Точка 1</label><select id="rtStep1" class="form-control">' + itemOpts + '</select><input type="text" id="rtNote1" class="form-control" style="margin-top:4px;" placeholder="Заметка к точке 1" /></div>' +
-          '<div class="form-group"><label>Точка 2</label><select id="rtStep2" class="form-control">' + itemOpts + '</select><input type="text" id="rtNote2" class="form-control" style="margin-top:4px;" placeholder="Заметка к точке 2" /></div>' +
-          '<div class="form-group"><label>Точка 3 (необязательно)</label><select id="rtStep3" class="form-control"><option value="">— Без третьей точки —</option>' + itemOpts + '</select><input type="text" id="rtNote3" class="form-control" style="margin-top:4px;" placeholder="Заметка к точке 3" /></div>' +
-          '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
-            '<button type="button" class="btn btn-outline" id="rtCancel">Отмена</button>' +
-            '<button type="button" class="btn btn-green" id="rtSave">Сохранить</button>' +
-          '</div>'
+          stepRows +
+          '<div style="display:flex;gap:8px;justify-content:flex-end;"><button type="button" class="btn btn-outline" id="rtCancel">Отмена</button><button type="button" class="btn btn-green" id="rtSave">Сохранить</button></div>'
         );
         document.getElementById('rtCancel').addEventListener('click', closeModal);
         document.getElementById('rtSave').addEventListener('click', function () {
           var title = document.getElementById('rtTitle').value.trim();
           if (!title) { alert('Введите название маршрута'); return; }
-          var steps = [
-            { itemId: document.getElementById('rtStep1').value, note: document.getElementById('rtNote1').value.trim() },
-            { itemId: document.getElementById('rtStep2').value, note: document.getElementById('rtNote2').value.trim() }
-          ];
-          var s3 = document.getElementById('rtStep3').value;
-          if (s3) {
-            steps.push({ itemId: s3, note: document.getElementById('rtNote3').value.trim() });
+          var steps = [];
+          for (var i = 1; i <= 8; i++) {
+            var val = document.getElementById('rtStep' + i).value;
+            var note = document.getElementById('rtNote' + i).value.trim();
+            if (val) steps.push({ itemId: val, note: note });
           }
+          if (steps.length < 2) { alert('Выберите минимум 2 точки маршрута'); return; }
           state.routes.unshift({
             id: 'rt_' + Date.now(),
             title: title,
@@ -2244,33 +2646,49 @@
         });
       }
 
-      function openEventEditor() {
+      function openEventEditor(eventId, presetDateIso) {
+        var existing = eventId ? state.events.filter(function (x) { return String(x.id) === String(eventId); })[0] : null;
         openModal(
-          '<h3 style="margin:0 0 12px;">Новое событие в афише</h3>' +
-          '<div class="form-group"><label>Название события</label><input type="text" id="evTitle" class="form-control" /></div>' +
+          '<h3 style="margin:0 0 12px;">' + (existing ? 'Редактировать событие' : 'Новое событие в афише') + '</h3>' +
+          '<div class="form-group"><label>Название события</label><input type="text" id="evTitle" class="form-control" value="' + (existing ? existing.title : '') + '" /></div>' +
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
-            '<div class="form-group"><label>Дата</label><input type="text" id="evDate" class="form-control" placeholder="15 декабря" /></div>' +
-            '<div class="form-group"><label>Время</label><input type="text" id="evTime" class="form-control" placeholder="15:00" /></div>' +
+            '<div class="form-group"><label>Дата (ГГГГ-ММ-ДД)</label><input type="date" id="evDate" class="form-control" value="' + (existing ? existing.date : (presetDateIso || todayIso)) + '" /></div>' +
+            '<div class="form-group"><label>Время</label><input type="text" id="evTime" class="form-control" placeholder="15:00" value="' + (existing ? existing.time : '') + '" /></div>' +
           '</div>' +
-          '<div class="form-group"><label>Место проведения</label><input type="text" id="evPlace" class="form-control" value="г. Верея, " /></div>' +
-          '<div class="form-group"><label>Описание</label><textarea id="evDesc" rows="3" class="form-control"></textarea></div>' +
-          '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
-            '<button type="button" class="btn btn-outline" id="evCancel">Отмена</button>' +
-            '<button type="button" class="btn btn-green" id="evSave">Сохранить</button>' +
-          '</div>'
+          '<div class="form-group"><label>Место проведения</label><input type="text" id="evPlace" class="form-control" value="' + (existing ? existing.place : 'г. Верея, ') + '" /></div>' +
+          '<div class="form-group"><label>Описание</label><textarea id="evDesc" rows="3" class="form-control">' + (existing ? existing.desc : '') + '</textarea></div>' +
+          '<div style="background:#FAF8F3;padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;">' +
+            '<div style="font-size:13px;font-weight:700;margin-bottom:6px;">Кнопка на событии (билеты / сайт)</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+              '<input type="text" id="evActLabel" class="form-control" placeholder="Название кнопки" value="' + (existing && existing.actionLabel ? existing.actionLabel : '') + '" />' +
+              '<input type="url" id="evActUrl" class="form-control" placeholder="https://..." value="' + (existing && existing.actionUrl ? existing.actionUrl : '') + '" />' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;justify-content:flex-end;"><button type="button" class="btn btn-outline" id="evCancel">Отмена</button><button type="button" class="btn btn-green" id="evSave">Сохранить</button></div>'
         );
         document.getElementById('evCancel').addEventListener('click', closeModal);
         document.getElementById('evSave').addEventListener('click', function () {
           var title = document.getElementById('evTitle').value.trim();
           if (!title) { alert('Введите название события'); return; }
-          state.events.unshift({
-            id: 'ev_' + Date.now(),
+          var evDate = document.getElementById('evDate').value.trim() || todayIso;
+          var obj = {
+            id: existing ? existing.id : 'ev_' + Date.now(),
             title: title,
-            date: document.getElementById('evDate').value.trim(),
+            date: evDate,
             time: document.getElementById('evTime').value.trim(),
             place: document.getElementById('evPlace').value.trim(),
-            desc: document.getElementById('evDesc').value.trim()
-          });
+            desc: document.getElementById('evDesc').value.trim(),
+            actionLabel: document.getElementById('evActLabel').value.trim(),
+            actionUrl: document.getElementById('evActUrl').value.trim()
+          };
+          if (existing) {
+            for (var i = 0; i < state.events.length; i++) {
+              if (String(state.events[i].id) === String(existing.id)) { state.events[i] = obj; break; }
+            }
+          } else {
+            state.events.unshift(obj);
+          }
+          selectedEventDateIso = evDate;
           persistState(true);
           closeModal();
           renderCurrentView();
@@ -2280,14 +2698,11 @@
       function openPhoneEditor() {
         openModal(
           '<h3 style="margin:0 0 12px;">Добавить полезный телефон</h3>' +
-          '<div class="form-group"><label>Название службы / организации</label><input type="text" id="phServiceTitle" class="form-control" /></div>' +
+          '<div class="form-group"><label>Название службы</label><input type="text" id="phServiceTitle" class="form-control" /></div>' +
           '<div class="form-group"><label>Номер для звонка</label><input type="text" id="phNumberRaw" class="form-control" placeholder="+74963460000" /></div>' +
           '<div class="form-group"><label>Отображаемый номер (необязательно)</label><input type="text" id="phNumberDisp" class="form-control" placeholder="+7 (496) 346-00-00" /></div>' +
-          '<div class="form-group"><label>Пояснение / график</label><input type="text" id="phServiceNote" class="form-control" placeholder="Круглосуточно" /></div>' +
-          '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
-            '<button type="button" class="btn btn-outline" id="phSvcCancel">Отмена</button>' +
-            '<button type="button" class="btn btn-green" id="phSvcSave">Сохранить</button>' +
-          '</div>'
+          '<div class="form-group"><label>Пояснение</label><input type="text" id="phServiceNote" class="form-control" placeholder="Круглосуточно" /></div>' +
+          '<div style="display:flex;gap:8px;justify-content:flex-end;"><button type="button" class="btn btn-outline" id="phSvcCancel">Отмена</button><button type="button" class="btn btn-green" id="phSvcSave">Сохранить</button></div>'
         );
         document.getElementById('phSvcCancel').addEventListener('click', closeModal);
         document.getElementById('phSvcSave').addEventListener('click', function () {
@@ -2303,7 +2718,7 @@
           });
           persistState(true);
           closeModal();
-          renderCurrentView();
+          renderDrawerPhones();
         });
       }
 
@@ -2317,10 +2732,7 @@
             '<div class="form-group"><label>Широта (lat)</label><input type="text" id="mnLat" class="form-control" value="55.3435" /></div>' +
             '<div class="form-group"><label>Долгота (lng)</label><input type="text" id="mnLng" class="form-control" value="36.1845" /></div>' +
           '</div>' +
-          '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
-            '<button type="button" class="btn btn-outline" id="mnCancel">Отмена</button>' +
-            '<button type="button" class="btn btn-green" id="mnSave">Сохранить</button>' +
-          '</div>'
+          '<div style="display:flex;gap:8px;justify-content:flex-end;"><button type="button" class="btn btn-outline" id="mnCancel">Отмена</button><button type="button" class="btn btn-green" id="mnSave">Сохранить</button></div>'
         );
         document.getElementById('mnCancel').addEventListener('click', closeModal);
         document.getElementById('mnSave').addEventListener('click', function () {
@@ -2344,26 +2756,17 @@
         var cat = state.categories.filter(function (c) { return c.id === catId; })[0];
         if (!cat) return;
         selectedEditCatIcon = ICONS[cat.icon] ? cat.icon : 'sights';
-
         var pickerHtml = Object.keys(ICONS).map(function (k) {
-          var sel = (k === selectedEditCatIcon) ? 'icon-choice selected' : 'icon-choice';
-          var label = ICON_LABELS[k] || k;
-          return '<button type="button" class="' + sel + '" data-edit-pick-icon="' + k + '">' + ICONS[k] + '<span>' + label + '</span></button>';
+          return '<button type="button" class="' + (k === selectedEditCatIcon ? 'icon-choice selected' : 'icon-choice') + '" data-edit-pick-icon="' + k + '">' + ICONS[k] + '<span>' + (ICON_LABELS[k] || k) + '</span></button>';
         }).join('');
-
-        var safeName = String(cat.name || '').replace(/"/g, '&quot;');
-        var safePhoto = String(cat.photo || '').replace(/"/g, '&quot;');
 
         openModal(
           '<h3 style="margin:0 0 12px;">Редактировать раздел</h3>' +
-          '<div class="form-group"><label>Название раздела</label><input type="text" id="editCatNameInp" class="form-control" value="' + safeName + '" /></div>' +
+          '<div class="form-group"><label>Название раздела</label><input type="text" id="editCatNameInp" class="form-control" value="' + String(cat.name || '').replace(/"/g, '&quot;') + '" /></div>' +
           '<div style="font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px;">Иконка из набора:</div>' +
           '<div class="icon-picker-grid">' + pickerHtml + '</div>' +
-          '<div class="form-group"><label>Своя ссылка на фото/иконку (необязательно)</label><input type="url" id="editCatPhotoInp" class="form-control" value="' + safePhoto + '" /></div>' +
-          '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
-            '<button type="button" class="btn btn-outline" id="editCatCancelBtn">Отмена</button>' +
-            '<button type="button" class="btn btn-green" id="editCatSaveBtn">Сохранить</button>' +
-          '</div>'
+          '<div class="form-group"><label>Своя ссылка на фото/иконку</label><input type="url" id="editCatPhotoInp" class="form-control" value="' + String(cat.photo || '').replace(/"/g, '&quot;') + '" /></div>' +
+          '<div style="display:flex;gap:8px;justify-content:flex-end;"><button type="button" class="btn btn-outline" id="editCatCancelBtn">Отмена</button><button type="button" class="btn btn-green" id="editCatSaveBtn">Сохранить</button></div>'
         );
 
         var pBtns = document.querySelectorAll('[data-edit-pick-icon]');
@@ -2375,54 +2778,26 @@
             this.classList.add('selected');
           });
         }
-
         document.getElementById('editCatCancelBtn').addEventListener('click', openAdminPanel);
         document.getElementById('editCatSaveBtn').addEventListener('click', function () {
           var newName = document.getElementById('editCatNameInp').value.trim();
           if (!newName) { alert('Название не может быть пустым'); return; }
-          cat.name = newName;
-          cat.icon = selectedEditCatIcon;
+          cat.name = newName; cat.icon = selectedEditCatIcon;
           cat.photo = normalizePhotoUrl(document.getElementById('editCatPhotoInp').value);
-          persistState(true);
-          renderDrawerCategories();
-          renderCurrentView();
-          openAdminPanel();
+          persistState(true); renderDrawerCategories(); renderCurrentView(); openAdminPanel();
         });
       }
 
       function exportJsonBackup() {
-        var backupPayload = {
-          app: 'nasha_vereya',
-          version: 2,
-          exportedAt: new Date().toISOString(),
-          data: {
-            categories: state.categories,
-            items: state.items,
-            gallery: state.gallery,
-            routes: state.routes,
-            events: state.events,
-            phones: state.phones,
-            mapNotes: state.mapNotes,
-            pin: state.pin,
-            vkUrl: state.vkUrl,
-            tgUrl: state.tgUrl,
-            supportUrl: state.supportUrl
-          }
-        };
-        var jsonStr = JSON.stringify(backupPayload, null, 2);
+        var jsonStr = JSON.stringify({ app: 'nasha_vereya', version: 3, exportedAt: new Date().toISOString(), data: state }, null, 2);
         var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         var d = new Date();
-        var stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         a.href = url;
-        a.download = 'nasha-vereya-backup-' + stamp + '.json';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function () {
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }, 500);
+        a.download = 'nasha-vereya-backup-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.json';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
       }
 
       function importJsonBackupFromFile(file) {
@@ -2432,36 +2807,21 @@
           try {
             var parsed = JSON.parse(ev.target.result);
             var src = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
-            if (!src || !Array.isArray(src.categories) || !Array.isArray(src.items)) {
-              alert('Некорректный формат файла резервной копии JSON');
-              return;
-            }
-            if (!confirm('Восстановить справочник из файла (' + src.categories.length + ' разделов, ' + src.items.length + ' объектов)? Текущие данные будут перезаписаны.')) {
-              return;
-            }
+            if (!src || !Array.isArray(src.categories) || !Array.isArray(src.items)) { alert('Некорректный JSON'); return; }
+            if (!confirm('Восстановить справочник из файла? Текущие данные будут перезаписаны.')) return;
             applyParsedData(src);
-            persistState(true);
-            renderDrawerCategories();
-            renderCurrentView();
-            alert('Резервная копия успешно загружена и сохранена!');
+            persistState(true); renderDrawerCategories(); renderDrawerPhones(); renderCurrentView();
+            alert('Резервная копия загружена!');
             openAdminPanel();
-          } catch (err) {
-            alert('Ошибка чтения JSON: ' + err.message);
-          }
+          } catch (err) { alert('Ошибка чтения JSON: ' + err.message); }
         };
         reader.readAsText(file, 'utf-8');
       }
 
       function openAdminPanel() {
         if (!ICONS[selectedNewCatIcon]) selectedNewCatIcon = 'sights';
-
         var pickerHtml = Object.keys(ICONS).map(function (k) {
-          var sel = (k === selectedNewCatIcon) ? 'icon-choice selected' : 'icon-choice';
-          var label = ICON_LABELS[k] || k;
-          return '<button type="button" class="' + sel + '" data-pick-icon="' + k + '" title="' + label + '">' +
-            ICONS[k] +
-            '<span>' + label + '</span>' +
-          '</button>';
+          return '<button type="button" class="' + (k === selectedNewCatIcon ? 'icon-choice selected' : 'icon-choice') + '" data-pick-icon="' + k + '">' + ICONS[k] + '<span>' + (ICON_LABELS[k] || k) + '</span></button>';
         }).join('');
 
         var catListHtml = state.categories.map(function (c, idx) {
@@ -2479,10 +2839,6 @@
           '</div>';
         }).join('');
 
-        var safeSupportVal = String(state.supportUrl || '').replace(/"/g, '&quot;');
-        var safeVkVal = String(state.vkUrl || '').replace(/"/g, '&quot;');
-        var safeTgVal = String(state.tgUrl || '').replace(/"/g, '&quot;');
-
         openModal(
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
             '<h3 style="margin:0;">Кабинет администратора</h3>' +
@@ -2498,9 +2854,9 @@
           '</div>' +
           '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
             '<div style="font-weight:700;margin-bottom:8px;">Ссылки соцсетей, обратной связи и поддержки</div>' +
-            '<div class="form-group"><label>Telegram</label><input type="text" id="admTgUrl" class="form-control" value="' + safeTgVal + '" /></div>' +
-            '<div class="form-group"><label>ВКонтакте и кнопка «Написать»</label><input type="text" id="admVkUrl" class="form-control" value="' + safeVkVal + '" /></div>' +
-            '<div class="form-group" style="margin-bottom:8px;"><label>Ссылка «Поддержать проект»</label><input type="url" id="supportUrlInput" class="form-control" placeholder="https://..." value="' + safeSupportVal + '" /></div>' +
+            '<div class="form-group"><label>Telegram</label><input type="text" id="admTgUrl" class="form-control" value="' + String(state.tgUrl || '').replace(/"/g, '&quot;') + '" /></div>' +
+            '<div class="form-group"><label>ВКонтакте и кнопка «Написать»</label><input type="text" id="admVkUrl" class="form-control" value="' + String(state.vkUrl || '').replace(/"/g, '&quot;') + '" /></div>' +
+            '<div class="form-group" style="margin-bottom:8px;"><label>Ссылка «Поддержать проект»</label><input type="url" id="supportUrlInput" class="form-control" placeholder="https://..." value="' + String(state.supportUrl || '').replace(/"/g, '&quot;') + '" /></div>' +
             '<button type="button" class="btn btn-green btn-sm" id="saveLinksBtn">Сохранить ссылки</button>' +
           '</div>' +
           '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
@@ -2515,13 +2871,13 @@
               '<input type="url" id="newCatPhotoUrl" class="form-control" placeholder="Своя ссылка на картинку (необязательно)" />' +
               '<button type="button" class="btn btn-green btn-sm" id="addCatBtn">Добавить</button>' +
             '</div>' +
-            '<div style="font-weight:700;margin:10px 0 6px;">Разделы (✎ редактировать, ▲▼ порядок, ✕ удалить)</div>' +
+            '<div style="font-weight:700;margin:10px 0 6px;">Разделы</div>' +
             '<div style="max-height:200px;overflow-y:auto;">' + catListHtml + '</div>' +
           '</div>' +
           '<div style="background:#F7F4ED;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">' +
             '<div style="font-weight:700;margin-bottom:8px;">Смена PIN-кода администратора</div>' +
             '<div style="display:flex;gap:8px;">' +
-              '<input type="text" inputmode="numeric" id="newPinInput" class="form-control" placeholder="Новый PIN (4–8 цифр)" value="' + state.pin + '" />' +
+              '<input type="text" inputmode="numeric" id="newPinInput" class="form-control" value="' + state.pin + '" />' +
               '<button type="button" class="btn btn-terra btn-sm" id="savePinBtn">Сменить PIN</button>' +
             '</div>' +
           '</div>' +
@@ -2532,7 +2888,6 @@
         );
 
         document.getElementById('admCloseBtn').addEventListener('click', closeModal);
-
         document.getElementById('saveLinksBtn').addEventListener('click', function () {
           state.tgUrl = document.getElementById('admTgUrl').value.trim() || 'https://t.me/nashavereja';
           state.vkUrl = document.getElementById('admVkUrl').value.trim() || 'https://vk.com/nashavereja';
@@ -2550,9 +2905,7 @@
             if (!ICONS[picked]) return;
             selectedNewCatIcon = picked;
             var allPicks = document.querySelectorAll('[data-pick-icon]');
-            for (var a = 0; a < allPicks.length; a++) {
-              allPicks[a].classList.remove('selected');
-            }
+            for (var a = 0; a < allPicks.length; a++) allPicks[a].classList.remove('selected');
             this.classList.add('selected');
             var capEl = document.getElementById('selectedIconCaption');
             if (capEl) capEl.textContent = ICON_LABELS[picked] || picked;
@@ -2560,9 +2913,7 @@
         }
 
         document.getElementById('exportJsonBtn').addEventListener('click', exportJsonBackup);
-        document.getElementById('importJsonTriggerBtn').addEventListener('click', function () {
-          document.getElementById('importJsonFileInput').click();
-        });
+        document.getElementById('importJsonTriggerBtn').addEventListener('click', function () { document.getElementById('importJsonFileInput').click(); });
         document.getElementById('importJsonFileInput').addEventListener('change', function (e) {
           var f = e.target.files && e.target.files[0];
           if (f) importJsonBackupFromFile(f);
@@ -2573,17 +2924,12 @@
           if (!name) { alert('Введите название раздела'); return; }
           var photoUrl = normalizePhotoUrl(document.getElementById('newCatPhotoUrl').value);
           state.categories.push({ id: 'cat_' + Date.now(), name: name, icon: selectedNewCatIcon, photo: photoUrl });
-          persistState(true);
-          renderDrawerCategories();
-          renderCurrentView();
-          openAdminPanel();
+          persistState(true); renderDrawerCategories(); renderCurrentView(); openAdminPanel();
         });
 
         var editCatBtns = document.querySelectorAll('[data-edit-cat]');
         for (var ec = 0; ec < editCatBtns.length; ec++) {
-          editCatBtns[ec].addEventListener('click', function () {
-            openEditCategoryModal(this.getAttribute('data-edit-cat'));
-          });
+          editCatBtns[ec].addEventListener('click', function () { openEditCategoryModal(this.getAttribute('data-edit-cat')); });
         }
 
         var upBtns = document.querySelectorAll('[data-move-cat-up]');
@@ -2591,13 +2937,8 @@
           upBtns[u].addEventListener('click', function () {
             var idx = parseInt(this.getAttribute('data-move-cat-up'), 10);
             if (idx > 0) {
-              var tmp = state.categories[idx - 1];
-              state.categories[idx - 1] = state.categories[idx];
-              state.categories[idx] = tmp;
-              persistState(true);
-              renderDrawerCategories();
-              renderCurrentView();
-              openAdminPanel();
+              var tmp = state.categories[idx - 1]; state.categories[idx - 1] = state.categories[idx]; state.categories[idx] = tmp;
+              persistState(true); renderDrawerCategories(); renderCurrentView(); openAdminPanel();
             }
           });
         }
@@ -2607,13 +2948,8 @@
           downBtns[d].addEventListener('click', function () {
             var idx = parseInt(this.getAttribute('data-move-cat-down'), 10);
             if (idx < state.categories.length - 1) {
-              var tmp = state.categories[idx + 1];
-              state.categories[idx + 1] = state.categories[idx];
-              state.categories[idx] = tmp;
-              persistState(true);
-              renderDrawerCategories();
-              renderCurrentView();
-              openAdminPanel();
+              var tmp = state.categories[idx + 1]; state.categories[idx + 1] = state.categories[idx]; state.categories[idx] = tmp;
+              persistState(true); renderDrawerCategories(); renderCurrentView(); openAdminPanel();
             }
           });
         }
@@ -2626,39 +2962,25 @@
             if (confirm('Удалить этот раздел и все его объекты?')) {
               state.categories = state.categories.filter(function (c) { return c.id !== cid; });
               state.items = state.items.filter(function (it) { return it.catId !== cid; });
-              persistState(true);
-              renderDrawerCategories();
-              renderCurrentView();
-              openAdminPanel();
+              persistState(true); renderDrawerCategories(); renderCurrentView(); openAdminPanel();
             }
           });
         }
 
         document.getElementById('savePinBtn').addEventListener('click', function () {
           var np = document.getElementById('newPinInput').value.trim();
-          if (!/^\d{4,8}$/.test(np)) {
-            alert('PIN-код должен состоять из 4–8 цифр');
-            return;
-          }
-          state.pin = np;
-          persistState(true);
-          alert('Новый PIN-код сохранён: ' + np);
+          if (!/^\d{4,8}$/.test(np)) { alert('PIN-код должен состоять из 4–8 цифр'); return; }
+          state.pin = np; persistState(true); alert('Новый PIN-код сохранён: ' + np);
         });
 
-        document.getElementById('logoutAdminBtn').addEventListener('click', function () {
-          setAdminSession(false);
-          closeModal();
-          renderCurrentView();
-        });
-
-        document.getElementById('syncCloudNowBtn').addEventListener('click', function () {
-          persistState(true);
-          alert('Данные сохранены!');
-        });
+        document.getElementById('logoutAdminBtn').addEventListener('click', function () { setAdminSession(false); closeModal(); renderCurrentView(); });
+        document.getElementById('syncCloudNowBtn').addEventListener('click', function () { persistState(true); alert('Данные сохранены!'); });
       }
 
       syncSocialHrefs();
       renderDrawerCategories();
+      renderDrawerPhones();
+      scanEntitiesForNotifications(true);
       renderCurrentView();
     })();
   </script>
